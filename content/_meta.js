@@ -19,6 +19,7 @@ export default {
   'adobe-analytics': { title: 'Adobe Analytics' },
   'deep-link': { title: 'Deep linking' },
   'extending-ensemble': { title: 'Extending Ensemble' },
+  tv: { title: 'TV (Android TV & Apple TV)' },
   concepts: { title: 'Concepts' },
   '--Launch': { type: 'separator', title: 'Launch your app' },
   test: { title: 'Test' },

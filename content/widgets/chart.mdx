@@ -1,0 +1,550 @@
+import { Callout } from 'nextra/components'
+import BaseStyles from './_snippets/base-styles.md'
+import BoxStyles from './_snippets/box-styles.md'
+
+# Chart widget
+
+The Chart widget draws a line, bar, pie, doughnut, radar or scatter chart natively in Flutter. It does not use a WebView, so it renders the same on iOS, Android, web, Android TV and Apple TV (tvOS has no WebView, so [ChartJs](/widgets/chart-js) does not work there).
+
+Use Chart for these six chart types. Use [ChartJs](/widgets/chart-js) only when you need a Chart.js feature that Chart does not cover. Chart also replaces the older `BarChart` and `LineChart` widgets, which are deprecated.
+
+```yaml
+Chart:
+  type: doughnut
+  labels: [Done, Remaining]
+  data:
+    - values: ["${done}", "${remaining}"]
+      colors: ["#4CAF50", "#E0E0E0"]
+  styles:
+    width: 120
+    height: 120
+    pieStyle:
+      holeSize: 54
+      spacing: 2
+```
+
+<Callout type="info">
+  You can bind `data` as a whole (`data: ${myData}`), or put `${...}` expressions anywhere inside it, for example inside one series' `values`. Chart re-reads these nested bindings for `data`, `labels` and `referenceLines`. Values that come from expressions as strings, such as `"45"`, are read as numbers.
+</Callout>
+
+## Properties
+
+| Property          | Type                         | Description                                                                                                                                                                                                                                                            |
+| :---------------- | :--------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type              | string                       | The kind of chart. Allowed values: `line`, `bar`, `pie`, `doughnut`, `radar`, `scatter`. Default: `bar`. An unknown value also gives `bar`.                                                                                                                            |
+| data              | array                        | The values to draw. Either a plain list of values (one series) or a list of series. See [Data](#data). When `data` is missing, empty or not yet resolved, the chart draws nothing instead of failing.                                                                  |
+| labels            | array of strings             | Names for the values. On `line` and `bar` charts they label the x axis, one per index. On `pie` and `doughnut` charts they name the slices in the legend. On `radar` charts they name the axes. Not shown on `scatter` charts, but still passed to `onTap` as `label`. |
+| xAxis             | object                       | The x axis of `line`, `bar` and `scatter` charts. See [xAxis and yAxis](#xaxis-and-yaxis).                                                                                                                                                                             |
+| yAxis             | object                       | The y axis of `line`, `bar` and `scatter` charts. See [xAxis and yAxis](#xaxis-and-yaxis).                                                                                                                                                                             |
+| grid              | object                       | The grid lines behind `line`, `bar` and `scatter` charts. See [grid](#grid).                                                                                                                                                                                           |
+| frame             | boolean or object            | A border around the plot of `line`, `bar` and `scatter` charts. See [frame](#frame). Default: `false`.                                                                                                                                                                 |
+| clip              | boolean or object            | Cuts off lines and dots of `line` and `scatter` charts where they go past the edge of the plot, such as values below `xAxis.min`. See [clip](#clip). Default: `false`. Not supported on `bar` charts.                                                                  |
+| legend            | boolean or object            | A key of colors and names. See [legend](#legend). Default: `false` (hidden).                                                                                                                                                                                           |
+| touchTooltip      | boolean or object            | The value shown while a bar, line point or scatter dot is touched. See [touchTooltip](#touchtooltip). Default: `true`. Not used by `pie`, `doughnut` and `radar` charts.                                                                                               |
+| referenceLines    | array                        | Lines across the chart at a fixed value, such as a target or an average. See [referenceLines](#referencelines). Drawn on `line` and `bar` charts.                                                                                                                      |
+| errorBars         | boolean or object            | How the `xError` and `yError` of values are drawn. See [errorBars](#errorbars). Default: `true` (shown when values have errors).                                                                                                                                       |
+| zoom              | object                       | Pinch to zoom and drag to pan `line`, `bar` and `scatter` charts. See [zoom](#zoom). Default: off.                                                                                                                                                                     |
+| quarterTurns      | integer                      | Rotates `line`, `bar` and `scatter` charts clockwise, in quarter turns. `1` gives horizontal bars. Minimum: 0, Maximum: 3. Default: `0`. Values out of range are ignored.                                                                                              |
+| animationDuration | integer                      | How long the chart animates when its data changes, in milliseconds. Minimum: 0. Default: `150`. Use `0` to turn animation off.                                                                                                                                         |
+| onTap             | [action](/actions/directory) | Runs when a bar, slice, line point, scatter dot or radar value is tapped. See [onTap](#ontap). On `pie`, `doughnut` and `radar` charts, touch is only turned on when `onTap` is set.                                                                                   |
+
+### Styles
+
+The chart-type style groups below go in the `styles` block. Each one applies only to its chart type.
+
+| Property     | Type   | Description                                                             |
+| :----------- | :----- | :---------------------------------------------------------------------- |
+| barStyle     | object | Styles for `type: bar`. See [barStyle](#barstyle).                      |
+| lineStyle    | object | Styles for `type: line`. See [lineStyle](#linestyle).                   |
+| pieStyle     | object | Styles for `type: pie` and `type: doughnut`. See [pieStyle](#piestyle). |
+| radarStyle   | object | Styles for `type: radar`. See [radarStyle](#radarstyle).                |
+| scatterStyle | object | Styles for `type: scatter`. See [scatterStyle](#scatterstyle).          |
+
+**Size.** When you set neither `width` nor `height`, a `line`, `bar`, `radar` or `scatter` chart is 200 pixels high and as wide as its parent. A `pie` or `doughnut` chart is a 200 by 200 square. If you set only one of `width` or `height` on a pie or doughnut chart, the other matches it.
+
+### Box Styles (Inherited)
+
+This widget also inherits these styles
+
+<BoxStyles />
+
+### Base Styles (Inherited)
+
+This widget also inherits these styles
+
+<BaseStyles />
+
+## Data
+
+`data` is either a plain list of values, which is drawn as one series, or a list of series.
+
+```yaml
+# One series
+data: [12, 19, 7]
+
+# Several series
+data:
+  - label: "2025"
+    values: [12, 19, 7]
+    color: "#36A2EB"
+  - label: "2026"
+    values: [15, 11, 9]
+    color: "#FF6384"
+```
+
+### Series
+
+| Property | Type                                                                    | Description                                                                                                                                                                                                                                                     |
+| :------- | :---------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| values   | array                                                                   | The values of the series. Each value is a number or a point. See [Values](#values).                                                                                                                                                                             |
+| label    | string                                                                  | The name of the series. Shown in the legend (except on `pie` and `doughnut` charts, which use `labels`), in front of the value in the tooltip (`2026: 15`), and passed to `onTap` as `series`.                                                                  |
+| colors   | [Color](/widgets/types#color) or array of [Color](/widgets/types#color) | One color for the whole series, or one color per value (per bar or slice). Colors that cannot be read are skipped. When omitted, colors come from the default palette: `#36A2EB`, `#FF6384`, `#FF9F40`, `#4BC0C0`, `#9966FF`, `#FFCD56`. See [Colors](#colors). |
+| color    | [Color](/widgets/types#color)                                           | Same as `colors`, for a single color. Used only when `colors` is not set.                                                                                                                                                                                       |
+| gradient | array of [Color](/widgets/types#color)                                  | Two or more colors to blend along each bar (bottom to top) or along the line (left to right), in place of `colors`. Used by `bar` and `line` charts. Ignored with fewer than two colors and on stacked bars.                                                    |
+
+### Values
+
+Each entry in `values` (or in a plain `data` list) can be written in one of these forms. A plain number sits at its index on the x axis.
+
+| Form           | Example                                | Description                                             |
+| :------------- | :------------------------------------- | :------------------------------------------------------ |
+| number         | `42` or `"42"`                         | The y value. The x value is its index in the list.      |
+| `[x, y]`       | `[2.5, 40]`                            | A point with its own x value.                           |
+| `[x, y, size]` | `[2.5, 40, 9]`                         | A point with its own x value and dot radius, in pixels. |
+| object         | `{x: 2.5, y: 40, size: 9, color: red}` | A point with any of the keys in the table below.        |
+
+A value that cannot be read as a number leaves a gap in a line, is skipped on a scatter chart, and counts as `0` on bar, pie and radar charts.
+
+#### Point keys
+
+| Property | Type                          | Description                                                                                                                                                                                                          |
+| :------- | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| x        | number                        | Position on the x axis. Default: the value's index in the list.                                                                                                                                                      |
+| y        | number                        | The value.                                                                                                                                                                                                           |
+| size     | number                        | Dot radius, in pixels. Used by `scatter` charts and by `line` charts with `lineStyle.showDots`. Overrides `scatterStyle.dotSize` and `lineStyle.dotSize`.                                                            |
+| color    | [Color](/widgets/types#color) | Dot color. Used by `scatter` charts and by the dots of `line` charts.                                                                                                                                                |
+| yError   | number or array               | How far the y value may be off, drawn as an error bar. One number for the same amount below and above, or `[below, above]`. Negative amounts are ignored. Works on `line`, `bar` (not stacked) and `scatter` charts. |
+| xError   | number or array               | How far the x value may be off, in the same form as `yError`. Works on `line` and `scatter` charts.                                                                                                                  |
+| priority | integer                       | Draw order of scatter dots: dots with a higher priority are drawn on top. Used by `scatter` charts.                                                                                                                  |
+
+### Data per chart type
+
+| Type              | How `data` is used                                                                                                                                                                                                             |
+| :---------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `line`            | Each series is one line. Values use their index as x unless they give their own `x`.                                                                                                                                           |
+| `bar`             | Each series is one set of bars. Values at the same index are grouped side by side, or stacked with `barStyle.stacked`. Bars always sit at their index, so `x` is ignored.                                                      |
+| `pie`, `doughnut` | Only the first series is used. Each value is one slice. Slices with a value of 0 or less are left out. Use `labels` to name the slices.                                                                                        |
+| `radar`           | Each series is one shape. Each index is one axis, named by `labels`. The chart needs at least 3 axes (the larger of the `labels` count and the longest series); with fewer it draws nothing. Shorter series are padded with 0. |
+| `scatter`         | Each value is one dot. Give points with `x` and `y`. Several series give several groups of dots.                                                                                                                               |
+
+### Colors
+
+- **Pie and doughnut, and a bar chart with one series:** each slice or bar takes the color at its index in `colors`. With a single color, every slice or bar uses it. With no colors, each slice or bar takes the next palette color.
+- **Bar charts with several series, line and radar charts:** each series uses its first color. With no colors, each series takes the next palette color.
+- **Scatter charts:** a point's own `color` wins. Otherwise, a series with several `colors` colors each dot by index, and a series with one color (or none) uses its series color.
+
+## Options
+
+### xAxis and yAxis
+
+Used by `line`, `bar` and `scatter` charts.
+
+| Property   | Type                                  | Description                                                                                                                                                                                                        |
+| :--------- | :------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| min        | number                                | Lowest value shown on the axis. When omitted, the chart fits the data. Bar charts only use `min` and `max` on the y axis.                                                                                          |
+| max        | number                                | Highest value shown on the axis. When omitted, the chart fits the data.                                                                                                                                            |
+| show       | boolean                               | Shows the axis labels. Default: `true`. A bar chart shows no x labels when `labels` is not set.                                                                                                                    |
+| interval   | number                                | Distance between two labels, in values. Minimum: 0 (0 is ignored). When omitted, the chart picks one; on the x axis it is `1` when `labels` is set. Also sets the grid line spacing when `grid` has no interval.   |
+| labelStyle | [TextStyle](/widgets/types#textstyle) | Style of the axis labels. Default: the theme's small body text.                                                                                                                                                    |
+| labelSize  | number                                | Space kept for the labels, in pixels. Minimum: 0. Default: `40` for the y axis and `32` for the x axis (`24` and `64` when `quarterTurns` is `1` or `3`).                                                          |
+| title      | string                                | A name shown along the axis.                                                                                                                                                                                       |
+| titleStyle | [TextStyle](/widgets/types#textstyle) | Style of the axis title.                                                                                                                                                                                           |
+| line       | object                                | Draws the axis line, with `color` ([Color](/widgets/types#color), default `#9E9E9E`) and `width` (number, minimum 0, default `1`). The line is drawn when either key is set. It replaces the `frame` on that side. |
+
+### grid
+
+Used by `line`, `bar` and `scatter` charts.
+
+| Property           | Type                          | Description                                                                                                                 |
+| :----------------- | :---------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| show               | boolean                       | Shows the grid. Default: `true`.                                                                                            |
+| horizontal         | boolean                       | Draws horizontal lines. Default: `true`.                                                                                    |
+| vertical           | boolean                       | Draws vertical lines. Default: `false`.                                                                                     |
+| horizontalInterval | number                        | Distance between horizontal lines, in values. Minimum: 0 (0 is ignored). Default: `yAxis.interval`, or chosen by the chart. |
+| verticalInterval   | number                        | Distance between vertical lines, in values. Minimum: 0 (0 is ignored). Default: `xAxis.interval`, or chosen by the chart.   |
+| color              | [Color](/widgets/types#color) | Line color.                                                                                                                 |
+| width              | number                        | Line width, in pixels. Minimum: 0.                                                                                          |
+| dashed             | boolean or array              | `true` for a `[6, 4]` dash, or `[dash, gap]` in pixels (each at least 1).                                                   |
+
+When none of `color`, `width` and `dashed` is set, the grid uses thin blue-grey dashed lines (width `0.4`, dash `[8, 4]`). Once you set any of them, the others default to color `#33000000` (black at 20% opacity), width `1` and solid lines.
+
+### frame
+
+A border around the plot of `line`, `bar` and `scatter` charts. `frame: true` draws all four sides. An object turns the frame on and sets the keys below.
+
+| Property | Type                          | Description                                                                        |
+| :------- | :---------------------------- | :--------------------------------------------------------------------------------- |
+| show     | boolean                       | Draws the frame. Default: `true` when `frame` is an object.                        |
+| color    | [Color](/widgets/types#color) | Border color. Default: the grid's `color`, or `#33000000`.                         |
+| width    | number                        | Border width, in pixels. Minimum: 0. Default: the grid's `width`, or `1`.          |
+| top      | boolean                       | Draws the top side. Default: `true`.                                               |
+| right    | boolean                       | Draws the right side. Default: `true`.                                             |
+| bottom   | boolean                       | Draws the bottom side. Default: `true`. Replaced by `xAxis.line` when that is set. |
+| left     | boolean                       | Draws the left side. Default: `true`. Replaced by `yAxis.line` when that is set.   |
+
+### clip
+
+Cuts off the lines and dots of `line` and `scatter` charts where they go past the edge of the plot. Without it, they can draw over the axis labels. `clip: true` clips every side. An object picks the sides; each side defaults to `false`.
+
+| Property | Type    | Description                                 |
+| :------- | :------ | :------------------------------------------ |
+| top      | boolean | Clips at the top edge. Default: `false`.    |
+| bottom   | boolean | Clips at the bottom edge. Default: `false`. |
+| left     | boolean | Clips at the left edge. Default: `false`.   |
+| right    | boolean | Clips at the right edge. Default: `false`.  |
+
+Clipping is off by default so that a dot exactly on an edge is drawn whole.
+
+### legend
+
+A key of colors and names, drawn next to the chart. On `pie` and `doughnut` charts it lists the `labels`. On other charts it lists each series that has a `label`. The legend is hidden when there is nothing to list. `legend: true` shows it with the defaults below.
+
+| Property  | Type                                  | Description                                                                                                                                                               |
+| :-------- | :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| show      | boolean                               | Shows the legend. Default: `true` when `legend` is an object.                                                                                                             |
+| position  | string                                | Where the legend sits. Allowed values: `top`, `bottom`, `left`, `right`. Default: `bottom`.                                                                               |
+| textStyle | [TextStyle](/widgets/types#textstyle) | Style of the names. Default: the theme's small body text.                                                                                                                 |
+| iconSize  | number                                | Diameter of each color dot, in pixels. Minimum: 0. Default: `10`.                                                                                                         |
+| spacing   | number                                | Space between entries (half of it between the stacked entries of a `left` or `right` legend), and between the legend and the chart, in pixels. Minimum: 0. Default: `12`. |
+
+### touchTooltip
+
+The value shown while you touch a bar, a line point or a scatter dot. Line and bar tooltips show the series `label` and the value (`Goals: 3`); stacked bars show the bar's total; scatter tooltips show `(x, y)`. `touchTooltip: false` hides it. When the tooltip is hidden and there is no `onTap`, touch is turned off.
+
+| Property        | Type                                  | Description                                         |
+| :-------------- | :------------------------------------ | :-------------------------------------------------- |
+| show            | boolean                               | Shows the tooltip. Default: `true`.                 |
+| backgroundColor | [Color](/widgets/types#color)         | Background color. Default: a dark blue-grey.        |
+| textStyle       | [TextStyle](/widgets/types#textstyle) | Text style. Default: white, bold.                   |
+| borderRadius    | number                                | Corner radius, in pixels. Minimum: 0. Default: `4`. |
+
+### referenceLines
+
+A list of lines across the chart at a fixed value. A line with `y` is horizontal; a line with `x` is vertical. Lines without `x` or `y` are skipped. Horizontal lines are drawn on `line` and `bar` charts; vertical lines only on `line` charts.
+
+| Property   | Type                                  | Description                                                                               |
+| :--------- | :------------------------------------ | :---------------------------------------------------------------------------------------- |
+| y          | number                                | Draws a horizontal line at this y value.                                                  |
+| x          | number                                | Draws a vertical line at this x value. `line` charts only.                                |
+| color      | [Color](/widgets/types#color)         | Line color. Default: `#9E9E9E`.                                                           |
+| width      | number                                | Line width, in pixels. Minimum: 0. Default: `1`.                                          |
+| dashed     | boolean or array                      | `true` for a `[6, 4]` dash, or `[dash, gap]` in pixels (each at least 1). Default: solid. |
+| label      | string                                | Text shown on the line.                                                                   |
+| labelStyle | [TextStyle](/widgets/types#textstyle) | Style of the label. Default: the theme's small body text.                                 |
+
+### errorBars
+
+How the `xError` and `yError` of values are drawn on `line`, `bar` and `scatter` charts. Error bars are shown by default whenever values have errors. `errorBars: false` hides them.
+
+| Property   | Type                                  | Description                                                        |
+| :--------- | :------------------------------------ | :----------------------------------------------------------------- |
+| show       | boolean                               | Shows the error bars. Default: `true`.                             |
+| color      | [Color](/widgets/types#color)         | Line color. Default: `#757575`.                                    |
+| width      | number                                | Line width, in pixels. Minimum: 0. Default: `1`.                   |
+| capLength  | number                                | Width of the cap at each end, in pixels. Minimum: 0. Default: `8`. |
+| showValues | boolean                               | Writes the range next to each error bar. Default: `false`.         |
+| valueStyle | [TextStyle](/widgets/types#textstyle) | Style of those values. Default: color `#757575`, font size `12`.   |
+
+### zoom
+
+Pinch to zoom and drag to pan `line`, `bar` and `scatter` charts. Zoom is off until you set `axis`.
+
+| Property | Type    | Description                                                                                                                                                                                                                              |
+| :------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| axis     | string  | Which way the chart zooms. Allowed values: `none`, `horizontal`, `vertical`, `free`. Default: `none`. On a bar chart with `barStyle.alignment` set to `center`, `start` or `end`, `horizontal` is ignored and `free` acts as `vertical`. |
+| minScale | number  | Smallest zoom level. Minimum: 1. Default: `1`.                                                                                                                                                                                           |
+| maxScale | number  | Largest zoom level. Minimum: 1. Default: `2.5`.                                                                                                                                                                                          |
+| pan      | boolean | Allows dragging. Default: `true`.                                                                                                                                                                                                        |
+| scale    | boolean | Allows pinching to zoom. Default: `true`.                                                                                                                                                                                                |
+
+### onTap
+
+`onTap` runs when you tap a bar, a slice, a line point, a scatter dot or a radar value. The tapped value is in `event.data`:
+
+| Property    | Type    | Description                                                                               |
+| :---------- | :------ | :---------------------------------------------------------------------------------------- |
+| seriesIndex | integer | Index of the tapped series in `data`. On a stacked bar, the series of the tapped segment. |
+| index       | integer | Index of the tapped value in its series.                                                  |
+| series      | string  | The series' `label`, or `null`.                                                           |
+| label       | string  | The entry in `labels` at `index`, or `null`.                                              |
+| x           | number  | The value's x position.                                                                   |
+| value       | number  | The value's y value.                                                                      |
+
+Whole numbers are passed as integers, so `event.data.value` is `5`, not `5.0`.
+
+```yaml
+Chart:
+  type: bar
+  labels: [Mon, Tue, Wed]
+  data: [4, 7, 5]
+  onTap:
+    executeCode:
+      body: |
+        console.log(event.data.label + ': ' + event.data.value);
+```
+
+### Getters
+
+| Property | Type   | Description             |
+| :------- | :----- | :---------------------- |
+| type     | string | The current chart type. |
+| data     | any    | The `data` as given.    |
+| labels   | array  | The labels, as strings. |
+
+## Style groups
+
+### barStyle
+
+Used by `type: bar`, under `styles`.
+
+| Property        | Type                          | Description                                                                                                                                                                                                 |
+| :-------------- | :---------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| width           | number                        | Width of each bar, in pixels. Minimum: 0. Default: `8`.                                                                                                                                                     |
+| borderRadius    | number                        | Corner radius of each bar, in pixels. Minimum: 0. Limited to half the bar `width`. Default: half the bar `width` (fully rounded ends); use `0` for square corners.                                          |
+| groupSpace      | number                        | Space between groups of bars, in pixels. Used with `alignment` `center`, `start` or `end`. Minimum: 0. Default: `16`.                                                                                       |
+| barSpace        | number                        | Space between the bars of one group, in pixels. Minimum: 0. Default: `2`.                                                                                                                                   |
+| stacked         | boolean                       | Stacks the series on top of each other instead of side by side. Each segment uses its series color; `gradient`, per-bar `colors` and error bars are not used. Negative values count as 0. Default: `false`. |
+| alignment       | string                        | How the groups are spread across the chart. Allowed values: `start`, `end`, `center`, `spaceEvenly`, `spaceAround`, `spaceBetween`. Default: `spaceEvenly`.                                                 |
+| backgroundColor | [Color](/widgets/types#color) | Draws a track of this color behind each bar, up to `yAxis.max` or the highest bar.                                                                                                                          |
+| borderColor     | [Color](/widgets/types#color) | Bar border color. Default: black when `borderWidth` is set.                                                                                                                                                 |
+| borderWidth     | number                        | Bar border width, in pixels. Minimum: 0. Default: `1` when `borderColor` is set.                                                                                                                            |
+
+### lineStyle
+
+Used by `type: line`, under `styles`.
+
+| Property              | Type             | Description                                                                               |
+| :-------------------- | :--------------- | :---------------------------------------------------------------------------------------- |
+| width                 | number           | Line thickness, in pixels. Minimum: 0. Default: `2`.                                      |
+| curved                | boolean          | Draws smooth curves instead of straight segments. Default: `false`.                       |
+| curveSmoothness       | number           | How round the curves are. 0.0 to 1.0. Default: `0.35`.                                    |
+| preventCurveOvershoot | boolean          | Keeps curves from overshooting past the values. Default: `false`.                         |
+| stepped               | boolean          | Draws steps instead of slopes between values. Default: `false`.                           |
+| dashed                | boolean or array | `true` for a `[6, 4]` dash, or `[dash, gap]` in pixels (each at least 1). Default: solid. |
+| fillArea              | boolean          | Fills the area under each line with a shade of its color. Default: `false`.               |
+| fillOpacity           | number           | Opacity of that fill. 0.0 to 1.0. Default: `0.2`.                                         |
+| showDots              | boolean          | Shows a dot on each value. Default: `false`.                                              |
+| dotSize               | number           | Dot radius, in pixels, unless a point sets its own `size`. Minimum: 0. Default: `4`.      |
+
+### pieStyle
+
+Used by `type: pie` and `type: doughnut`, under `styles`.
+
+| Property      | Type                                  | Description                                                                                                                                                                                      |
+| :------------ | :------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| holeSize      | number or string                      | Radius of the empty middle: in pixels (`54`) or as a share of the chart's radius (`"50%"`). `0` draws a full pie. Limited to the chart's radius. Default: `"50%"` for `doughnut`, `0` for `pie`. |
+| holeColor     | [Color](/widgets/types#color)         | Fill color of the hole. Default: transparent.                                                                                                                                                    |
+| spacing       | number                                | Gap between slices, in pixels. Minimum: 0. Default: `0`.                                                                                                                                         |
+| startAngle    | number                                | Where the first slice starts, in degrees clockwise from 12 o'clock. Default: `0`.                                                                                                                |
+| showValues    | boolean                               | Writes each slice's value on it. Default: `false`.                                                                                                                                               |
+| valueType     | string                                | What `showValues` writes. Allowed values: `value` (the value itself), `percent` (its share of the total, such as `25%`). Default: `value`.                                                       |
+| valueStyle    | [TextStyle](/widgets/types#textstyle) | Style of the values. Default: white, bold, small body text.                                                                                                                                      |
+| valuePosition | number                                | Where the value sits in its slice: `0` is the inner edge, `1` the outer edge. 0.0 to 1.0. Default: `0.5`.                                                                                        |
+| borderColor   | [Color](/widgets/types#color)         | Slice border color. Default: white when `borderWidth` is set.                                                                                                                                    |
+| borderWidth   | number                                | Slice border width, in pixels. Minimum: 0. Default: `1` when `borderColor` is set.                                                                                                               |
+
+### radarStyle
+
+Used by `type: radar`, under `styles`.
+
+| Property         | Type                                  | Description                                                                             |
+| :--------------- | :------------------------------------ | :-------------------------------------------------------------------------------------- |
+| shape            | string                                | Shape of the grid. Allowed values: `circle`, `polygon`. Default: `circle`.              |
+| tickCount        | integer                               | Number of rings, each with a scale label. Minimum: 1. Default: `1`.                     |
+| tickStyle        | [TextStyle](/widgets/types#textstyle) | Style of the scale labels on the rings.                                                 |
+| labelStyle       | [TextStyle](/widgets/types#textstyle) | Style of the `labels` at the end of each axis. Default: the theme's small body text.    |
+| labelPosition    | number                                | How far out the axis labels sit, as a share of the radius. 0.0 to 1.0. Default: `0.2`.  |
+| minValueAtCenter | boolean                               | Puts the lowest value at the center instead of 0. Default: `false`.                     |
+| gridColor        | [Color](/widgets/types#color)         | Color of the rings and of the lines from the center (width 1). Default: black, width 2. |
+| borderColor      | [Color](/widgets/types#color)         | Color of the outer ring (width 1). Default: black, width 2.                             |
+| backgroundColor  | [Color](/widgets/types#color)         | Fill color inside the outer ring. Default: transparent.                                 |
+| lineWidth        | number                                | Outline width of each series, in pixels. Minimum: 0. Default: `2`.                      |
+| fillOpacity      | number                                | Opacity of each series' fill. 0.0 to 1.0. Default: `0.2`.                               |
+| dotSize          | number                                | Radius of the dot on each value, in pixels. Minimum: 0. Default: `3`.                   |
+
+### scatterStyle
+
+Used by `type: scatter`, under `styles`.
+
+| Property    | Type                          | Description                                                                          |
+| :---------- | :---------------------------- | :----------------------------------------------------------------------------------- |
+| dotSize     | number                        | Dot radius, in pixels, unless a point sets its own `size`. Minimum: 0. Default: `6`. |
+| borderColor | [Color](/widgets/types#color) | Dot border color. Default: transparent.                                              |
+| borderWidth | number                        | Dot border width, in pixels. Minimum: 0. Default: `0`.                               |
+
+## Examples
+
+### Line chart
+
+```yaml
+Chart:
+  type: line
+  labels: [Jan, Feb, Mar, Apr, May, Jun]
+  data:
+    - label: Revenue
+      values: [12, 19, 14, 22, 18, 25]
+      color: "#36A2EB"
+    - label: Costs
+      values: [8, 11, 10, 13, null, 15]
+      color: "#FF6384"
+  yAxis:
+    min: 0
+    max: 30
+    interval: 10
+    title: k USD
+  grid:
+    vertical: true
+    dashed: true
+  legend:
+    position: top
+  referenceLines:
+    - y: 20
+      label: Target
+      color: "#4CAF50"
+      dashed: [4, 4]
+  clip: true
+  styles:
+    height: 240
+    lineStyle:
+      curved: true
+      fillArea: true
+      showDots: true
+```
+
+### Bar chart
+
+```yaml
+Chart:
+  type: bar
+  labels: [Q1, Q2, Q3, Q4]
+  data:
+    - label: Online
+      values: [30, 42, 38, 51]
+      color: "#36A2EB"
+    - label: In store
+      values: [22, 25, 31, 28]
+      color: "#FF9F40"
+  yAxis:
+    min: 0
+    max: 100
+  legend: true
+  touchTooltip:
+    backgroundColor: "#333333"
+    borderRadius: 8
+  styles:
+    height: 240
+    barStyle:
+      width: 16
+      borderRadius: 4
+      stacked: true
+      backgroundColor: "#EEEEEE"
+```
+
+For horizontal bars, add `quarterTurns: 1`.
+
+### Pie chart
+
+```yaml
+Chart:
+  type: pie
+  labels: [Rent, Food, Travel, Other]
+  data:
+    - values: [1200, 450, 300, 150]
+      colors: ["#36A2EB", "#FF6384", "#FFCD56", "#4BC0C0"]
+  legend:
+    position: right
+  styles:
+    width: 200
+    pieStyle:
+      startAngle: 0
+      showValues: true
+      valueType: percent
+      borderColor: white
+      borderWidth: 2
+```
+
+### Doughnut chart
+
+```yaml
+Chart:
+  type: doughnut
+  labels: [Done, Remaining]
+  data:
+    - values: ["${tasks.done}", "${tasks.remaining}"]
+      colors: ["#4CAF50", "#E0E0E0"]
+  styles:
+    width: 120
+    height: 120
+    pieStyle:
+      holeSize: "60%"
+      spacing: 2
+```
+
+### Radar chart
+
+```yaml
+Chart:
+  type: radar
+  labels: [Speed, Power, Defense, Range, Stamina]
+  data:
+    - label: Player A
+      values: [80, 65, 70, 50, 90]
+      color: "#36A2EB"
+    - label: Player B
+      values: [60, 85, 55, 75, 70]
+      color: "#FF6384"
+  legend: true
+  styles:
+    height: 260
+    radarStyle:
+      shape: polygon
+      tickCount: 4
+      gridColor: "#DDDDDD"
+      borderColor: "#BBBBBB"
+      fillOpacity: 0.3
+```
+
+### Scatter chart
+
+```yaml
+Chart:
+  type: scatter
+  data:
+    - label: Group A
+      color: "#36A2EB"
+      values:
+        - [1, 2]
+        - [2, 3.5]
+        - { x: 3, y: 2.8, yError: 0.5 }
+        - { x: 4, y: 4.2, yError: [0.3, 0.8], size: 10, priority: 1 }
+    - label: Group B
+      color: "#FF6384"
+      values: [[1.5, 4], [2.5, 1.5], [3.5, 3]]
+  xAxis:
+    min: 0
+    max: 5
+    title: Hours
+  yAxis:
+    min: 0
+    max: 6
+  frame: true
+  zoom:
+    axis: free
+    maxScale: 4
+  styles:
+    height: 260
+    scatterStyle:
+      dotSize: 6
+      borderColor: white
+      borderWidth: 1
+```

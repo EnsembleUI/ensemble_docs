@@ -1,4 +1,4 @@
-{
+export default {
   "api-overview": {
     "title": "Overview"
   },

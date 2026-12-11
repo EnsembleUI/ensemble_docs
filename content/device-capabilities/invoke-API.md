@@ -2,24 +2,26 @@
 
 To check out examples of the invokeAPI action, go to the [Ensemble Kitchen Sink](https://studio.ensembleui.com/app/e24402cb-75e2-404c-866c-29e6c3dd7992/screen/e546b0d8-3220-4217-bd5c-181118154073).
 
-## API response object 
+## API response object
+
 Both the `onResponse` and `onError` actions provide reference to the API response object. The `response` object has the following propertuies available to you.
 
-| Property   | Type   | Description                                                                |
-| :--------- | :----- | :------------------------------------------------------------------------- |
-| statusCode         | number | Http status code. See details [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) |
-| body       | String | the actual body of the response. This is where you are mostly interested in. JSON responses are automatically parsed and made available. Other content-types are available as strings.                               |
-| headers     | array | Key value pairs of http response headers                  |
-| reasonPhrase | String | Phrase that describes the statusCode. Http response statusCode is a 3 digit number and reasonPhrase describes that number. For example - reasonPhrase for statusCode between 200 and 299 (inclusive) is Successful. More [here](https://www.ibm.com/docs/en/cics-ts/5.5?topic=concepts-status-codes-reason-phrases)                                         |
+| Property     | Type   | Description                                                                                                                                                                                                                                                                                                         |
+| :----------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| statusCode   | number | Http status code. See details [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)                                                                                                                                                                                                                      |
+| body         | String | the actual body of the response. This is where you are mostly interested in. JSON responses are automatically parsed and made available. Other content-types are available as strings.                                                                                                                              |
+| headers      | array  | Key value pairs of http response headers                                                                                                                                                                                                                                                                            |
+| reasonPhrase | String | Phrase that describes the statusCode. Http response statusCode is a 3 digit number and reasonPhrase describes that number. For example - reasonPhrase for statusCode between 200 and 299 (inclusive) is Successful. More [here](https://www.ibm.com/docs/en/cics-ts/5.5?topic=concepts-status-codes-reason-phrases) |
 
 ## API/invokeAPI properties
-| Property   | Type   | Description                                                                |
-| :--------- | :----- | :------------------------------------------------------------------------- |
-| id         | String | Give the API an ID allows you to bind to its result. e.g. ${apiId.body...} |
-| name       | String | Name of the API defined in the API section                                 |
-| inputs     | Object | Key value pairs ofinputs to be passed to API definition                    |
-| onResponse | Action | The action to handle the response. This action can access the `response` object. For example - `response.body` or event overwrite the body as `response.body = myJsonObject;`                                          |
-| onError    | Action | The action to handle errors. Just like onResponse, you have the `response` object available here so you can check `response.statusCode` to see what error was sent by the server and then use `response.body` to access the error response                                                |
+
+| Property   | Type   | Description                                                                                                                                                                                                                                |
+| :--------- | :----- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| id         | String | Give the API an ID allows you to bind to its result. e.g. ${apiId.body...}                                                                                                                                                                 |
+| name       | String | Name of the API defined in the API section                                                                                                                                                                                                 |
+| inputs     | Object | Key value pairs ofinputs to be passed to API definition                                                                                                                                                                                    |
+| onResponse | Action | The action to handle the response. This action can access the `response` object. For example - `response.body` or event overwrite the body as `response.body = myJsonObject;`                                                              |
+| onError    | Action | The action to handle errors. Just like onResponse, you have the `response` object available here so you can check `response.statusCode` to see what error was sent by the server and then use `response.body` to access the error response |
 
 **invokeAPI** is used for calling an API. You can call an API on events such as a button tap or on screen load. First, you have to declare an API:
 
@@ -35,8 +37,6 @@ API:
 Now to call the API on screen load, use the `onLoad` property of the view, there are two ways to call invokeAPI as well
 
 ##### 1. Using ensemble invokeAPI action.
-
-
 
 ````yaml
 View:
@@ -62,11 +62,7 @@ API:
     method: GET
 ````
 
-
-
 ##### 2. Using JavaScript code block to execute invokeAPI action.
-
-
 
 ````yaml
 View:
@@ -92,13 +88,9 @@ API:
     method: GET
 ````
 
-
-
 - **Its similar to previous only that we are now using Javascript code block**.
 
 To call an API on button tap, inside the body add a Button with `onTap` property:
-
-
 
 ```yaml
 View:
@@ -125,13 +117,9 @@ API:
     method: GET
 ```
 
-
-
 ## POST calls with input parameters
 
 You can also create a POST request and pass parameters to the API like this
-
-
 
 ```yaml
 View:
@@ -165,19 +153,15 @@ API:
             desc: "${name}"
 ```
 
-
-
 ## Handing errors
 
 To handle Errors, you can use the `onError` property:
-
-
 
 ```yaml
         - Text:
             text: Handle error
         - Button:
-            label: Call API 
+            label: Call API
             onTap:
               invokeAPI:
                 name: createToDoError
@@ -204,13 +188,9 @@ API:
       records: "this is not what the API expects"
 ```
 
-
-
 ## Use in code
 
 You can also call an API in code block.
-
-
 
 ```yaml
         - Button:
@@ -232,8 +212,6 @@ API:
     method: GET
 ```
 
-
-
 ## Properties for invokeAPI
 
 | Property   | Type   | Description                                                                |
@@ -244,4 +222,4 @@ API:
 | onResponse | Action | The action to handle the response                                          |
 | onError    | Action | The action to handle errors                                                |
 
-Details about API [here](/build/user-interface/1-page-structure)
+Details about API [here](/screens-and-widgets/screen-structure)

@@ -1,4 +1,5 @@
 import { EnsemblePreview } from '../../components/ensemble-preview';
+import { Callout } from 'nextra/components'
 
 # WebView widget
 
@@ -10,14 +11,21 @@ The WebView Widget enables seamless integration of web content within native app
   height="700px"
 />
 
+<Callout type="info">
+WebView is not available on Apple TV, because tvOS has no web engine. Don't use it on screens that run on Apple TV.
+</Callout>
+
 ## Properties
 
 | Property             | Type             | Description                                                                                                                                                                                                                                                                                                                                                                                                 |
 | :------------------- | :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| url                  | string           | Defines the web address (URL) to be loaded within the WebView widget.                                                                                                                                                                                                                                                                                                                                       |
+| url                  | string           | Defines the web address (URL) to be loaded within the WebView widget. Set either `url` or `html`, not both.                                                                                                                                                                                                                                                                                                 |
+| html                 | string           | iOS and Android only. An HTML document to render instead of loading a URL. Set either `html` or `url`, not both. See [Inline HTML](#inline-html).                                                                                                                                                                                                                                                           |
+| htmlBaseUrl          | string           | iOS and Android only. The base URL for the `html` content. Relative links and resources in the HTML resolve against it, and `cookies` and `cookieHeader` are set for its domain. Default: `https://ensemble.local/`.                                                                                                                                                                                        |
+| injectedJavaScript   | string           | iOS and Android only. JavaScript to run in the page each time a page finishes loading, before `onPageFinished` is called. See [Injected JavaScript](#injected-javascript).                                                                                                                                                                                                                                  |
 | headers              | object           | Key-value pairs of HTTP headers to be sent with WebView requests.                                                                                                                                                                                                                                                                                                                                           |
 | headerOverrideRules  | array            | Rules for overriding headers based on URL patterns. See [Header Override Rules](#header-override-rules) for details.                                                                                                                                                                                                                                                                                        |
-| cookies              | array            | Array of cookie objects for native applications. See [Cookies](#cookies) for details.                                                                                                                                                                                                                                                                                                                       |
+| cookies              | array            | Array of cookie objects for native applications. See [Cookies](/tips-and-tricks/cookies) for details.                                                                                                                                                                                                                                                                                                       |
 | cookieHeader         | string           | Direct set-cookie header string for native applications.                                                                                                                                                                                                                                                                                                                                                    |
 | javascriptChannels   | array            | Define named JavaScript channels to receive messages from the loaded page. See [JavaScript Channels](#javascript-channels) for details.                                                                                                                                                                                                                                                                     |
 | styles               | object           | [See properties](#styles)                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -55,6 +63,42 @@ For example - if you are displaying messages inside your webview and want the us
 ```
 
 In order to add additional schemes to the default schemes, specify the default schemes and the additional schemes as an array value of allowedLaunchSchemes. URL schemes such as http and https are included by default and cannot be overwritten.
+
+## Inline HTML
+
+Use `html` to render HTML that your app builds or receives from an API, without hosting it on a server. The HTML is loaded as UTF-8 `text/html`. Set `htmlBaseUrl` to the site that the HTML belongs to so that relative links, images and scripts load from it. Cookies from `cookies` and `cookieHeader` are set for the `htmlBaseUrl` domain, so you can send session cookies with requests from inline HTML. Inline HTML is not supported on web; use `url` there.
+
+```yaml
+- WebView:
+    id: articleView
+    html: ${getArticle.body.contentHtml}
+    htmlBaseUrl: https://news.example.com/
+    cookies: ${sessionCookies}
+    styles:
+      expanded: true
+```
+
+## Injected JavaScript
+
+Use `injectedJavaScript` to run your own script in the loaded page, for example to hide parts of a page or to send data back through a [JavaScript channel](#javascript-channels). The script runs after every page load, including pages the user navigates to inside the WebView. It is not supported on web.
+
+```yaml
+- WebView:
+    url: https://help.example.com
+    injectedJavaScript: |
+      document.querySelector('header').style.display = 'none';
+      AppBridge.postMessage(document.title);
+    javascriptChannels:
+      - name: AppBridge
+        onMessageReceived:
+          executeCode:
+            body: |
+              pageTitle.text = event.data.message;
+    styles:
+      expanded: true
+```
+
+On iOS and Android, the WebView rejects pages with invalid or self-signed TLS certificates, and safe browsing (fraudulent website warnings) is turned on.
 
 ## JavaScript Channels
 
@@ -161,4 +205,4 @@ The WebView widget provides the following methods:
 | captureWebPointer            | boolean           | Applicable for Web only. When overlaying widgets on top of certain HTML container (e.g. Maps), the mouse click is captured by the HTML container, causing issue interacting with the widget. Use this to capture and maintain the mouse pointer on your widget.                                                                   |
 | visibilityTransitionDuration | number            | Specify the duration in seconds when a widget animates between visible and not visible state. Note that setting this value will cause the widget to still occupy the UI space even when it is not visible.                                                                                                                        |
 | visible                      | boolean           | Toggle a widget visibility on/off. Note that an invisible widget will not occupy UI space, unless the visibilityTransitionDuration is specified.                                                                                                                                                                                  |
-| opacity                      | double            | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                 |
+| opacity                      | double            | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                                                                                                                         |

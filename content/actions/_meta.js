@@ -1,4 +1,4 @@
-{
+export default {
   "authenticate-by-biometric": {
     "title": "Authenticate by Biometric"
   },
@@ -23,6 +23,9 @@
   "close-all-dialogs": {
     "title": "Close All Dialogs"
   },
+  "connect-to-wifi": {
+    "title": "Connect to WiFi"
+  },
   "connect-wallet": {
     "title": "Connect Wallet"
   },
@@ -35,6 +38,9 @@
   "directory": {
     "title": "Directory"
   },
+  "dismiss-tooltip": {
+    "title": "Dismiss Tooltip"
+  },
   "dispatch-event": {
     "title": "Dispatch Event"
   },
@@ -43,9 +49,6 @@
   },
   "execute-code": {
     "title": "Execute Code"
-  },
-  "execute-condition": {
-    "title": "Execute Condition"
   },
   "execute-conditional-action": {
     "title": "Execute Conditional Action"
@@ -178,5 +181,8 @@
   },
   "upload-files": {
     "title": "Upload Files"
+  },
+  "wakelock": {
+    "title": "Wakelock"
   }
 }

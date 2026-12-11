@@ -1,4 +1,4 @@
-{
+export default {
   "setup-deeplink": {
     "title": "Setup DeepLink"
   },

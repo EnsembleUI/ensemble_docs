@@ -5,7 +5,7 @@
 ### Properties
 
 | Property      | Type   | Description                                                                        |
-| :---------    | :----- | :--------------------------------------------------------------------------------- |
+| :------------ | :----- | :--------------------------------------------------------------------------------- |
 | id            | string | Give the camera an ID, allows you to bind to its result. e.g. ${cameraId.files...} |
 | onComplete    | action | Execute an Action after completing capturing media                                 |
 | onClose       | action | Execute an Action on camera close                                                  |
@@ -30,8 +30,8 @@
 | minCountMessage         | string  | Custom message to show when captured/selected media is greater than minCount                                                   |
 | permissionDeniedMessage | string  | Set custom message when access to camera is denied                                                                             |
 | nextButtonLabel         | string  | Set custom label on next button.                                                                                               |
-| cameraRotateIcon        | widget  | Set custom icon for camera rotate button. [see here](/widget-reference/Icon)                                                   |
-| galleryPickerIcon       | widget  | Set custom icon for gallery picker button. [see here](/widget-reference/Icon)                                                  |
+| cameraRotateIcon        | widget  | Set custom icon for camera rotate button. [see here](/widgets/Icon)                                                            |
+| galleryPickerIcon       | widget  | Set custom icon for gallery picker button. [see here](/widgets/Icon)                                                           |
 | focusIcon               | widget  | Set custom icon for focus node.                                                                                                |
 | assistAngle             | object  | Show assist message whenever angle goes below minAngle or above minAngle. [see properties](#values-for-optionsassistangle)     |
 | assistSpeed             | object  | Show assist message whenever camera is moving faster than maxSpeed. [see properties](#values-for-optionsassistspeed)           |
@@ -86,11 +86,7 @@ View:
                         source: ${file.path}
 ```
 
-
-
 `openCamera` also comes with options
-
-
 
 ```yaml
 - Button:
@@ -118,15 +114,11 @@ View:
                 source: ${file.path}
 ```
 
-
-
 `openCamera` also comes with advance options
 
 - assistAngle, show message when phone angle goes below min angle or goes beyond max angle.
 - assistSpeed, show message when phone goes beyond max speed.
 - minCount/maxCount, type is a number and can also be set to `minCount: ${ensemble.storage.xyz}` to get a dynamic value
-
-
 
 ```yaml
 - Button:
@@ -149,14 +141,10 @@ View:
             assistSpeedMessage: Please try to speed below 10 km/hr.
 ```
 
-
-
 `openCamera` also comes with custom overlay widget
 
 - captureOverlay, crop image according to overlay widget.
 - height/width, required to specify the crop area of widget.
-
-
 
 ```yaml
 - Button:
@@ -165,13 +153,13 @@ View:
       openCamera:
         options:
           captureOverlay: true
-        
+
         loadingWidget:
           Progress:
             display: circular
             id: loading
-            visible: false 
-        
+            visible: false
+
         overlayWidget:
           Column:
             styles:
@@ -182,10 +170,7 @@ View:
                   source: https://i.imgur.com/rEYx444.png
 ```
 
-
 You can capture and upload to specified API
-
-
 
 ```yaml
         - Button:

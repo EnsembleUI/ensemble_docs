@@ -5,11 +5,9 @@ Welcome to our Animations page! Here, you'll learn how to bring your website to 
 Note: `Currently we only support page transition animations`.
 
 **Example**
-Let us take an example of how page transition animations work. We can make it work in teo ways either at the [Screen](#page-level-code) or in the [Theme](#theme).
+Let us take an example of how page transition animations work. We can make it work in teo ways either at the [Screen](#page-level) or in the [Theme](#theme).
 
 #### Page Level
-
-
 
 ```yaml
 - Button:
@@ -22,18 +20,13 @@ Let us take an example of how page transition animations work. We can make it wo
           duration: 250 # millisecond is default
 ```
 
-
-
-
 **Explanation**
 
 The `type` property under `transition` property for _NavigateScreen_ action allows you to chose kind of animation you want. There are [list](#list-of-animation-types) of options you can chose from.
 
 #### Theme
 
-We can also define animations in our App theme, here is how you can do it. You can learn more about theme [here]().
-
-
+We can also define animations in our App theme, here is how you can do it. You can learn more about theme [here](<>).
 
 ```yaml
 Transitions:
@@ -43,12 +36,9 @@ Transitions:
     duration: 300 # Millisecond
 ```
 
-
-
-
 **Explanation**
 
-Works similarly to page level transition in the screen but now we are defining it in [Theme]() which makes it applicable to page transitions across the whole App.
+Works similarly to page level transition in the screen but now we are defining it in [Theme](<>) which makes it applicable to page transitions across the whole App.
 
 #### List of Animation Types
 

@@ -13,18 +13,18 @@ The `showPaymentSheet` action displays Stripe's Payment Sheet, allowing users to
 
 #### properties.configuration
 
-| Property                   | Type   | Description                                                                  |
-| :------------------------- | :----- | :--------------------------------------------------------------------------- |
-| merchantDisplayName        | string | The merchant display name shown in the payment sheet.                        |
-| preferredNetworks          | array  | Preferred card networks (e.g., ["visa", "mastercard"]).                      |
-| customerId                 | string | Stripe customer ID (for returning customers).                                |
-| customerEphemeralKeySecret | string | Ephemeral key for the customer.                                              |
-| returnURL                  | string | Return URL after payment.                                                    |
-| primaryButtonLabel         | string | Label for the primary button.                                                |
-| applePay                   | object | Apple Pay configuration. [see properties](#propertiesapplepay)               |
-| googlePay                  | object | Google Pay configuration. [see properties](#propertiesgooglepay)             |
-| style                      | string | Payment sheet style: 'light', 'dark', or 'system'.                           |
-| billingDetails             | object | Billing details for the payment. [see properties](#propertiesbillingdetails) |
+| Property                   | Type   | Description                                                                               |
+| :------------------------- | :----- | :---------------------------------------------------------------------------------------- |
+| merchantDisplayName        | string | The merchant display name shown in the payment sheet.                                     |
+| preferredNetworks          | array  | Preferred card networks (e.g., ["visa", "mastercard"]).                                   |
+| customerId                 | string | Stripe customer ID (for returning customers).                                             |
+| customerEphemeralKeySecret | string | Ephemeral key for the customer.                                                           |
+| returnURL                  | string | Return URL after payment.                                                                 |
+| primaryButtonLabel         | string | Label for the primary button.                                                             |
+| applePay                   | object | Apple Pay configuration. [see properties](#propertiesconfigurationapplepay)               |
+| googlePay                  | object | Google Pay configuration. [see properties](#propertiesconfigurationgooglepay)             |
+| style                      | string | Payment sheet style: 'light', 'dark', or 'system'.                                        |
+| billingDetails             | object | Billing details for the payment. [see properties](#propertiesconfigurationbillingdetails) |
 
 #### properties.configuration.applePay
 
@@ -41,12 +41,12 @@ The `showPaymentSheet` action displays Stripe's Payment Sheet, allowing users to
 
 #### properties.configuration.billingDetails
 
-| Property | Type   | Description                                            |
-| :------- | :----- | :----------------------------------------------------- |
-| email    | string | Customer email address.                                |
-| phone    | string | Customer phone number.                                 |
-| name     | string | Customer name.                                         |
-| address  | object | Customer address. [see properties](#propertiesaddress) |
+| Property | Type   | Description                                                                       |
+| :------- | :----- | :-------------------------------------------------------------------------------- |
+| email    | string | Customer email address.                                                           |
+| phone    | string | Customer phone number.                                                            |
+| name     | string | Customer name.                                                                    |
+| address  | object | Customer address. [see properties](#propertiesconfigurationbillingdetailsaddress) |
 
 #### properties.configuration.billingDetails.address
 
@@ -211,8 +211,8 @@ View:
                               text: "There was an issue processing your payment. Please try again or contact support."
                           - Button:
                               label: Try Again
-                              onTap: 
+                              onTap:
                                 dismissDialog:
 ```
 
-This implementation provides a complete Stripe payment flow with proper error handling and user feedback. 
+This implementation provides a complete Stripe payment flow with proper error handling and user feedback.

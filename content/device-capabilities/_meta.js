@@ -1,4 +1,4 @@
-{
+export default {
   "check-permission": {
     "title": "Check Permission"
   },

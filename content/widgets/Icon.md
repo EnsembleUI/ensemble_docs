@@ -1,22 +1,22 @@
+import { Callout } from 'nextra/components'
+
 # Icon widget
 
 The Icon Widget enables easy integration of icons from popular libraries like FontAwesome, allowing for seamless customization and visually appealing designs within your application.
 
 [Test in Kitchen Sink](https://studio.ensembleui.com/app/e24402cb-75e2-404c-866c-29e6c3dd7992/screen/e7c686f5-b8a2-4670-9e6e-8fdb0fea768e)
 
-
 [List of supported icons](/widgets/icon2.md)
-
 
 ## Properties
 
-| Property | Type   | Description                                                                                                                                                                                                                                                                                                                                                             |
-| :------- | :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| icon     | string | Icon name from Material Icons or Font Awesome                                                                                                                                                                                                                                                                                                                           |
-| library  | [string](/widgets/icon2.md) | Which icon library to use, if there is no value for library then its considered to be default. `fontAwesome` `remix` ( for now only few remix icons are supported but we will support most them soon) You can check list of supported icons [here](/widgets/icon2.md) |
-| onTap    | action | Call Ensemble's built-in functions or execute code                                                                                                                                                                                                                                                                                                                      |
-| onTapHaptic | enum | The type of haptic to perform when icon is pressed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate |
-| styles   | object | [See properties](#styles)                                                                                                                                                                                                                                                                                                                                               |
+| Property    | Type                        | Description                                                                                                                                                                                                                                                           |
+| :---------- | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| icon        | string                      | Icon name from Material Icons or Font Awesome                                                                                                                                                                                                                         |
+| library     | [string](/widgets/icon2.md) | Which icon library to use, if there is no value for library then its considered to be default. `fontAwesome` `remix` ( for now only few remix icons are supported but we will support most them soon) You can check list of supported icons [here](/widgets/icon2.md) |
+| onTap       | action                      | Call Ensemble's built-in functions or execute code                                                                                                                                                                                                                    |
+| onTapHaptic | enum                        | The type of haptic to perform when icon is pressed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate                                                                                                                           |
+| styles      | object                      | [See properties](#styles)                                                                                                                                                                                                                                             |
 
 ### styles
 
@@ -26,7 +26,7 @@ The Icon Widget enables easy integration of icons from popular libraries like Fo
 | color                        | integer or string | The color of the icon, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`                                                                                                                                  |
 | splashColor                  | integer or string | If onTap is defined, this color will show up as a splash effect upon tapping the icon. Note that the effect only happens if backgroundColor is not set. which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange` |
 | visible                      | boolean           | Toggle a widget visibility on/off. Note that an invisible widget will not occupy UI space, unless the visibilityTransitionDuration is specified.                                                                                                                                                                                                                                                                                                      |
-| opacity                      | double                                        | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                 |
+| opacity                      | double            | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                                                                                                                                                                                                                                             |
 | elevation                    | integer           | The z-coordinate at which to place this material relative to its parent. A non-zero value will show a shadow, with its size relative to the elevation value. Minimum value: 0, Maximum value: 24                                                                                                                                                                                                                                                      |
 | elevationShadowColor         | integer or string | The shadow color for the elevation, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`                                                                                                                     |
 | elevationBorderRadius        | string or integer | The border radius of the widget.This can be specified using CSS-like notation with 1 to 4 integers. Minimum value: 0.                                                                                                                                                                                                                                                                                                                                 |
@@ -48,8 +48,8 @@ The Icon Widget enables easy integration of icons from popular libraries like Fo
 | size                         | integer           | Defines the dimensions or magnitude of an element, allowing control over its overall size within the layout.                                                                                                                                                                                                                                                                                                                                          |
 | visibilityTransitionDuration | integer           | Specify the duration in seconds when a widget animates between visible and not visible state. Note that setting this value will cause the widget to still occupy the UI space even when it is not visible.                                                                                                                                                                                                                                            |
 | visible                      | boolean           | Toggle a widget visibility on/off. Note that an invisible widget will not occupy UI space, unless the visibilityTransitionDuration is specified.                                                                                                                                                                                                                                                                                                      |
-| backgroundImage              | object            | Background image of the box. [see properties](#stylesbackgroundImage)                                                                                                                                                                                                                                                                                                                                                                                 |
-| backgroundGradient           | object            | Background gradient of the box [see properties ](#stylesbackgroundGradient)                                                                                                                                                                                                                                                                                                                                                                           |
+| backgroundImage              | object            | Background image of the box. [see properties](#stylesbackgroundimage)                                                                                                                                                                                                                                                                                                                                                                                 |
+| backgroundGradient           | object            | Background gradient of the box [see properties ](#stylesbackgroundgradient)                                                                                                                                                                                                                                                                                                                                                                           |
 | backgroundColor              | integer or string | Background color of the box. which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`                                                                                                                            |
 
 ### styles.backgroundGradient
@@ -79,3 +79,27 @@ The Icon Widget enables easy integration of icons from popular libraries like Fo
 | fitHeight | Scale the image to fit the height, and clipping the width if needed                                 |
 | none      | Center-Align the original image size, clipping the content if needed                                |
 | scaleDown | Center-Align the image and only scale down to fit. Image will not be scaled up to bigger dimension. |
+
+## TV
+
+On Android TV and Apple TV (only when `device.isTV` is true), an Icon with `onTap` takes D-pad focus when `styles.tvOptions.row` is set. The focused Icon shows the focus border and focus effects, and OK runs its `onTap`; holding OK runs it once unless `tvOptions.allowSelectRepeat` is `true`.
+
+```yaml
+Icon:
+  name: favorite
+  onTap:
+    navigateScreen:
+      name: Favorites
+  styles:
+    padding: 4
+    tvOptions:
+      row: 1
+      order: 2
+      scale: 1.2
+```
+
+<Callout type="warning">
+On TV, an Icon with only `tvOptions` does not receive focus. Also set a box style such as `padding`.
+</Callout>
+
+All widgets that take focus also accept the common `tvOptions` keys (`row`, `order`, `isRowEntryPoint`, focus border, `scale`, ...). See the [tvOptions reference](/tv/tv-options).

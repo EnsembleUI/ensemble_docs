@@ -50,7 +50,7 @@ The Date Widget facilitates the rendering of date input fields, providing a user
 | variant                      | string            | Select a pre-defined look and feel for this Input widget. This property can be defined in the theme to apply to all Input widgets. [see properties](#options-for-stylesvariant)                                                                                                                                                               |
 | visible                      | boolean           | Toggle a widget visibility on/off. Note that an invisible widget will not occupy UI space, unless the visibilityTransitionDuration is specified.                                                                                                                                                                                              |
 | visibilityTransitionDuration | number            | Specify the duration in seconds when a widget animates between visible and not visible state. Note that setting this value will cause the widget to still occupy the UI space even when it is not visible.                                                                                                                                    |
-| opacity                      | double                                        | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                 |
+| opacity                      | double            | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                                                                                                                                     |
 | stackPositionTop             | integer           | The distance of the child's top edge from the top of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                                 |
 | stackPositionBottom          | integer           | The distance that the child's bottom edge from the bottom of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                         |
 | stackPositionLeft            | integer           | The distance that the child's left edge from the left of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                             |
@@ -67,3 +67,19 @@ The Date Widget facilitates the rendering of date input fields, providing a user
 | :-------- | :------------------------------------------------------------------------------------------------------------------- |
 | box       | draw a Box border around this input widget. This property can be defined in the theme to apply to all Input widgets. |
 | underline | draw an Underline below this input widget. This property can be defined in the theme to apply to all Input widgets.  |
+
+## TV
+
+On Android TV and Apple TV (only when `device.isTV` is true), a Date input takes D-pad focus when `styles.tvOptions.row` is set, and OK interacts with it the same way a tap does. It honors the navigation keys `row`, `order`, `isRowEntryPoint`, `focusGroup`, `rememberRowPosition`, `edges`, `lockHorizontalNavigation` and `delegateHorizontalNavigation`, but keeps its own focus appearance: the focus border, the `scale`, `elevation` and `opacity` effects and the scroll keys in `tvOptions` don't apply, and its `hasFocus` getter is not updated.
+
+```yaml
+Date:
+  id: birthday
+  label: Date of birth
+  styles:
+    tvOptions:
+      row: 1
+      order: 0
+```
+
+All widgets that take focus also accept the common `tvOptions` keys (`row`, `order`, `isRowEntryPoint`, focus border, `scale`, ...). See the [tvOptions reference](/tv/tv-options).

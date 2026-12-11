@@ -6,7 +6,7 @@ Welcome to our Tips and Tricks page! Here, you'll find a collection of expert in
 
 - [Getting help from Ensemble team](/tips-and-tricks/getting-help)
 - [Securing API calls with SSL Configuration](/apis/api-ssl-configuration.md)
-- [Using local assets](/tips-and-tricks/using-local-assets)
+- [Using local assets](/extending-ensemble/local-assets)
 - [Managing Unnecessary Android Permissions](/tips-and-tricks/managing-android-permissions)
 
 ## UI and Styling
@@ -41,7 +41,7 @@ Welcome to our Tips and Tricks page! Here, you'll find a collection of expert in
 
 Below are some common error messages and their solutions:
 
-- [Widget requires a width](/error/no-bounded-width)
-- [Widget requires a height](/error/no-bounded-height)
-- [FlexRow requires a width for child distribution](/error/flexrow-no-bounded-width)
-- [FlexColumn requires a height for child distribution](/error/flexcolumn-no-bounded-height)
+- [Widget requires a width](/tips-and-tricks/no-bounded-width)
+- [Widget requires a height](/tips-and-tricks/no-bounded-height)
+- [FlexRow requires a width for child distribution](/tips-and-tricks/flexrow-no-bounded-width)
+- [FlexColumn requires a height for child distribution](/tips-and-tricks/flexcolumn-no-bounded-height)

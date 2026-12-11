@@ -10,11 +10,9 @@ navigateModalScreen action enables users to open a specific screen or page as a 
 | inputs         | object | Specify the key/value pairs to pass into the next Screen |
 | onModalDismiss | action | Execute an Action when the modal screen is dismissed     |
 
-**Note:** To close the modal from within the modal screen, just call the [navigateBack](7-navigateBack.md) action
+**Note:** To close the modal from within the modal screen, just call the [navigateBack](/actions/navigate-back) action
 
 **Example**
-
-
 
 ```yaml
 View:
@@ -47,7 +45,5 @@ View:
                   //with inputs
                   //ensemble.navigateModalScreen({name: 'Actions & events',inputs:{input1: 'abc', input2: 'ced'}} );
 ```
-
-
 
 You can try complete example [here](https://studio.ensembleui.com/app/e24402cb-75e2-404c-866c-29e6c3dd7992/screen/67ICgJIX0McKswXCybb0?propertyPanelEnabled=true&instantPreviewDisabled=false&editorV2Enabled=true)

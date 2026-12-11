@@ -1,4 +1,4 @@
-{
+export default {
   "accordion": {
     "title": "Accordion"
   },
@@ -13,6 +13,9 @@
   },
   "carousel": {
     "title": "Carousel"
+  },
+  "chart": {
+    "title": "Chart"
   },
   "chart-js": {
     "title": "Chart JS"

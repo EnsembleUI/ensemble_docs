@@ -1,7 +1,7 @@
 # Social Sign In
 
 Ensemble supports Social Sign in with Google and Apple. This guide will specifically target the **Sign in with Google** flow.
-For each service, we support three different mechanism for managing the signed-in users: [Client-side](#client-side), with your [Server](#Server-side), or with [Firebase](/authentication/firebase).
+For each service, we support three different mechanism for managing the signed-in users: [Client-side](#client-side), with your [Server](#server-side), or with [Firebase](/authentication/firebase).
 
 <video width="70%"  controls>
   <source src="/images/signin-client.mov" type="video/mp4">
@@ -10,10 +10,11 @@ For each service, we support three different mechanism for managing the signed-i
 </video>
 
 ## Client-side
+
 Ensemble supports Signing In from the client side without any backend server. User information is stored locally on the device.
 
-
 ### Build your screens on Studio
+
 First build a **Login** screen.
 
 ```yaml
@@ -37,7 +38,7 @@ View:
               padding: 0 0 20 0
 
         - SignInWithGoogle:
-            # Once signed in, go to the screen 'Home' 
+            # Once signed in, go to the screen 'Home'
             # Also clear all previous screens to prevent Back button navigation
             onSignedIn:
               navigateScreen:
@@ -45,13 +46,14 @@ View:
                 options:
                   clearAllScreens: true
 ```
+
 Now build the screen **Home** to show the currently logged-in user's information.
 
 ```yaml
 View:
   header:
     title: Welcome Home
-  
+
   # onLoad check if currently signed in. If not go to the Login screen
   onLoad:
     verifySignIn:
@@ -90,9 +92,10 @@ View:
                       clearAllScreens: true
 ```
 
-
 ## Server-side
+
 Currently Social Sign In with your custom Server has to be managed manually. Below is an example flow, and your implementation can varies per your needs.
+
 1. Use the Social Sign in to authenticate the user. This will return the idToken and the user information.
 2. Send this idToken to your server, which can validate that this idToken was issued by Google, extract the user information from the idToken, and return server-specific credentials (e.g. bearer token, cookies) for this user back to the client.
 3. The client can then save these credentials into storage and use them for subsequent requests.
@@ -133,16 +136,19 @@ API:
     parameters:
       token: ${token}
 ```
+
 ## Add Custom Widget to Google Sign-In Button
 
-**NOTE:**       This property only works for native applications (Android and iOS), on web it will not replace default Google Sign-In Button.
+**NOTE:** This property only works for native applications (Android and iOS), on web it will not replace default Google Sign-In Button.
 
 Ensemble allows you to replace the default `SignInWithGoogle` Widget UI with your own custom widget. By using the widget property within the `SignInWithGoogle` Widget, you can specify any widget to display in place of the default button. This feature enables full customization of the UI, while maintaining the same behavior for signing in and handling events.
 
-### How to Use the widget Property: ###
+### How to Use the widget Property:
+
 The `widget` property can be used inside the `SignInWithGoogle` Widget to define a custom widget. If this property is set, it will replace the default Google Sign-In button with the provided widget.
 
-### Example: ###
+### Example:
+
 ```yaml
 SignInWithGoogle:
   onSignedIn:

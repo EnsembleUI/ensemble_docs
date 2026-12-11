@@ -1,5 +1,7 @@
+import { Callout } from 'nextra/components'
 import BaseStyles from './_snippets/base-styles.md'
 import BoxStyles from './_snippets/box-styles.md'
+import TVOptions from './_snippets/tv-options.md'
 
 # Button widget
 
@@ -9,31 +11,33 @@ A control that can execute an action on tap or click.
 
 ## Properties
 
-| Property     | Type    | Description                                                                                                         |
-| :----------- | :------ | :------------------------------------------------------------------------------------------------------------------ |
-| label        | string  | The button label                                                                                                    |
-| enabled      | boolean | Enables or disables the interactivity and input functionality of the widget                                         |
-| submitForm   | boolean | If the button is inside a Form and upon on tap, it will execute the form's onSubmit action if this property is TRUE |
-| onTap        | [action](/actions/directory.md)  | Call Ensemble's built-in functions or execute code                                         |
-| onTapHaptic | enum | The type of haptic to perform when button is pressed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate     |
-| endingIcon   | object  | Icon placed behind the label, according to device text alignment                                                    |
-| startingIcon | object  | Icon placed in front of the label, according to device text alignment                                               |
-| gap          | integer | The gap between the starting icon and ending icon                                                                   |
+| Property     | Type                            | Description                                                                                                                                   |
+| :----------- | :------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| label        | string                          | The button label                                                                                                                              |
+| enabled      | boolean                         | Enables or disables the interactivity and input functionality of the widget                                                                   |
+| submitForm   | boolean                         | If the button is inside a Form and upon on tap, it will execute the form's onSubmit action if this property is TRUE                           |
+| onTap        | [action](/actions/directory.md) | Call Ensemble's built-in functions or execute code                                                                                            |
+| onTapHaptic  | enum                            | The type of haptic to perform when button is pressed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate |
+| endingIcon   | object                          | Icon placed behind the label, according to device text alignment                                                                              |
+| startingIcon | object                          | Icon placed in front of the label, according to device text alignment                                                                         |
+| gap          | integer                         | The gap between the starting icon and ending icon                                                                                             |
 
 ### Styles
 
-| Property     | Type    | Description                                                                                                         |
-| :----------- | :------ | :------------------------------------------------------------------------------------------------------------------ |
-| outline      | boolean | Whether the button should have an outline border instead of filled background |
-| color        | [integer or string](/widgets/types#Color) | Set the color for the button label starting with '0xFF' for full opacity. `transparent`, `black`, `blue`, `white`, `red`, `grey`, `teal`, `amber`, `pink`, `purple`, `yellow`, `green`, `brown`, `cyan`, `indigo`, `lime`, `orange` |
-| labelStyle   | object | An object that determines the size, color, and decoration of text |
+| Property   | Type                                      | Description                                                                                                                                                                                                                         |
+| :--------- | :---------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| outline    | boolean                                   | Whether the button should have an outline border instead of filled background                                                                                                                                                       |
+| color      | [integer or string](/widgets/types#color) | Set the color for the button label starting with '0xFF' for full opacity. `transparent`, `black`, `blue`, `white`, `red`, `grey`, `teal`, `amber`, `pink`, `purple`, `yellow`, `green`, `brown`, `cyan`, `indigo`, `lime`, `orange` |
+| labelStyle | object                                    | An object that determines the size, color, and decoration of text                                                                                                                                                                   |
 
 ### Box Styles (Inherited)
+
 This widget also inherits these styles
 
 <BoxStyles />
 
 ### Base Styles (Inherited)
+
 This widget also inherits these styles
 
 <BaseStyles />
@@ -46,7 +50,7 @@ This widget also inherits these styles
 | :------- | :------ | :------------------------------------------------- |
 | name     | string  | The name of the icon                               |
 | library  | string  | Which icon library to use. `default` `fontAwesome` |
-| color    | color   | (/widgets/types#Color)                    |
+| color    | color   | (/widgets/types#color)                             |
 | size     | integer |                                                    |
 
 ##### endingIcon
@@ -55,5 +59,34 @@ This widget also inherits these styles
 | :------- | :------ | :------------------------------------------------- |
 | name     | string  | The name of the icon                               |
 | library  | string  | Which icon library to use. `default` `fontAwesome` |
-| color    | color   | (/widgets/types#Color)                    |
+| color    | color   | (/widgets/types#color)                             |
 | size     | integer |                                                    |
+
+## TV
+
+On Android TV and Apple TV (when `device.isTV` is `true`), a Button takes D-pad focus when its `styles.tvOptions` has a `row`, and OK runs its `onTap`. Use the inherited `autofocus` style to choose the button that is focused when the screen opens: when `true`, the button takes focus when it first appears, so OK (or Enter on a keyboard) activates it. `autofocus` works on every platform. Default: `false`. Button has no TV-only properties. The `allowSelectRepeat` key has no effect on Button.
+
+```yaml
+Button:
+  id: playButton
+  label: Play
+  onTap:
+    navigateScreen:
+      name: Player
+  styles:
+    autofocus: true
+    borderRadius: 8
+    tvOptions:
+      row: 0
+      order: 0
+```
+
+<Callout type="warning">
+On TV, a Button with only `tvOptions` does not receive focus. Also set a box style such as `borderRadius` or `backgroundColor`.
+</Callout>
+
+See [Focus navigation](/tv/focus-navigation) for how rows and orders work.
+
+### Common tvOptions
+
+<TVOptions />

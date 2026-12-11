@@ -6,20 +6,22 @@ The GridView Widget empowers you to render grid-based layouts, enabling the disp
 
 ## Properties
 
-| Property      | Type   | Description                                                                             |
-| :------------ | :----- | :-------------------------------------------------------------------------------------- |
-| item-template | object | [See properties](#item-template)                                                        |
-| onItemTap     | action | Call Ensemble's built-in functions or execute code when tapping on an item in the list. The index of the item can be retrieved using 'selectedItemIndex'. You can access as this.selectedItemIndex. See example linked above |
-| onItemTapHaptic | enum | The type of haptic to perform when item is pressed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate |
-| styles        | object | [See properties](#styles)                                                               |
+| Property        | Type   | Description                                                                                                                                                                                                                  |
+| :-------------- | :----- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| item-template   | object | [See properties](#item-template)                                                                                                                                                                                             |
+| onItemTap       | action | Call Ensemble's built-in functions or execute code when tapping on an item in the list. The index of the item can be retrieved using 'selectedItemIndex'. You can access as this.selectedItemIndex. See example linked above |
+| onItemTapHaptic | enum   | The type of haptic to perform when item is pressed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate                                                                                  |
+| cacheExtent     | number | The distance in logical pixels before and after the visible area in which items are built ahead of time. A larger value makes fast scrolling smoother and uses more memory. Default: `500`.                                  |
+| styles          | object | [See properties](#styles)                                                                                                                                                                                                    |
 
 ### item-template
 
-| Property | Type   | Description                                                        |
-| :------- | :----- | :----------------------------------------------------------------- |
-| data     | string | Bind to an array of data from an API response or a variable        |
-| name     | string | Set the name to reference as you iterate through the array of data |
-| template |        | The widget to render for each item                                 |
+| Property | Type   | Description                                                                       |
+| :------- | :----- | :-------------------------------------------------------------------------------- |
+| data     | string | Bind to an array of data from an API response or a variable                       |
+| name     | string | Set the name to reference as you iterate through the array of data                |
+| template |        | The widget to render for each item                                                |
+| indexId  | string | Set the name to reference the current item's index (starting at 0) as you iterate |
 
 ### styles
 
@@ -47,8 +49,8 @@ The GridView Widget empowers you to render grid-based layouts, enabling the disp
 | padding                      | string or integer | Padding with CSS-style value                                                                                                                                                                                                                                                                                                      |
 | width                        | integer           | The width property determines the horizontal size of an element, allowing control over its width dimension within the layout.                                                                                                                                                                                                     |
 | height                       | integer           | The height property determines the vertical size of an element, allowing control over its height dimension within the layout.                                                                                                                                                                                                     |
-| backgroundImage              | object            | Background image of the box. [see properties](#stylesbackgroundImage)                                                                                                                                                                                                                                                             |
-| backgroundGradient           | object            | Background gradient of the box [see properties ](#stylesbackgroundGradient)                                                                                                                                                                                                                                                       |
+| backgroundImage              | object            | Background image of the box. [see properties](#stylesbackgroundimage)                                                                                                                                                                                                                                                             |
+| backgroundGradient           | object            | Background gradient of the box [see properties ](#stylesbackgroundgradient)                                                                                                                                                                                                                                                       |
 | backgroundColor              | integer or string | Background color of the box. which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`        |
 | expanded                     | boolean           | If the parent is a Row or Column, this flag will stretch this widget in the appropriate direction. (e.g. stretch horizontally for parent of type Row)                                                                                                                                                                             |
 | visibilityTransitionDuration | number            | Specify the duration in seconds when a widget animates between visible and not visible state. Note that setting this value will cause the widget to still occupy the UI space even when it is not visible.                                                                                                                        |
@@ -57,7 +59,7 @@ The GridView Widget empowers you to render grid-based layouts, enabling the disp
 | elevationBorderRadius        | string or integer | The border radius of the widget.This can be specified using CSS-like notation with 1 to 4 integers. Minimum value: 0.                                                                                                                                                                                                             |
 | alignment                    | string            | The alignment of the widget relative to its parent. `topLeft`, `topCenter`, `topRight`, `centerLeft`, `center`, `centerRight`, `bottomLeft`, `bottomCenter`, `bottomRight`                                                                                                                                                        |
 | visible                      | boolean           | Toggle a widget visibility on/off. Note that an invisible widget will not occupy UI space, unless the visibilityTransitionDuration is specified.                                                                                                                                                                                  |
-| opacity                      | double                                        | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                 |
+| opacity                      | double            | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                                                                                                                         |
 | fontSize                     | integer           | Sets the size of the text.                                                                                                                                                                                                                                                                                                        |
 | fontFamily                   | string            | Set the font family applicable for all widgets inside this container, see the list of all available font families [here](https://github.com/material-foundation/flutter-packages/blob/main/packages/google_fonts/generator/families_supported).                                                                                   |
 | gap                          | integer           | The gap between the children in the main direction                                                                                                                                                                                                                                                                                |
@@ -89,3 +91,41 @@ The GridView Widget empowers you to render grid-based layouts, enabling the disp
 | fitHeight | Scale the image to fit the height, and clipping the width if needed                                 |
 | none      | Center-Align the original image size, clipping the content if needed                                |
 | scaleDown | Center-Align the image and only scale down to fit. Image will not be scaled up to bigger dimension. |
+
+## TV
+
+On Android TV and Apple TV (when `device.isTV` is `true`), the user moves between grid items with the remote's D-pad and OK runs the focused item's `onTap`. GridView has no TV-only properties. To make an item reachable, give the widget in `template` a focus position with `styles.tvOptions`: `row` is the grid row and `order` is the column. With a fixed column count, compute both from the item index. Set `horizontalTileCount` to a single number so the column count is the same on every TV, and use the same number in the `row` and `order` expressions. Up and down then move to the item in the same column of the next row.
+
+```yaml
+GridView:
+  item-template:
+    data: ${getMovies.body.results}
+    name: movie
+    indexId: idx
+    template:
+      Column:
+        styles:
+          tvOptions:
+            row: ${1 + Math.floor(idx / 4)}
+            order: ${idx % 4}
+            scale: 1.05
+        onTap:
+          navigateScreen:
+            name: MovieDetails
+            inputs:
+              movie: ${movie}
+        children:
+          - Image:
+              source: ${movie.posterUrl}
+          - Text:
+              text: ${movie.title}
+  styles:
+    expanded: true
+    horizontalTileCount: 4
+    horizontalGap: 16
+    verticalGap: 16
+```
+
+Add an offset to `row` (here `1 +`) so the grid sits below widgets in earlier rows, such as a header or tab bar. The grid scrolls vertically to follow focus. See [Focus navigation](/tv/focus-navigation) and [Scrolling on TV](/tv/scrolling).
+
+All widgets that take focus also accept the common `tvOptions` keys (`row`, `order`, `isRowEntryPoint`, focus border, `scale`, ...). See the [tvOptions reference](/tv/tv-options).

@@ -73,14 +73,41 @@ The View widget defines the overall structure of a page, including properties li
 
 #### View.styles
 
-| Property               | Type                                              | Description                                                                                                                                                                                                                                                                                                                          |
-| :--------------------- | :------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| backgroundColor        | [Color](/widgets/types#color)                     | Background color for the screen starting with '0xFF' for full opacity e.g 0xFFCCCCCC. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange` |
-| backgroundImage        | [BackgroundImage](/widgets/types#backgroundimage) | Background image of the View.                                                                                                                                                                                                                                                                                                        |
-| useSafeArea            | boolean                                           | Applicable only when we don't have a header. If true, insert paddings around the body content to account for the devices' Safe Area (e.g. iPhone notch). Default is false.                                                                                                                                                           |
-| scrollableView         | boolean                                           | Specify if the content of this screen is scrollable with a global scrollbar. Using this also allows you to customize the scrolling experience of the header.                                                                                                                                                                         |
-| showNavigationIcon     | boolean                                           | For a screen with header, the App will automatically show the Menu, Back, or Close icon (for the modal screen) before the title. On the modal screen without the header, the Close icon will be shown. Set this flag to false if you wish to hide the icons and handle the navigation yourself.                                      |
-| navigationIconPosition | string                                            | On modal screen without a header, you can position the close button at the `start` or `end` of the screen. For left-to-right languages like English, start is on the left and end is on the right. This property has no effect on a screen with header.                                                                              |
+| Property               | Type                                              | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| :--------------------- | :------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| backgroundColor        | [Color](/widgets/types#color)                     | Background color for the screen starting with '0xFF' for full opacity e.g 0xFFCCCCCC. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`                                                                                                                                                                                                                                                                                                                                                                      |
+| backgroundImage        | [BackgroundImage](/widgets/types#backgroundimage) | Background image of the View.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| useSafeArea            | boolean                                           | Applicable only when we don't have a header. If true, insert paddings around the body content to account for the devices' Safe Area (e.g. iPhone notch). Default is false.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| scrollableView         | boolean                                           | Specify if the content of this screen is scrollable with a global scrollbar. Using this also allows you to customize the scrolling experience of the header.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| showNavigationIcon     | boolean                                           | For a screen with header, the App will automatically show the Menu, Back, or Close icon (for the modal screen) before the title. On the modal screen without the header, the Close icon will be shown. Set this flag to false if you wish to hide the icons and handle the navigation yourself.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| navigationIconPosition | string                                            | On modal screen without a header, you can position the close button at the `start` or `end` of the screen. For left-to-right languages like English, start is on the left and end is on the right. This property has no effect on a screen with header.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| background             | [Widget](/widgets)                                | **TV only (Android TV and Apple TV).** A widget drawn as the bottom-most layer of the screen, behind the header and body. Use it for full-screen artwork, gradients or images. When set, `backgroundColor`, `backgroundImage` and `backgroundGradient` are ignored, so add any color or image inside this widget. The background never takes D-pad focus and does not receive taps. Expressions in it are evaluated in the screen's scope. On phones, tablets and the web this property is ignored and the other background styles apply. A `Column` or `Row` with no children is not drawn, so add a `Spacer` child to a background-only container. See [View background on TV](#view-background-on-tv). |
+
+#### View background on TV
+
+```yaml
+View:
+  styles:
+    background:
+      Column:
+        styles:
+          backgroundGradient:
+            colors: [0xFF0B1A2E, 0xFF000000]
+            start: topCenter
+            end: bottomCenter
+        children:
+          - Spacer
+  body:
+    Column:
+      styles:
+        padding: 48
+        gap: 16
+      children:
+        - Text:
+            text: Featured
+        - Button:
+            label: Watch now
+```
 
 ## Header
 
@@ -98,6 +125,8 @@ The header contains the Safe Area (e.g. iPhone notch) and by default has the bac
 | titleWidget        | [Widget](/widgets) | Render this widget as the screen title                                                                                                                                                                                                |
 | styles             | object             | [see properties](#headerstyles)                                                                                                                                                                                                       |
 | flexibleBackground | [Widget](/widgets) | This widget (typically used as an background image) acts as the header's background, with the title bar and the bottom widget overlaid on top. On non-scrollable screen, its dimensions is dictated by the header's width and height. |
+| leadingWidget      | [Widget](/widgets) | Render this widget at the start of the title bar instead of the default navigation icon (menu, back or close). Use `styles.leadingWidth` to control the space it gets.                                                                |
+| collapsibleHeader  | object             | Collapse or expand a fixed (non-scrollable) header. Can also be set under `styles`. [see properties](#headercollapsibleheader)                                                                                                        |
 
 #### Header.styles
 
@@ -111,18 +140,135 @@ The header contains the Safe Area (e.g. iPhone notch) and by default has the bac
 | titleBarHeight    | integer                       | For consistency, the header's title bar has the default fixed height of 56 regardless of its content. You may adjust its height here. Minimum value is `0`                                                                                                                                                                                                                     |
 | flexibleMinHeight | integer                       | Applicable only if scrollableView is enabled. This attribute effectively sets the header's min height on scrolling (header's height will varies between the flexibleMinHeight and flexibleMaxHeight). Note that this attribute will be ignored if smaller than the titleBarHeight                                                                                              |
 | flexibleMaxHeight | integer                       | Applicable only if scrollableView is enabled. This attribute effectively sets the header's max height on scrolling (header's height will varies between the flexibleMinHeight and flexibleMaxHeight). This attribute will be ignored if smaller than the flexibleMinHeight                                                                                                     |
-| animation         | object                        |  [see properties](#headerstylesanimation)                                                                                                          |
-| scrollMode   | enum                          |  Specify if header stays `pinned` or goes up `floating`, when page is scrolled up.                                                                                                                                               |
+| animation         | object                        | [see properties](#headerstylesanimation)                                                                                                                                                                                                                                                                                                                                       |
+| scrollMode        | enum                          | Specify if header stays `pinned` or goes up `floating`, when page is scrolled up.                                                                                                                                                                                                                                                                                              |
+| leadingWidth      | integer                       | Width reserved for the leading area of the title bar (the navigation icon or `leadingWidget`), in logical pixels. Minimum value: `0`. When omitted, the default width of `56` is used. Not applied when the screen uses `scrollableView: true`.                                                                                                                                |
+
 > Note: When the entire View is specified as scrollable, flexible background's height can vary in height (hence flexible) on scroll with a parallax effect.
+
+The following header uses a wider custom leading widget:
+
+```yaml
+View:
+  header:
+    titleText: Library
+    leadingWidget:
+      Image:
+        source: https://example.com/logo.png
+        styles:
+          width: 96
+    styles:
+      leadingWidth: 120
+  body:
+    Text:
+      text: Your saved items
+```
 
 #### Header.styles.animation
 
-| Property          | Type                          | Description                                                                                                                                                                                                                                                                                                                                                                    |
-| :---------------- | :---------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enabled           | boolean                       | Animation behaviour `true` or `false`.                                           |
-| duration          | integer                       | Specify time in `milliseconds` for which animation must play.                    |
-| curve             | string                        | Specify animation curve like `easeIn` `easeOut` or `linear`.                     |
-| animationType             | enum                        | Specify animation type that'll play when scrolled such as `fade` or `drop`. default value: `drop`.                    |
+| Property      | Type    | Description                                                                                        |
+| :------------ | :------ | :------------------------------------------------------------------------------------------------- |
+| enabled       | boolean | Animation behaviour `true` or `false`.                                                             |
+| duration      | integer | Specify time in `milliseconds` for which animation must play.                                      |
+| curve         | string  | Specify animation curve like `easeIn` `easeOut` or `linear`.                                       |
+| animationType | enum    | Specify animation type that'll play when scrolled such as `fade` or `drop`. default value: `drop`. |
+
+#### Header.collapsibleHeader
+
+Use `collapsibleHeader` to show and hide a fixed header (a header on a screen without `scrollableView: true`). Set it directly under `header` or under `header.styles`. When you set it directly under `header`, the header must also have a `styles` block.
+
+| Property | Type    | Description                                                                                                                                                                                                                                                     |
+| :------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enabled  | boolean | Turn on the collapsible behavior. Default: `false`.                                                                                                                                                                                                             |
+| visible  | boolean | An expression that shows (`true`) or hides (`false`) the header, for example `${ensemble.storage.showHeader}`. Changes to storage values used in the expression update the header. When omitted on TV, the header collapses based on focus instead (see below). |
+
+**Focus-driven header on TV**
+
+On TV (Android TV and Apple TV), a fixed header with `collapsibleHeader.enabled: true` and no `visible` expression expands and collapses with focus:
+
+- When focus is in the header, the header is expanded to `flexibleMaxHeight` (or its collapsed height when `flexibleMaxHeight` is not set) and shows its `flexibleBackground`.
+- When focus moves to the body, the header collapses to `flexibleMinHeight` (or `titleBarHeight` when `flexibleMinHeight` is not set or is smaller than `titleBarHeight`) and the `flexibleBackground` moves out of view. The body resizes with the header.
+- The screen starts with the header expanded, and it collapses as soon as focus enters the body.
+- `styles.animation` controls the transition: `animationType: drop` (slide) or `fade`, plus `duration` and `curve`. When `animation` is omitted, the header resizes and the background slides over 200 milliseconds with an `easeInOut` curve. When `animation` is set, also set `duration`; without it the change is instant. With `animation.enabled: true` the title also moves out while the header is expanded and back in when it collapses; otherwise the title stays in place.
+- The compact header needs a focusable `titleWidget` or `leadingWidget` so the user can move focus back up into it.
+
+This behavior does not apply to screens with `scrollableView: true` or to phones, tablets and the web. See [TV overview](/tv/overview).
+
+```yaml
+View:
+  header:
+    titleWidget:
+      Button:
+        label: Menu
+        styles:
+          tvOptions:
+            row: 0
+            order: 0
+            isRowEntryPoint: true
+    flexibleBackground:
+      Column:
+        styles:
+          padding: 24
+          gap: 16
+        children:
+          - Text:
+              text: Welcome back
+          - Row:
+              styles:
+                gap: 16
+              children:
+                - Button:
+                    label: Home
+                    styles:
+                      tvOptions:
+                        row: 1
+                        order: 0
+                        isRowEntryPoint: true
+                - Button:
+                    label: Movies
+                    styles:
+                      tvOptions:
+                        row: 1
+                        order: 1
+                - Button:
+                    label: Series
+                    styles:
+                      tvOptions:
+                        row: 1
+                        order: 2
+    collapsibleHeader:
+      enabled: true
+    styles:
+      titleBarHeight: 64
+      flexibleMinHeight: 64
+      flexibleMaxHeight: 200
+      animation:
+        enabled: true
+        animationType: drop
+        duration: 250
+        curve: easeInOut
+  body:
+    Column:
+      styles:
+        padding: 48
+        gap: 16
+      children:
+        - Button:
+            label: Continue watching
+            styles:
+              tvOptions:
+                row: 2
+                order: 0
+                isRowEntryPoint: true
+        - Button:
+            label: Recommended for you
+            styles:
+              tvOptions:
+                row: 3
+                order: 0
+                isRowEntryPoint: true
+```
+
 ## Menu
 
 Ensemble provides support for five menu types that offer extensive customization options, including the ability to add custom items which are indeed `custom widgets`. These menu types allow users to meet their unique design needs or client requirements. Below, you will find detailed information about each menu type, including the supported properties, styles, and illustrative examples for better understanding.
@@ -142,7 +288,7 @@ This is the navigation bar at the bottom of the screen, typical of most iOS and 
 
 | Property                | Type                          | Description                                                                                                                                                                                                                                                                                                                          |
 | :---------------------- | :---------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| icon                    | string                        | Icon name from ` Material Icons``Font Awesome``Remix ` or `custom font icons`.                                                                                                                                                                                                                                                       |
+| icon                    | string                        | Icon name from `Material Icons``Font Awesome``Remix` or `custom font icons`.                                                                                                                                                                                                                                                         |
 | iconLibrary             | string                        | Enables the usage of various icon libraries like `FontAwesome`, `Remix`, `Material Icons` or `custom icon` fonts within ensemble.                                                                                                                                                                                                    |
 | label                   | string                        | Defines the text displayed below the icon, providing a descriptive title or name for the menu item                                                                                                                                                                                                                                   |
 | page                    | string                        | The new page to navigate to on click                                                                                                                                                                                                                                                                                                 |
@@ -150,7 +296,7 @@ This is the navigation bar at the bottom of the screen, typical of most iOS and 
 | visible                 | boolean                       | Mark this item as visible. Default is `true`                                                                                                                                                                                                                                                                                         |
 | floating                | boolean                       | Mark this item as a floating icon                                                                                                                                                                                                                                                                                                    |
 | floatingMargin          | integer or string             | The margin around the floating.                                                                                                                                                                                                                                                                                                      |
-| floatingAlignment       | string                        | How to align the floating in the BottomNavBar. The values are ` left``center``right ` and `none`                                                                                                                                                                                                                                     |
+| floatingAlignment       | string                        | How to align the floating in the BottomNavBar. The values are `left``center``right` and `none`                                                                                                                                                                                                                                       |
 | color                   | [Color](/widgets/types#color) | Unselected icon color, starting with '0xFF' for full opacity e.g 0xFFCCCCCC. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`          |
 | selectedColor           | [Color](/widgets/types#color) | Selected icon color, starting with '0xFF' for full opacity e.g 0xFFCCCCCC. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`            |
 | backgroundColor         | [Color](/widgets/types#color) | Background color of the box. which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`           |
@@ -323,8 +469,8 @@ View:
             closeDrawer:
 ```
 
-
 You can program either drawer using these actions:
+
 - `openDrawer`: Opens the drawer programmatically
 - `closeDrawer`: Closes the currently open drawer
 
@@ -371,7 +517,7 @@ A fixed navigation menu to the 'start' of the screen (left for most languages, r
 
 | Property    | Type    | Description                                                                                                                       |
 | :---------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------- |
-| icon        | string  | Icon name from ` Material Icons``Font Awesome``Remix ` or `custom font icons`.                                                    |
+| icon        | string  | Icon name from `Material Icons``Font Awesome``Remix` or `custom font icons`.                                                      |
 | iconLibrary | string  | Enables the usage of various icon libraries like `FontAwesome`, `Remix`, `Material Icons` or `custom icon` fonts within ensemble. |
 | label       | string  | Defines the text displayed below the icon, providing a descriptive title or name for the menu item                                |
 | page        | string  | The new page to navigate to on click                                                                                              |
@@ -505,7 +651,7 @@ View:
   # Set the view to be scrollable
   styles:
     scrollableView: true
-menu:
+  menu:
     BottomNavBar:
       styles:
         shadowColor: 0xFFFD451C

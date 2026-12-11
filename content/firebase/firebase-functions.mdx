@@ -1,0 +1,167 @@
+---
+title: "Calling Firebase Functions APIs"
+description: "Learn how to integrate and call Firebase Functions in your Ensemble applications"
+---
+
+import { Callout } from 'nextra/components'
+
+# Calling Firebase Functions APIs
+
+[Firebase Functions](https://firebase.google.com/docs/functions) let you run backend code in response to events triggered by Firebase features and HTTPS requests. Ensemble integrates with Firebase Functions, so you can call your callable (`onCall`) functions from your app the same way you call any other API.
+
+Firebase Functions run on a serverless architecture that scales automatically with demand. They suit Ensemble applications that need backend logic without managing a server.
+
+<Callout type="warning">
+  Calling Firebase Functions requires a configured Firebase project. Set it up first, as described in [Configure Ensemble app](/firebase/configuration#2-configure-ensemble-app).
+</Callout>
+
+## 1. Environment Configuration
+
+### Setting Up API Providers
+
+In your Ensemble application, open the settings section and go to the environment variables. Add or update the following variables:
+
+- `api_providers`: Include `firebase` in the value. This tells your app to use Firebase Functions as an API provider. If `firebase` is missing, every Firebase Function call returns an error.
+- `firebase_config`: The Firebase configuration file described in [Make a Configuration File](/firebase/configuration#make-a-configuration-file).
+
+**Example**:
+![api_providers environment variable](/images/firebase/firebasefunction.png)
+
+<Callout type="info">
+You can use several API providers at once by separating them with commas, for example `firestore,firebase`. Do not add spaces around the commas.
+</Callout>
+
+## 2. Types of Firebase Functions Operations
+
+A Firebase Function is defined in the `API` section like any other API, with `type: firebaseFunction`.
+
+| Property | Type   | Description                                                                                                                                                                       |
+| :------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type     | string | Must be `firebaseFunction`.                                                                                                                                                       |
+| name     | string | The name of the callable function to invoke. Function names are case-sensitive. Required: if it is empty, the call returns an error.                                              |
+| region   | string | The region the function is deployed to. Default: `us-central1`.                                                                                                                   |
+| data     | object | The payload sent to the function. Each value can be static or use `${...}` bindings. If `data` is not set, `body` is used instead. When neither is set, an empty payload is sent. |
+| inputs   | array  | Names of inputs the API expects. You can reference them in `data`.                                                                                                                |
+
+### Basic Function Call:
+
+This operation calls a Firebase Function without any parameters.
+
+**Example (Simple function call):**
+
+```yaml
+API:
+  testFunction:
+    type: firebaseFunction
+    name: helloWorld
+```
+
+**Explanation:**
+
+- `type: firebaseFunction`: Specifies that the API calls a Firebase Function.
+- `name`: The name of the Firebase Function to call.
+
+### Function Call with Data:
+
+This operation calls a Firebase Function with input parameters.
+
+**Example (Function with parameters):**
+
+```yaml
+API:
+  createUser:
+    inputs:
+      - email
+      - displayName
+    type: firebaseFunction
+    name: createCustomUser
+    region: europe-west1
+    data:
+      email: ${email}
+      displayName: ${displayName}
+      role: user
+```
+
+**Explanation:**
+
+- `inputs`: Dynamic values passed to the API when you invoke it.
+- `region`: The region the function is deployed to. Omit it for functions in `us-central1`.
+- `data`: The payload sent to the Firebase Function. Values can be static or use `${variableName}` bindings.
+
+## 3. Response Handling of Firebase Functions
+
+Firebase Function APIs return responses like HTTP APIs. On success, `body` contains the value returned by the function and `statusCode` is `200`. On failure, `body` contains the error message and `statusCode` is `500`.
+
+### 1. Making an API call:
+
+```yaml
+invokeAPI:
+  name: getUserData
+  inputs:
+    userId: ${userID}
+```
+
+You can also use `onResponse` and `onError` on Firebase Function API calls to work with the response.
+
+### 2. Complete Function Definition with Response Handling:
+
+```yaml
+API:
+  getUserData:
+    inputs:
+      - userId
+    type: firebaseFunction
+    name: fetchUserProfile
+    data:
+      userId: ${userId}
+      includeStats: true
+    onResponse:
+      executeCode:
+        body: |-
+          console.log('User data fetched successfully');
+          console.log(response.body);
+          userNameText.text = response.body.user.name;
+          userEmailText.text = response.body.user.email;
+    onError:
+      executeCode:
+        body: |-
+          console.log('Failed to fetch user data');
+          console.log(response.body);
+          errorText.text = "Error: " + response.body;
+```
+
+### 3. Using response in UI Components:
+
+Firebase Function responses can be used in UI components the same way as HTTP API responses:
+
+```yaml
+Column:
+  styles:
+    visible: '${getUserData.isSuccess ? true : false}'
+  children:
+    - Text:
+        id: userNameText
+        text: "Name: ${getUserData.body.user.name}"
+    - Text:
+        id: userEmailText
+        text: "Email: ${getUserData.body.user.email}"
+    - Text:
+        text: "Last Login: ${getUserData.body.user.lastLogin}"
+```
+
+## 4. Troubleshooting
+
+### Common Issues
+
+- Make sure `api_providers` includes `firebase` and `firebase_config` contains a valid configuration for each platform you target.
+- Ensure the Firebase Functions are deployed and accessible.
+- Verify that function names match exactly (they are case-sensitive).
+- Set `region` when the function is not deployed to `us-central1`.
+- Confirm the device has an internet connection.
+
+### Debug Tips
+
+- Use `console.log` in `onResponse` and `onError` handlers to inspect responses.
+- Check the Firebase Console for function logs and error details.
+- Test functions independently in the Firebase Console.
+- Verify the function's permissions and authentication requirements. If you enabled [Firebase App Check](/firebase/firebase-appcheck) enforcement for your functions, make sure App Check is configured in your app.

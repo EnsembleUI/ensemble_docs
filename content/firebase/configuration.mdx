@@ -2,13 +2,14 @@ import { Callout } from 'nextra/components'
 
 # Configuration of Firebase Project with Ensemble App
 
-Application's performance significantly increases with ⁤Integrating Firebase with our Ensemble project. ⁤⁤Firebase offers some services, such as real-time databases, authentication, analytics, and cloud messaging, which can help streamline backend development, 
+Application's performance significantly increases with ⁤Integrating Firebase with our Ensemble project. ⁤⁤Firebase offers some services, such as real-time databases, authentication, analytics, and cloud messaging, which can help streamline backend development,
 improve user engagement, and provide deep insights into user behavior. ⁤⁤Using Firebase with Ensemble allows us to focus more on our application's core features and user experience, while Firebase handles the backend.
 ⁤Now, let's dive into the configuration steps:
 
-
 ## Prerequisites
+
 Before we start configuration, ensure that we have the following in place:
+
 1. Ensemble project to integrate with Firebase.
 2. Head over to the [Firebase console](https://console.firebase.google.com/) and create a new project or use an existing one.
 
@@ -17,6 +18,7 @@ Before we start configuration, ensure that we have the following in place:
 Firebase supports integration with various app platforms. Here's a breakdown for each platform:
 
 ![All Apps](/images/firebase/addApp.png)
+
 #### Android
 
 - Click the Android icon(looks like a little robot) to start the setup.
@@ -28,7 +30,6 @@ Firebase supports integration with various app platforms. Here's a breakdown for
 
 - Click "Register app" to complete this step.
 - Finally, download a file called "google-services.json". This file holds all the secret handshake information Firebase needs to talk to our app.
-
 
 #### iOS
 
@@ -52,8 +53,10 @@ Firebase supports integration with various app platforms. Here's a breakdown for
 ![All Apps](/images/firebase/allApps.png)
 
 ## 2. Configure Ensemble app
-Now that we've registered our app with Firebase and downloaded the configuration files, 
+
+Now that we've registered our app with Firebase and downloaded the configuration files,
 it's time to establish the connection within our Ensemble project.
+
 #### Make a Configuration File
 
 The first step involves creating a configuration file that stores Firebase project details specific to our chosen platform (iOS, Android, or Web). This file
@@ -81,15 +84,22 @@ acts as a translator between our app and Firebase, providing the necessary infor
   }
 }
 ```
+
 After we have replaced the placeholder hashtags (#) in our configuration file, it will look like this:
 
 ![Configuration File](/images/firebase/configfile.png)
 
 #### Update Environmental Variables
 
-Within our Ensemble application, navigate to the settings section and look for the option to manage environmental variables. Here, we'll create two new variables:
-- `api_providers`: Set the value of this variable to `firestore`. This tells our app to use Firebase Firestore as a data provider.
+Within our Ensemble application, navigate to the settings section and look for the option to manage environmental variables. Here, we'll create the following variables:
+
+- `api_providers`: Set the value of this variable to `firestore`. This tells our app to use Firebase Firestore as a data provider. To also call [Firebase Functions](/firebase/firebase-functions), use `firestore,firebase` (comma-separated, no spaces).
 - `firestore_config`: This is where you'll paste the complete configuration file we created earlier, including the replaced values from our downloaded configuration files.
+- `firebase_config`: Required when using [Firebase Functions](/firebase/firebase-functions) or [Firebase App Check](/firebase/firebase-appcheck). Use the same configuration file format and values as above.
+
+<Callout type="info">
+  The `firebase_config` environment variable follows the same structure and values as `firestore_config`. If `firestore_config` is not set, Firestore uses `firebase_config` instead, so you can keep a single configuration when both point to the same Firebase project.
+</Callout>
 
 ![Environment Variables](/images/firebase/envVari.png)
 

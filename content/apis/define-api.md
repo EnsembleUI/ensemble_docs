@@ -71,3 +71,24 @@ API:
       title: "${productTitle}" # example of a dynamic data that is set based on the inputs
       source: MyApp # example of a static data that is always passed
 ```
+
+## apiSecureStorage
+
+Inside an API definition, you can read values from secure storage with `${apiSecureStorage.<key>}`. This does not require callbacks or async handling: Ensemble reads the stored values before it sends the request.
+
+`apiSecureStorage` is available in the `headers` and `body` of HTTP and [SSE](/apis/sse) APIs. It contains the values saved with [saveKeychain](/actions/save-keychain).
+
+### Example
+
+```yaml
+API:
+  createToDo:
+    uri: https://api.example.com/todos
+    method: POST
+    headers:
+      Authorization: "Bearer ${apiSecureStorage.authToken}"
+    body:
+      records:
+        - fields:
+            desc: "${apiSecureStorage.userName} ${ensemble.storage.counter}"
+```

@@ -10,7 +10,7 @@ connectWallet action enables users to establish a connection between their digit
 | wcProjectId | string | Wallet connect project Id, get it from wallet connect dashboard   |
 | onComplete  | action | Execute another Action upon successful upload of files            |
 | onError     | action | Execute an Action when uploader fails with error(s)               |
-| appMetaData | object | [see properties](#propertiesappMetaData)                          |
+| appMetaData | object | [see properties](#propertiesappmetadata)                          |
 
 #### properties.appMetaData
 
@@ -22,8 +22,6 @@ connectWallet action enables users to establish a connection between their digit
 | iconUrl     | string | Url path of your app's icon                                  |
 
 **Example**
-
-
 
 ```yaml
 View:
@@ -79,7 +77,5 @@ View:
         - Markdown:
             id: address
 ```
-
-
 
 complete example [here](https://studio.ensembleui.com/app/e24402cb-75e2-404c-866c-29e6c3dd7992/screen/MnW9B85MmtqPXLEdZETu?propertyPanelEnabled=true&instantPreviewDisabled=false&editorV2Enabled=true)
