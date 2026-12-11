@@ -181,5 +181,8 @@ export default {
   },
   "upload-files": {
     "title": "Upload Files"
+  },
+  "wakelock": {
+    "title": "Wakelock"
   }
 }

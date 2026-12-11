@@ -4,5 +4,11 @@ export default {
   },
   "firestore-operations": {
     "title": "Firestore"
+  },
+  "firebase-appcheck": {
+    "title": "Firebase App Check"
+  },
+  "firebase-functions": {
+    "title": "Firebase Functions"
   }
 }

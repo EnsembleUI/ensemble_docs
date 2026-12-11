@@ -1,0 +1,123 @@
+import { Callout } from 'nextra/components'
+
+# Firebase App Check Configuration
+
+[Firebase App Check](https://firebase.google.com/docs/app-check) helps protect your backend resources from abuse by blocking requests that do not come from your verified app. Ensemble integrates with Firebase App Check, so requests your app sends to Firebase services carry an App Check token that Firebase can verify.
+
+App Check works alongside your existing Firebase services. Once it is enabled, the Firebase SDKs attach the App Check token to each request, and you decide in the Firebase Console which services enforce it.
+
+<Callout type="warning">
+  App Check requires a configured Firebase project. Set it up first, as described in [Configure Ensemble app](/firebase/configuration#2-configure-ensemble-app).
+</Callout>
+
+<Callout type="info">
+  Ensemble activates App Check on Android and iOS only. No web provider (reCAPTCHA) is configured, so App Check does not run in web builds. If you enforce App Check for a service, requests from the web version of your app to that service are rejected.
+</Callout>
+
+## 1. Environment Configuration
+
+In your Ensemble application, open the settings section and go to the environment variables. Add the following variables:
+
+- `firebase_app_check`: Set the value to `true` to enable App Check. Any other value, or leaving it out, keeps App Check disabled.
+- `firebase_config`: The Firebase configuration file described in [Make a Configuration File](/firebase/configuration#make-a-configuration-file). App Check is activated on the Firebase app created from this configuration. It is required: App Check initialization fails without it.
+
+**Example**:
+![firebase_app_check environment variable](/images/firebase/appcheck.png)
+
+**Explanation**:
+Enables App Check when the app starts. App Check tokens are then sent with the requests that the Firebase app created from `firebase_config` makes, such as [Firebase Functions](/firebase/firebase-functions) calls. Firestore calls also carry the token when `firestore_config` is the same as `firebase_config` (or is not set), because both providers then share one Firebase app.
+
+## 2. Types of App Check Operations
+
+App Check uses a different attestation provider depending on the platform and build mode:
+
+| Build               | Android        | iOS            |
+| :------------------ | :------------- | :------------- |
+| Debug               | Debug provider | Debug provider |
+| Profile and release | Play Integrity | App Attest     |
+
+### Debug Token Setup:
+
+Debug builds use the debug provider, which does not attest the device. To run your app with App Check in development, register the debug token in the App Check section of the Firebase Console for your project.
+For release builds, register your app's SHA-256 certificate fingerprint for Play Integrity (Android) and enable App Attest for your app (iOS) in the Firebase Console.
+
+1. **Example (Android Debug Token Extraction)**:
+
+```bash
+# Run the application in debug mode
+flutter run
+
+# Find the debug token in the device logs
+adb logcat | grep "debug secret"
+```
+
+**Explanation**:
+
+- `flutter run`: Starts your application in debug mode.
+- `adb logcat | grep "debug secret"`: Filters the log output to the line that contains the App Check debug token.
+- Copy the token from that line and add it under **Manage debug tokens** for your Android app in the Firebase Console.
+
+2. **Example (iOS Debug Token)**:
+   Run the app from Xcode in debug mode. The App Check debug provider prints the debug token to the Xcode console. Copy it and add it under **Manage debug tokens** for your iOS app in the Firebase Console.
+
+### Conditional App Check:
+
+App Check applies to every request made through the Firebase app, so you control enforcement per service in the Firebase Console rather than per API in your app. For example, you can enforce App Check for Firebase Functions while leaving Firestore unenforced.
+
+**Example (Firebase Function protected by App Check)**:
+
+```yaml
+API:
+  secureFunction:
+    inputs:
+      - userId
+    type: firebaseFunction
+    name: sensitiveOperation
+    # The App Check token is attached automatically when firebase_app_check is true
+    data:
+      userId: ${userId}
+      operation: transfer
+```
+
+## 3. Response and Monitoring of App Check Operations
+
+When App Check enforcement rejects a request, the API call fails and its `onError` handler runs. You can use it to log or report the failure.
+
+### 1. Making API calls with App Check monitoring:
+
+```yaml
+invokeAPI:
+  name: secureFunction
+  inputs:
+    userId: ${userID}
+  onResponse:
+    executeCode:
+      body: |-
+        console.log('Request accepted');
+  onError:
+    executeCode:
+      body: |-
+        console.log('Request failed: ' + response.body);
+```
+
+## 4. Troubleshooting Common App Check Issues
+
+### Debug Token Issues
+
+<Callout type="error">
+**Debug Token Not Working**: Make sure the token is copied without extra spaces, that it is added to the correct app in the Firebase Console, and that you are running a debug build.
+</Callout>
+
+### Production Verification Failures
+
+<Callout type="error">
+**App Check Failing in Production**: Verify that Play Integrity and App Attest are configured in the Firebase Console, that your app is signed with the certificate whose SHA-256 fingerprint you registered, and that your Android app is distributed through Google Play (including internal testing).
+</Callout>
+
+### Web Requests Rejected
+
+<Callout type="error">
+**Requests from Web Fail**: App Check does not run in web builds of an Ensemble app. If the web version of your app calls a service that enforces App Check, those requests are rejected.
+</Callout>
+
+By enabling Firebase App Check, you add a layer of protection that keeps unauthorized clients away from your Firebase resources.

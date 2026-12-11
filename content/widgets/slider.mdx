@@ -25,20 +25,44 @@ The `Slider` widget provides an intuitive way for users to select a value or ran
 
 The base properties define the fundamental behavior and appearance of the slider.
 
-| Property     | Type    | Description                                                         |
-| :----------- | :------ | :------------------------------------------------------------------ |
-| id           | string  | Unique identifier for the slider                                    |
-| className    | string  | Custom class name for styling                                       |
-| label        | string  | Text label for the slider                                           |
-| labelHint    | string  | Additional hint text below the label                                |
-| required     | boolean | Whether user input is required. Defaults to `false`                 |
-| enabled      | boolean | Whether the slider is interactive. Defaults to `true`               |
-| initialValue | number  | Starting value of the slider. Defaults to `0`                       |
-| min          | number  | Minimum selectable value. Defaults to `0`                           |
-| max          | number  | Maximum selectable value. Defaults to `1`                           |
-| divisions    | integer | Number of discrete steps. If not set, the slider will be continuous |
-| styles       | object  | [See properties](#styles)                                           |
-| onChange     | Action  | Action triggered when value changes                                 |
+| Property     | Type    | Description                                                                                                                                                                                                                                                         |
+| :----------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| id           | string  | Unique identifier for the slider                                                                                                                                                                                                                                    |
+| className    | string  | Custom class name for styling                                                                                                                                                                                                                                       |
+| label        | string  | Text label for the slider                                                                                                                                                                                                                                           |
+| labelHint    | string  | Additional hint text below the label                                                                                                                                                                                                                                |
+| required     | boolean | Whether user input is required. Defaults to `false`                                                                                                                                                                                                                 |
+| enabled      | boolean | Whether the slider is interactive. Defaults to `true`                                                                                                                                                                                                               |
+| initialValue | number  | Starting value of the slider. Defaults to `0`                                                                                                                                                                                                                       |
+| min          | number  | Minimum selectable value. Defaults to `0`                                                                                                                                                                                                                           |
+| max          | number  | Maximum selectable value. Defaults to `1`                                                                                                                                                                                                                           |
+| divisions    | integer | Number of discrete steps. If not set, the slider will be continuous                                                                                                                                                                                                 |
+| styles       | object  | [See properties](#styles)                                                                                                                                                                                                                                           |
+| onChange     | Action  | Action triggered when value changes                                                                                                                                                                                                                                 |
+| enableRange  | boolean | Shows two thumbs so the user selects a range instead of a single value. The thumbs start at `startValue` and `endValue`, and `initialValue` is ignored. `onChange` receives the new range as `event.data.startValue` and `event.data.endValue`. Defaults to `false` |
+| startValue   | number  | Initial position of the lower thumb when `enableRange` is `true`. Keep it between `min` and `max` and not greater than `endValue`. Defaults to `0`                                                                                                                  |
+| endValue     | number  | Initial position of the upper thumb when `enableRange` is `true`. Keep it between `min` and `max` and not less than `startValue`. Defaults to `1`                                                                                                                   |
+
+Example: a range slider.
+
+```yaml
+Column:
+  children:
+    - Slider:
+        id: priceRange
+        min: 0
+        max: 500
+        divisions: 50
+        enableRange: true
+        startValue: 50
+        endValue: 300
+        onChange: |
+          //@code
+          rangeLabel.text = event.data.startValue + ' - ' + event.data.endValue;
+    - Text:
+        id: rangeLabel
+        text: 50 - 300
+```
 
 ## Style Properties
 

@@ -61,6 +61,31 @@ View:
       text: Pixel ratio is ${device.pixelRatio}
 ```
 
+## device.wakelockEnabled
+
+Returns `true` while the screen wakelock is enabled, which keeps the screen from turning off because of inactivity, and `false` when the device follows its normal screen timeout. The value is read from the device when the app starts and updated each time the [wakelock action](/actions/wakelock) runs.
+
+Changing the wakelock does not re-evaluate bindings such as `${device.wakelockEnabled}`, so read the value in code, for example in the action's `onComplete`.
+
+```yaml
+View:
+  body:
+    Column:
+      styles: { gap: 16, padding: 24 }
+      children:
+        - Text:
+            id: wakelockStatus
+            text: "Wakelock is ${device.wakelockEnabled ? 'enabled' : 'disabled'}"
+        - Button:
+            label: Toggle Wakelock
+            onTap:
+              wakelock:
+                enable: ${!device.wakelockEnabled}
+                onComplete: |
+                  //@code
+                  wakelockStatus.text = 'Wakelock is ' + (device.wakelockEnabled ? 'enabled' : 'disabled');
+```
+
 ## TV detection
 
 Use these properties to adapt a screen when your app runs on a TV. Each one is available as a property (`device.isTV`) and as a method (`device.isTV()`), and returns `true` or `false`.

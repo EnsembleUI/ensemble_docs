@@ -2,7 +2,7 @@ import { Callout } from 'nextra/components'
 
 # Calling Cloud Firestore APIs
 
-[Cloud Firestore](https://firebase.google.com/docs/firestore) is a flexible, scalable database for mobile, web, and server development from Firebase and Google Cloud. Ensemble platform provides a deep integration with the Firestore DB and allows you to call operations on your data in Firestore effortlessly. 
+[Cloud Firestore](https://firebase.google.com/docs/firestore) is a flexible, scalable database for mobile, web, and server development from Firebase and Google Cloud. Ensemble platform provides a deep integration with the Firestore DB and allows you to call operations on your data in Firestore effortlessly.
 
 Unlike traditional relational databases, Firestore offers a document-based structure well-suited for storing and managing various data types within oour app. Firestore is a great choice for Ensemble applications because it provides simplified data modeling, Offline Persistence, Real-time Updates, and API Convenience to interact with data.⁤
 
@@ -17,19 +17,25 @@ Now, let's dive into performing basic operations on our Firestore database:
 ## Firestore Data types
 
 ### Timestamp
-Following methods are available for Firestore's Timestamp type. 
+
+Following methods are available for Firestore's Timestamp type.
 
 #### Timestamp.now()
+
 Static method. Returns a Timestamp representing the current time.
 
 Example
+
 ```js
 var currentTimestamp = Timestamp.now();
 console.log(currentTimestamp);
 ```
+
 #### Timestamp.fromDate(date)
+
 Static method. Creates a Timestamp from a JavaScript [Date](https://docs.ensembleui.com/javascript-reference/Date) object.
 Example
+
 ```js
 var specificDate = new Date('2024-08-05T12:34:56Z');
 var specificTimestamp = Timestamp.fromDate(specificDate);
@@ -37,9 +43,11 @@ console.log(specificTimestamp);
 ```
 
 #### Timestamp.fromMillis(milliseconds)
+
 Static method. Creates a Timestamp from a given number of milliseconds since the Unix epoch (January 1, 1970).
 
 Example
+
 ```js
 var milliseconds = 1691237696123; // Milliseconds since the Unix epoch
 var timestampFromMillis = Timestamp.fromMillis(milliseconds);
@@ -47,26 +55,34 @@ console.log(timestampFromMillis);
 ```
 
 #### new Timestamp(seconds, nanoseconds)
+
 Constructor. Creates a Timestamp object from a given number of seconds since the Unix epoch and additional nanoseconds.
 
 Example
+
 ```js
 var seconds = 1691237696;
 var nanoseconds = 123456789;
 var customTimestamp = new Timestamp(seconds, nanoseconds);
 console.log(customTimestamp);
 ```
+
 #### toDate()
+
 Converts a Timestamp to the number of milliseconds since the Unix epoch.
 Example
+
 ```js
 var milliseconds = customTimestamp.toMillis();
 console.log(milliseconds);
 ```
+
 #### valueOf()
+
 Returns the number of milliseconds since the Unix epoch, similar to toMillis(). It’s used when Timestamp is compared to other values in arithmetic operations.
 
 Example
+
 ```js
 var value = customTimestamp.valueOf();
 console.log(value);
@@ -75,33 +91,40 @@ console.log(value);
 Following properties are also available on each `Timestamp` object
 
 #### seconds
+
 The number of seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z.
 
 Example
+
 ```js
 var timestamp = new Timestamp(10,0);
 console.log(timestamp.seconds); //prints 10
 ```
+
 #### nanoseconds
+
 The number of nanoseconds of UTC time since Unix epoch 1970-01-01T00:00:00Z.
 
 Example
+
 ```js
 var timestamp = new Timestamp(10,0);
 console.log(timestamp.nanoseconds); //prints 0
 ```
+
 ### FieldValue
 
-Other than `isEqual`, Ensemble platform supports all the methods for [FieldValue](https://firebase.google.com/docs/reference/js/v8/firebase.firestore.FieldValue). 
+Other than `isEqual`, Ensemble platform supports all the methods for [FieldValue](https://firebase.google.com/docs/reference/js/v8/firebase.firestore.FieldValue).
 
-All the methods are static and are called exactly the same way as you could call in js, see [this](https://firebase.google.com/docs/reference/js/v8/firebase.firestore.FieldValue) for example. 
+All the methods are static and are called exactly the same way as you could call in js, see [this](https://firebase.google.com/docs/reference/js/v8/firebase.firestore.FieldValue) for example.
 
 See the following paragraphs for examples of how to use `FieldValue.serverTimestamp()`
 
 ## 1. Creating a Firestore Collection
 
-To store data in Firestore, we need to create a collection. A collection in Firestore is a container for documents, 
+To store data in Firestore, we need to create a collection. A collection in Firestore is a container for documents,
 which are individual pieces of data. Each document contains a set of key-value pairs. Follow the given steps to create a collection:
+
 - Go to the Firebase Console.
 - Select our project.
 - Navigate to Firestore Database in the side menu.
@@ -116,25 +139,31 @@ which are individual pieces of data. Each document contains a set of key-value p
 </Callout>
 
 ## 2. Types of Firestore Operations
+
 Firestore offers various operations to interact with our data. Here's a breakdown of some core operations along with demo API calls for our Ensemble app
 
 ### Get:
+
 This operation retrieves data from our Firestore collections. We can either retrieve entire collections or use queries to filter and sort our data.
+
 1. **Example (Get all users)**:
+
 ```yaml
 getUsers:
   type: firestore
   path: users
   listenForChanges: true
 ```
+
 **Explanation**:
+
 - `type: firestore`: Specifies that the operation is for Firestore and it is not a RestAPI.
 - `path`: The path to the collection or document from where we wanna retrieve the data.
 - `listenForChanges`: The operation will listen for real-time updates if set to true and triggers the UI to update.
-> Default vale for `operation` is set to `add` if not mentioned.
+  > Default vale for `operation` is set to `add` if not mentioned.
 
-> Note: When `listenForChanges` is set to `true`, the first response from the API will be `{"message": "Subscribed to API", "documents": []}`. Be aware of this if your response handling involves checking whether `documents` is empty.
-2. **Example (Get user using multiple filters)**:
+> Note: When `listenForChanges` is set to `true`, the first response from the API will be `{"message": "Subscribed to API", "documents": []}`. Be aware of this if your response handling involves checking whether `documents` is empty. 2. **Example (Get user using multiple filters)**:
+
 ```yaml
 getSpecificUsers:
   inputs:
@@ -152,13 +181,17 @@ getSpecificUsers:
 ```
 
 **Explanation**:
+
 - `inputs`: We can also use dynamic variables in the path or a query.
 - `path`: Path can be any based on our collections and documents we are trying to access.
 - `query`: Filters the data based on the conditions such as [where](https://cloud.google.com/firestore/docs/query-data/queries). [orderBy, Limit](https://cloud.google.com/firestore/docs/query-data/order-limit-data).
 
 ### Add:
+
 The `add` operation creates a new document in a collection with a specified or auto-generated ID.
+
 1. **Example**:
+
 ```yaml
 createProject:
   inputs:
@@ -174,14 +207,25 @@ createProject:
     description: ${proDes}
     createdAt: ${FieldValue.serverTimestamp()}
 ```
+
 **Explanation**:
+
 - `operation: add`: Indicates that a new document will be created.
 - `data`: The fields and values for the new document. Note how `FieldValue` is being used to tell Firestore to set the server timestamp
 
 ### Set:
-The `set` operation can create a new document if it does not exist but if the document already exists, `set` will overwrite 
-the entire document with the data provided, unless we use the `merge` option.
-1. **Example**:
+
+The `set` operation can create a new document if it does not exist but if the document already exists, `set` will overwrite
+the entire document with the data provided, unless you pass `mergeOptions`.
+
+| Property                 | Type    | Description                                                                                                                                                                                |
+| :----------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| mergeOptions             | object  | Optional. Merges `data` into an existing document instead of overwriting it. When omitted, or when it sets neither key below, `set` overwrites the whole document.                         |
+| mergeOptions.merge       | boolean | When `true`, writes every field in `data` and keeps the document's other existing fields. Default: `false`.                                                                                |
+| mergeOptions.mergeFields | array   | A list of field names. Only these fields are written; other fields in `data` are ignored, and the document's other existing fields are kept. Every listed field must be present in `data`. |
+
+1. **Basic example (overwrites the entire document)**:
+
 ```yaml
 setProject:
   inputs:
@@ -189,7 +233,6 @@ setProject:
     - projectID
     - proName
     - proDes
-    - proFiles
   type: firestore
   path: users/${userId}/Projects/${projectID}
   operation: set
@@ -199,12 +242,61 @@ setProject:
     setAt: ${FieldValue.serverTimestamp()}
 ```
 
-### Update:
-The `update` operation only updates the fields specified in the provided data. If the document does not exist, `update` 
-will fail with an error.
-1. **Example**:
+2. **Example with `merge: true` (writes all fields in `data`, keeps the others)**:
+
 ```yaml
-inputs:
+setProject:
+  inputs:
+    - userId
+    - projectID
+  type: firestore
+  path: users/${userId}/Projects/${projectID}
+  operation: set
+  mergeOptions:
+    merge: true
+  data:
+    description: "Updated description"
+    updatedAt: ${FieldValue.serverTimestamp()}
+```
+
+**Explanation**: If the document exists, only `description` and `updatedAt` are updated and all other existing fields are kept. If the document does not exist, it is created with the provided data.
+
+3. **Example with `mergeFields` (writes only the listed fields)**:
+
+```yaml
+setProject:
+  inputs:
+    - userId
+    - projectID
+  type: firestore
+  path: users/${userId}/Projects/${projectID}
+  operation: set
+  mergeOptions:
+    mergeFields:
+      - status
+      - updatedAt
+  data:
+    status: "active"
+    description: "This will be ignored"
+    updatedAt: ${FieldValue.serverTimestamp()}
+```
+
+**Explanation**: Only `status` and `updatedAt` are written to the document. The `description` field in `data` is ignored because it is not listed in `mergeFields`.
+
+<Callout type="info">
+  If both `merge` and `mergeFields` are provided, `mergeFields` takes priority.
+</Callout>
+
+### Update:
+
+The `update` operation only updates the fields specified in the provided data. If the document does not exist, `update`
+will fail with an error.
+
+1. **Example**:
+
+```yaml
+updateProject:
+  inputs:
     - userId
     - projectID
   type: firestore
@@ -212,13 +304,16 @@ inputs:
   operation: update
   data:
     # Below files will be stored as Array of objects.
-    files: [{ name: "index.js" , lines: 78 },{ name: "LMS.js" , lines: 245 }] 
+    files: [{ name: "index.js" , lines: 78 },{ name: "LMS.js" , lines: 245 }]
     lastUpdated: ${FieldValue.serverTimestamp()}
 ```
 
 ### Delete:
+
 The `delete` operation removes a document from a collection.
+
 1. **Example**:
+
 ```yaml
 deleteProject:
   inputs:
@@ -230,8 +325,11 @@ deleteProject:
 ```
 
 ### Collection Group:
+
 The `isCollectionGroup` feature is used to retrieve specific collections from any collection. For example, if we have 100 documents in the `users` collection and each document has a sub-collection named `projects`, the `isCollectionGroup` feature helps in getting all `projects` directly rather than iterating through each document.
+
 1. **Example**:
+
 ```yaml
 getAllProjects:
   type: firestore
@@ -240,18 +338,24 @@ getAllProjects:
 ```
 
 ## 3. Response of Firestore Operations
+
 When performing Firestore operations, we may need to manipulate the responses to fit our application's needs. Below are some common ways demonstrating how to use YAML for API calls, handle states, and display data in our app.
+
 #### 1. Firstly, we will make an API call as follow:
+
 ```yaml
 invokeAPI:
   name: getProjects
   inputs:
     userId: ${userID}
 ```
+
 > We can also use `onResponse` & `onError` on firebase API calls and can perform operations on response.
 
 #### 2. Using response in `Column`:
+
 To display data based on the API call's state (loading, success, error), you can use the following structure:
+
 ```yaml
 Column:
   children:
@@ -279,13 +383,16 @@ Column:
           - Text:
               text: "An error has occurred"
 ```
+
 - Explanation:
   - The first child `Column` is visible only when the API call is loading `(visible: '${getProjects.isLoading ? true : false}')`. It shows a circular progress indicator.
   - The second child `Column` is visible only when the API call is successful `(visible: '${getProjects.isSuccess ? true : false}')`. It iterates over the documents in the response body using item-template.
   - The third child `Column` is visible only when there is an error `(visible: '${getProjects.isError ? true : false}')`. It shows an error message.
 
 #### 3. Using response in `Dropdown`:
+
 To display data in a dropdown, we can use the following YAML structure:
+
 ```yaml
 Dropdown:
   id: selectProject
@@ -299,5 +406,5 @@ Dropdown:
         text: ${"Name:" + " " + project.proName}
 ```
 
-By using these operations, we can efficiently manage our data in Firestore with an Ensemble project. Firestore's 
+By using these operations, we can efficiently manage our data in Firestore with an Ensemble project. Firestore's
 real-time capabilities and simple API calls make it a powerful tool for any application.

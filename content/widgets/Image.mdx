@@ -14,14 +14,15 @@ You can manage your assets using Ensemble Studio. [See how](/assets)
 
 ## Properties
 
-| Property      | Type    | Description                                                                                                                                                                                                             |
-| :------------ | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| source        | string  | URL to or asset name of the image or an inline SVG string. If the URL is used, it is highly recommended that the dimensions is set (either with width/height or other means) to prevent the UI jerkiness while loading. |
-| onTap         | action  | Call Ensemble's built-in functions or execute code                                                                                                                                                                      |
-| onTapHaptic   | enum    | The type of haptic to perform when image is pressed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate                                                                            |
-| loadingWidget | widget  | A widget shown while the image loads, in place of the `placeholderColor` box. Applies to network images and SVGs. When omitted, a box filled with `placeholderColor` is shown.                                          |
-| allowRedirect | boolean | Whether a network image may follow HTTP redirects (3xx). Set to `false` to fail the load, and show the fallback, when the URL redirects. Default: `true`.                                                               |
-| styles        | object  | [See properties](#styles)                                                                                                                                                                                               |
+| Property      | Type    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| :------------ | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| source        | string  | URL to or asset name of the image or an inline SVG string. If the URL is used, it is highly recommended that the dimensions is set (either with width/height or other means) to prevent the UI jerkiness while loading.                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| onTap         | action  | Call Ensemble's built-in functions or execute code                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| onTapHaptic   | enum    | The type of haptic to perform when image is pressed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| loadingWidget | widget  | A widget shown while the image loads, in place of the `placeholderColor` box. Applies to network images and SVGs. When omitted, a box filled with `placeholderColor` is shown.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| allowRedirect | boolean | Whether a network image may follow HTTP redirects (3xx). Set to `false` to fail the load, and show the fallback, when the URL redirects. Default: `true`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| headers       | object  | HTTP headers sent with the request when `source` is an `http://` or `https://` URL, for example an `Authorization` token. An object of header names and string values; values can use bindings such as `${authToken}`. Applies to network images and network SVGs; ignored for asset names, inline SVG, local files and URLs whose file is bundled as a local asset. On Web, headers are sent only for SVG URLs, because the browser loads other images itself. Network images are cached by URL only, so changing a header (for example a refreshed token) does not reload an image that is already cached. When omitted, no extra headers are sent. |
+| styles        | object  | [See properties](#styles)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ### styles
 
@@ -60,6 +61,7 @@ You can manage your assets using Ensemble Studio. [See how](/assets)
 | blur                         | number            | Applies a Gaussian blur to the image. The value is the blur sigma in logical pixels. Minimum: 0 (negative values are ignored); `0` or omitted means no blur. When the image size is known (both width and height set, or fixed by the parent), the blur keeps sharp edges at the image bounds. Can also be set outside `styles`.                                                                                                                                                                                                                                                             |
 | visibilityTransitionDuration | integer           | Specify the duration in seconds when a widget animates between visible and not visible state. Note that setting this value will cause the widget to still occupy the UI space even when it is not visible.                                                                                                                                                                                                                                                                                                                                                                                   |
 | placeholderColor             | integer or string | The placeholder color while the image is loading `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`                                                                                                                                                                                                                                                                                                                                                                                                   |
+| colorFilter                  | object            | Applies a color filter to the image, including its border and background, for example to show it in grayscale. [See properties](#stylescolorfilter)                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 Example: a small, blurred background image that loads quickly.
 
@@ -77,6 +79,39 @@ Image:
     resizedWidth: 64
     filterQuality: high
     blur: 8
+```
+
+Example: an image loaded with an authorization header.
+
+```yaml
+Image:
+  source: https://example.com/avatar.png
+  headers:
+    Authorization: Bearer ${authToken}
+    Accept: image/png
+  styles:
+    width: 200
+    height: 200
+    fit: cover
+```
+
+### styles.colorFilter
+
+| Property  | Type                          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| :-------- | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| color     | [Color](/widgets/types#color) | The color blended with the content. Required: when `color` is omitted, no filter is applied.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| blendMode | string                        | How `color` is combined with the content: `clear`, `src`, `dst`, `srcOver`, `dstOver`, `srcIn`, `dstIn`, `srcOut`, `dstOut`, `srcATop`, `dstATop`, `xor`, `plus`, `modulate`, `screen`, `overlay`, `darken`, `lighten`, `colorDodge`, `colorBurn`, `hardLight`, `softLight`, `difference`, `exclusion`, `multiply`, `hue`, `saturation`, `color`, `luminosity`. Default: `modulate`. Unknown values fall back to `modulate`. With `modulate`, a `black` or `transparent` color shows the content in grayscale. |
+
+Example: show an image in grayscale.
+
+```yaml
+Image:
+  source: https://example.com/poster.jpg
+  styles:
+    width: 320
+    height: 180
+    colorFilter:
+      color: black
 ```
 
 ### styles.backgroundGradient

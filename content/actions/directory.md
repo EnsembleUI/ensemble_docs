@@ -39,6 +39,7 @@ When an event is triggered (e.g. button is tapped), you can perform actions such
 | [getNetworkInfo](get-network-info.md)                       | enables users to retrieve their device's current location, facilitating location-based functionalities within the app, such as mapping, navigation, or personalized content delivery, enhancing user experience and context-aware interactions. It requests user's permission to get his/her current location |
 | [connectToWifi](connect-to-wifi.md)                         | connectToWifi action joins a Wi-Fi network by exact name or name prefix, or disconnects from a network the app joined. iOS and Android only; requires the `ensemble_wifi` module.                                                                                                                             |
 | [saveFile](save-file.md)                                    | The saveFile action saves media files (e.g., images) to the default media storage and documents to the default documents directory on Android and IOS. On the web, it downloads the file to the browser's default download folder.                                                                            |
+| [wakelock](wakelock.md)                                     | wakelock action keeps the device screen on, or lets it turn off again, while the app is in the foreground.                                                                                                                                                                                                    |
 
 ### Secure Storage
 

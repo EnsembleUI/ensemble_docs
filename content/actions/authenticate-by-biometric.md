@@ -1,15 +1,12 @@
-## authenticateByBiometric
+# authenticateByBiometric
 
-It helps to authenticate user based on biometrics such as face and fingerprint based on sensor available on user's device. 
+It helps to authenticate user based on biometrics such as face and fingerprint based on sensor available on user's device.
 
-
-> [Note]  
-> It only works in native devices which has biometric sensors.
-
+> **Note:** It only works on native devices which have biometric sensors.
 
 ### Native Configuration
 
-#### iOS Configuration 
+#### iOS Configuration
 
 The action works with both Touch ID and Face ID. However, to use the latter, you need to add following in `info.plist`
 
@@ -78,4 +75,3 @@ Button:
         ensemble.debug('on unknown error');
 
 ```
-
