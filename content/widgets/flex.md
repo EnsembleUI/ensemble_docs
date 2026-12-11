@@ -58,12 +58,12 @@ The Flex Widget is a versatile layout option that dynamically switches between R
 | elevationBorderRadius        | string or integer | The border radius of the widget.This can be specified using CSS-like notation with 1 to 4 integers. Minimum value: 0.                                                                                                                                                                                                             |
 | alignment                    | string            | The alignment of the widget relative to its parent. `topLeft`, `topCenter`, `topRight`, `centerLeft`, `center`, `centerRight`, `bottomLeft`, `bottomCenter`, `bottomRight`                                                                                                                                                        |
 | visible                      | boolean           | Toggle a widget visibility on/off. Note that an invisible widget will not occupy UI space, unless the visibilityTransitionDuration is specified.                                                                                                                                                                                  |
-| opacity                      | double                                        | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                 |
-| enableSplashFeedback                      | boolean                                                    | Toggles splash effect feedback for the widget when        `true`.                                                                                                            |
-| splashColor                      | string                                                    | Defines the color of the splash effect when `enableSplashFeedback` is true.                                                                                                                                                         |
-| splashDuration                      | integer                                                    | This is the duration it takes to fill the widget surface with the splashColor.The duration in ms when tap and release on the widget.                                                                                                                                                         |
-| splashFadeDuration                      | integer                                                    | The duration it takes to fade out once tapped. Since a typical tap starts and ends immdiately, this splashFadeDuration executes almost at the same time as the splashDuration, so ideally it should be equal or longer than splashDuration to see the entire effect.                                                                                                                                                         |
-| unconfirmedSplashDuration                      | integer                                                    | This happens when the user tap and hold (not yet released). It is called unconfirmed since the tap will be cancelled if the user moves out of the tap area and release. Usually this should be longer (around 1 secs) to signify that the user has not confirmed the tap.                                                                                                                                                         |
+| opacity                      | double            | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                                                                                                                         |
+| enableSplashFeedback         | boolean           | Toggles splash effect feedback for the widget when `true`.                                                                                                                                                                                                                                                                        |
+| splashColor                  | string            | Defines the color of the splash effect when `enableSplashFeedback` is true.                                                                                                                                                                                                                                                       |
+| splashDuration               | integer           | This is the duration it takes to fill the widget surface with the splashColor.The duration in ms when tap and release on the widget.                                                                                                                                                                                              |
+| splashFadeDuration           | integer           | The duration it takes to fade out once tapped. Since a typical tap starts and ends immdiately, this splashFadeDuration executes almost at the same time as the splashDuration, so ideally it should be equal or longer than splashDuration to see the entire effect.                                                              |
+| unconfirmedSplashDuration    | integer           | This happens when the user tap and hold (not yet released). It is called unconfirmed since the tap will be cancelled if the user moves out of the tap area and release. Usually this should be longer (around 1 secs) to signify that the user has not confirmed the tap.                                                         |
 | fontSize                     | integer           | Sets the size of the text.                                                                                                                                                                                                                                                                                                        |
 | fontFamily                   | string            | Set the font family applicable for all widgets inside this container, see the list of all available font families [here](https://github.com/material-foundation/flutter-packages/blob/main/packages/google_fonts/generator/families_supported).                                                                                   |
 | gap                          | integer           | The gap between the children in the main direction                                                                                                                                                                                                                                                                                |
@@ -95,3 +95,28 @@ The Flex Widget is a versatile layout option that dynamically switches between R
 | fitHeight | Scale the image to fit the height, and clipping the width if needed                                 |
 | none      | Center-Align the original image size, clipping the content if needed                                |
 | scaleDown | Center-Align the image and only scale down to fit. Image will not be scaled up to bigger dimension. |
+
+## TV
+
+On Android TV and Apple TV (only when `device.isTV` is true), a Flex takes D-pad focus when it has `onTap` or `onLongPress` and `styles.tvOptions.row` is set. The focused Flex shows the focus border and focus effects, and OK runs its `onTap`; holding OK runs it once unless `tvOptions.allowSelectRepeat` is `true`. Set `styles.autofocus: true` to give it focus when it first appears.
+
+```yaml
+Flex:
+  direction: horizontal
+  onTap:
+    navigateScreen:
+      name: Details
+  styles:
+    padding: 16
+    tvOptions:
+      row: 1
+      order: 0
+      scale: 1.05
+  children:
+    - Text:
+        text: Movie title
+    - Text:
+        text: 2 h 10 min
+```
+
+All widgets that take focus also accept the common `tvOptions` keys (`row`, `order`, `isRowEntryPoint`, focus border, `scale`, ...). See the [tvOptions reference](/tv/tv-options).

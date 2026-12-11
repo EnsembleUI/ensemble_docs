@@ -1,4 +1,4 @@
-{
+export default {
   "intro": {
     "title": "Introduction"
   },

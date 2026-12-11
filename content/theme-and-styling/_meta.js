@@ -1,4 +1,4 @@
-{
+export default {
   "theme": {
     "title": "Theme"
   },

@@ -1,0 +1,302 @@
+import { Callout } from 'nextra/components'
+
+# Apple TV (tvOS)
+
+This page covers what is specific to running an Ensemble app on Apple TV: the toolchain, making the starter Apple TV ready, running and publishing the app, screen size, storage, the Siri Remote and the features tvOS does not support. Focus navigation and `tvOptions` work the same as on Android TV; start with the [TV overview](/tv/overview).
+
+Apple TV builds use [flutter-tvos](https://github.com/fluttertv/flutter-tvos), a Flutter fork with tvOS support. Its command is `flutter-tvos` instead of `flutter`. Plugins need a separate Apple TV package (`<plugin>_tvos`, published by [fluttertv.dev](https://pub.dev/publishers/fluttertv.dev/packages)). Ensemble itself already handles Apple TV, so your app needs only the Apple TV plugin packages and the starter's `tvos/` project.
+
+## Requirements
+
+These are the versions the starter is tested with.
+
+| What         | Version                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------- |
+| macOS        | Apple silicon                                                                                           |
+| Xcode        | 27, with the tvOS platform installed (Xcode > Settings > Components)                                    |
+| flutter-tvos | `v3.47.7-tvos.1.11.3` (Flutter 3.47.7, Dart 3.13.5)                                                     |
+| CocoaPods    | 1.17. Flutter comes through Swift Package Manager; plugins without a Swift package still use CocoaPods. |
+| Apple TV     | Apple TV 4K simulator with tvOS 27. The `tvos/` project's deployment target is tvOS 15.0.               |
+
+With the Apple TV packages turned on, `pub get` needs Dart 3.10 or newer (Flutter 3.38 or newer).
+
+## Install flutter-tvos
+
+Check out this exact tag. Other versions are untested.
+
+```bash
+git clone https://github.com/fluttertv/flutter-tvos.git ~/Development/flutter-tvos
+cd ~/Development/flutter-tvos
+git checkout v3.47.7-tvos.1.11.3
+export PATH="$PATH:$HOME/Development/flutter-tvos/bin"   # add this line to ~/.zshrc
+flutter-tvos precache
+flutter-tvos doctor
+```
+
+<Callout type="warning">
+Don't run `flutter-tvos upgrade`. It moves to the newest release, which is not tested with Ensemble.
+</Callout>
+
+## Make the starter Apple TV ready
+
+1. Enable the modules your app needs first (`npm run hasAuth`, `npm run hasRemoteConfig` and so on).
+2. Turn on the Apple TV packages and fetch them:
+
+```bash
+cd starter
+npm run hasAppleTV        # or: dart run scripts/enable_tvos.dart
+flutter-tvos pub get
+```
+
+`hasAppleTV` runs `scripts/enable_tvos.dart`, which turns on the Apple TV block in the starter's `pubspec.yaml`. The packages in that block are commented out by default and carry a marker:
+
+- Lines marked `# [tvos]` are the Apple TV plugins Ensemble itself needs. They are always turned on.
+- Lines marked `# [tvos:<module>]` are turned on only when that module is enabled, for example `# [tvos:ensemble_auth] firebase_auth_tvos: ^0.0.2`. The script lists the lines it skipped and the module each one needs. Run `npm run hasAppleTV` again after you enable more modules; it only adds what is missing.
+
+To turn the Apple TV packages off again (modules stay enabled):
+
+```bash
+npm run hasAppleTV disable=true
+flutter pub get
+```
+
+The `tvos/` project is already in the starter, with the bundle ID `com.ensembleui.starter.tvos` and the display name "Starter". Change the bundle ID to your own before you publish.
+
+With the Apple TV block turned on, normal `flutter build apk`, `flutter build ios` and `flutter build web --no-tree-shake-icons` still work. The Apple TV plugins only register in flutter-tvos builds.
+
+## Run on the simulator
+
+```bash
+xcrun simctl list devices available | grep -i "apple tv"
+xcrun simctl boot "<simulator id>"
+open -a Simulator
+
+flutter-tvos run -d <simulator id>
+```
+
+Use the Simulator's Apple TV Remote window (from the Simulator menu bar) to move focus, select and press Menu.
+
+## Run on a real Apple TV
+
+1. Pair the Apple TV with Xcode. On the Apple TV, open **Settings > Remotes and Devices > Remote App and Devices**. In Xcode, open **Window > Devices and Simulators**.
+2. Open `tvos/Runner.xcworkspace` and choose your team under **Runner target > Signing & Capabilities**.
+3. Run a **release** build:
+
+```bash
+flutter-tvos devices    # use the id it shows
+flutter-tvos run --release -d <device id>
+```
+
+<Callout type="info">
+A debug build waits for a debugger that never attaches over the network, so the screen stays black. Use `--release` on a real Apple TV.
+</Callout>
+
+## Build for TestFlight
+
+1. Set your team, bundle ID and signing in Xcode (**Runner target > Signing & Capabilities**).
+2. Build:
+
+```bash
+flutter-tvos build tvos --release --no-tree-shake-icons --build-name 1.0 --build-number <n>
+```
+
+`--no-tree-shake-icons` is required because Ensemble creates icons at runtime, the same as on the other platforms.
+
+3. In Xcode, open `tvos/Runner.xcworkspace`, choose **Any tvOS Device (arm64)**, then **Product > Archive** and **Distribute App > App Store Connect**. flutter-tvos has no `build ipa` command.
+
+## Firebase
+
+Apple TV builds use the iOS Firebase values: the `ios_*` values of the module commands, and `accounts.firebase.ios` in `ensemble-config.yaml`. This is the same way Android TV uses the Android values. For an app that runs only on Apple TV, put the Apple TV app's values there. See [Firebase configuration](/firebase/configuration).
+
+Tested on the Apple TV 4K simulator (tvOS 27) with a real Firebase project:
+
+| Product       | Result                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Core          | Works                                                                                                                                      |
+| Analytics     | Works                                                                                                                                      |
+| Crashlytics   | Works                                                                                                                                      |
+| Remote Config | Works                                                                                                                                      |
+| Auth          | Reaches Firebase                                                                                                                           |
+| Firestore     | Reaches Firebase                                                                                                                           |
+| Functions     | Reaches Firebase                                                                                                                           |
+| Messaging     | The plugin works. The simulator gets no FCM token because it has no APNs token. Apple TV asks for notification permission for badges only. |
+| App Check     | Reaches Firebase                                                                                                                           |
+
+## Screen size
+
+Apple TV gives the app a screen of 1920 x 1080 logical pixels. Android TV gives it 960 x 540. The same screens therefore look half as big on Apple TV.
+
+The environment variable `APPLE_TV_ANDROID_TV_SIZE` fixes this. When it is `true`, Ensemble lays the app out at half the screen size (960 x 540 on a 1080p Apple TV) and scales it up exactly 2x. The app then looks the same as on Android TV, and text stays sharp. Dialogs and pushed screens are scaled too. `device.width` and `device.height` report the half size.
+
+| Variable                   | Type    | Description                                                                                                                                                                                                                        |
+| -------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APPLE_TV_ANDROID_TV_SIZE` | boolean | Apple TV only. Lays the app out at half the screen size and scales it 2x. The value `true` (or the text `"true"` in any case) turns it on. Any other value, or no value, turns it off. Default: off. No effect on other platforms. |
+
+You can set it in any of these places:
+
+- **Ensemble Studio**: as an environment variable of the app. See [App Settings](/app-settings#environment-variables).
+- **`ensemble/.env.config`** in the host app: `APPLE_TV_ANDROID_TV_SIZE=true`
+- **`environmentVariables`** in `ensemble/ensemble-config.yaml`:
+
+```yaml
+environmentVariables:
+  APPLE_TV_ANDROID_TV_SIZE: true
+```
+
+Values in the local files (`.env.config` and `ensemble-config.yaml`) win over the value in Studio. If both local files set it, `ensemble-config.yaml` wins.
+
+The starter turns it on in `ensemble/ensemble-config.yaml`. Remove the line or set it to `false` to use Apple TV's own 1920 x 1080 size.
+
+<Callout type="info">
+Apps that embed Ensemble and already scale their Apple TV UI should leave this off. See [Host app integration](/tv/host-app).
+</Callout>
+
+## Storage
+
+On a physical Apple TV, an app can write only to its Caches and temporary directories. tvOS can delete the contents of both when the device is low on space. The Apple TV simulator allows more, so storage problems only show on hardware.
+
+Ensemble keeps its own files in the Caches directory on Apple TV (falling back to the temporary directory):
+
+- App storage (the data behind [Local Storage](/local-storage) and `ensemble.storage`).
+- The CDN manifest. On Apple TV it is kept in a file instead of the shared preferences store, which tvOS cannot hold past about 1 MB.
+- The CDN asset cache, and the image cache's database. The cached image files themselves are kept in the temporary directory.
+
+<Callout type="warning">
+On Apple TV, app storage can be cleared at any time when space is low. Don't rely on it to keep data for good, such as a login. Store anything you can't fetch again on your server, and handle a missing value when the app starts.
+</Callout>
+
+## Siri Remote
+
+| Remote button         | What Ensemble does                                                                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Up, down, left, right | Moves focus between focusable widgets, using their `tvOptions` row and order. See [Focus navigation](/tv/focus-navigation). |
+| Select (click)        | Activates the focused widget. A held select activates once unless `tvOptions.allowSelectRepeat` is `true`.                  |
+| Menu (Back)           | Goes to Ensemble's Back handlers first, then to normal Back navigation.                                                     |
+
+### Menu button
+
+The Menu button works like Back on Android TV. Ensemble first sends it to the focused widget as a Back key press, so these handlers run before navigation:
+
+- An open TV tooltip closes when its `dismissOnBack` option is `true` (the default). See [How tooltips work on TV](/actions/dismiss-tooltip#how-tooltips-work-on-tv).
+- A `TabBar` with `tabFocusOnBack: true` in its styles moves focus back to the selected tab.
+
+If no handler uses the press, the normal Back runs: the current screen closes, or the app goes to the Apple TV home screen from its first screen. An app built with Ensemble alone needs no setup for this. A Flutter app that embeds Ensemble must install the Menu handler itself; see [Host app integration](/tv/host-app#apple-tv-menu-button).
+
+## Scrolling
+
+Lists scroll differently on Apple TV than on iPhone:
+
+- Lists clamp at their ends, like on Android TV, instead of bouncing.
+- The tvOS focus engine does not scroll lists by itself. Ensemble's TV focus scrolling moves them instead, the same as on Android TV. When VoiceOver is on, the focus engine can scroll lists again, because VoiceOver needs it.
+
+This applies to every list, including lists with their own scroll physics and screens opened with `asExternal`. See [Scrolling](/tv/scrolling).
+
+## Unsupported features
+
+Apple TV has no camera, no touchscreen, no WebKit and no share sheet, and many plugins have no Apple TV version yet. The app still builds and starts without them. A feature that uses a missing plugin fails when it is called.
+
+- **WebView-based widgets** do not work, because tvOS has no WebKit. This includes `WebView` and `ChartJs`. Use the native [`Chart`](/widgets/chart) widget for charts.
+- **Background tasks** do not run. Ensemble skips Workmanager on Apple TV, so [Upload files](/actions/upload-files) with `options.backgroundTask: true` does not upload in the background.
+- **Biometric sign-in, sharing, local notifications, sensors, deep links (app_links), rate-the-app and device security checks** have no Apple TV plugin.
+
+### Plugins with an Apple TV version
+
+These are in the starter's Apple TV block.
+
+| Plugin                                   | Apple TV package                                          | Used by                       |
+| ---------------------------------------- | --------------------------------------------------------- | ----------------------------- |
+| shared_preferences                       | `shared_preferences_tvos`                                 | Ensemble                      |
+| path_provider                            | `path_provider_tvos`                                      | Ensemble                      |
+| flutter_secure_storage                   | `flutter_secure_storage_tvos`                             | Ensemble                      |
+| sqflite                                  | `sqflite_tvos`                                            | Ensemble                      |
+| connectivity_plus                        | `connectivity_plus_tvos`                                  | Ensemble                      |
+| url_launcher                             | `url_launcher_tvos`                                       | Ensemble                      |
+| wakelock_plus                            | `wakelock_plus_tvos`                                      | Ensemble                      |
+| video_player                             | `video_player_tvos`                                       | Ensemble                      |
+| audioplayers                             | `audioplayers_tvos`                                       | Ensemble                      |
+| firebase_core                            | `firebase_core_tvos`                                      | Ensemble                      |
+| cloud_firestore                          | `cloud_firestore_tvos`                                    | Ensemble                      |
+| cloud_functions                          | `cloud_functions_tvos`                                    | Ensemble                      |
+| firebase_messaging                       | `firebase_messaging_tvos`                                 | Ensemble                      |
+| firebase_app_check                       | `firebase_app_check_tvos`                                 | Ensemble                      |
+| firebase_analytics, firebase_crashlytics | `firebase_analytics_tvos`, `firebase_crashlytics_tvos`    | `ensemble_firebase_analytics` |
+| firebase_remote_config                   | `firebase_remote_config_tvos`                             | `ensemble_remote_config`      |
+| firebase_auth                            | `firebase_auth_tvos`                                      | `ensemble_auth`               |
+| device_info_plus, package_info_plus      | Answered by the starter's `tvos/Runner/AppDelegate.swift` | Ensemble                      |
+
+### Plugins without an Apple TV version
+
+Used by Ensemble itself:
+
+| Plugin                                | Note                                                       |
+| ------------------------------------- | ---------------------------------------------------------- |
+| webview_flutter, flutter_inappwebview | tvOS has no WebKit                                         |
+| local_auth                            | Apple TV has no Face ID or Touch ID                        |
+| share_plus, flutter_share_receiver    | tvOS has no share sheet                                    |
+| workmanager                           | Ensemble skips it on Apple TV                              |
+| app_links                             |                                                            |
+| flutter_local_notifications           |                                                            |
+| fluttertoast                          | Not needed by `showToast`, which Ensemble draws in Flutter |
+| sensors_plus                          |                                                            |
+| open_settings_plus                    |                                                            |
+| rate_my_app                           |                                                            |
+| safe_device, flutter_security_checker |                                                            |
+| pointer_interceptor                   |                                                            |
+| ensemble_app_badger, ensemble_otp     |                                                            |
+
+Used by modules:
+
+| Module                     | Plugins without an Apple TV version                                              |
+| -------------------------- | -------------------------------------------------------------------------------- |
+| `ensemble_auth`            | google_sign_in, sign_in_with_apple, flutter_web_auth_2                           |
+| `ensemble_camera`          | camera, image_picker, geolocator (Apple TV has no camera)                        |
+| `ensemble_face_camera`     | face_camera, camera, image_picker, google_mlkit_face_detection                   |
+| `ensemble_qr_scanner`      | mobile_scanner (Apple TV has no camera)                                          |
+| `ensemble_location`        | geolocator, google_maps_flutter (no Google Maps SDK for tvOS)                    |
+| `ensemble_contacts`        | flutter_contacts, fast_contacts                                                  |
+| `ensemble_connect`         | plaid_flutter                                                                    |
+| `ensemble_file_manager`    | file_picker, vision_gallery_saver                                                |
+| `ensemble_deeplink`        | flutter_branch_sdk                                                               |
+| `ensemble_network_info`    | network_info_plus, geolocator                                                    |
+| `ensemble_wifi`            | plugin_wifi_connect, geolocator                                                  |
+| `ensemble_bluetooth`       | flutter_blue_plus, permission_handler                                            |
+| `ensemble_moengage`        | moengage_flutter (and its cards, inbox and geofence plugins), permission_handler |
+| `ensemble_adobe_analytics` | flutter_aepcore and the other flutter_aep plugins                                |
+| `ensemble_stripe`          | flutter_stripe                                                                   |
+
+`ensemble_chat` and `ensemble_bracket` have no native plugins of their own. This list was checked on pub.dev in December 2026.
+
+## Detecting Apple TV
+
+| Getter               | Type    | Description                           |
+| -------------------- | ------- | ------------------------------------- |
+| `device.isTvOS`      | boolean | `true` on Apple TV only.              |
+| `device.isTV`        | boolean | `true` on Apple TV and on Android TV. |
+| `device.isAndroidTV` | boolean | `false` on Apple TV.                  |
+
+tvOS reports itself as iOS, so `device.platform` is `ios` on Apple TV. Use `device.isTvOS` to tell Apple TV apart from an iPhone or iPad.
+
+```yaml
+View:
+  body:
+    Column:
+      children:
+        - Text:
+            text: "${device.isTvOS ? 'Press Menu to go back' : 'Press Back to go back'}"
+        - Text:
+            visible: ${device.isTV}
+            text: Sign in on your phone to continue
+```
+
+## Testing checklist
+
+- [ ] `flutter-tvos pub get` succeeds after `npm run hasAppleTV`.
+- [ ] The app starts on the simulator and on a real Apple TV (release build).
+- [ ] Every interactive widget can be reached with the remote and shows a visible focus indicator. See [Focus styling](/tv/focus-styling).
+- [ ] Lists scroll smoothly to the focused item, without jumps or bounces.
+- [ ] Menu closes open tooltips and dialogs before it leaves the screen, and leaves the app from the first screen.
+- [ ] Screens look the same size as on Android TV (with `APPLE_TV_ANDROID_TV_SIZE: true`), or are designed for 1920 x 1080.
+- [ ] The app still works after its app storage is cleared (log in again, re-fetch data).
+- [ ] No screen uses `WebView`, `ChartJs` or another feature without an Apple TV plugin, or those features are hidden with `device.isTvOS`.
+- [ ] Firebase products the app uses work with the iOS Firebase values.
+- [ ] The TestFlight build (`--no-tree-shake-icons`) shows all icons.

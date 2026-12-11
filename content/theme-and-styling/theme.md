@@ -37,20 +37,21 @@ Styles:
 
 ## Defining multiple themes
 
-Use Case: Allow your users to switch between differnt themes to personalize the look and feel of your app to their tastes. Save the theme that the user selected and automatically apply it everytime user opens the app. 
+Use Case: Allow your users to switch between differnt themes to personalize the look and feel of your app to their tastes. Save the theme that the user selected and automatically apply it everytime user opens the app.
 
-You can define one or more themes for our app and switch between them dynamically. See [Kitchen Sink Example](https://studio.ensembleui.com/app/e24402cb-75e2-404c-866c-29e6c3dd7992/theme) for a detailed example. 
+You can define one or more themes for our app and switch between them dynamically. See [Kitchen Sink Example](https://studio.ensembleui.com/app/e24402cb-75e2-404c-866c-29e6c3dd7992/theme) for a detailed example.
 
 ## Defining themes for different languages
 
 Use Case: The primary use case is to define a different `fontFamily` for each language as some font families are more optimized for particular languages . You can go much further and define entirely different themes per language as well and allow users to switch between them.
 
-You can define multiple different themes for each language. This is of course optional. 
+You can define multiple different themes for each language. This is of course optional.
+
 - Ensemble platform will automatically pick the default theme for a language based on the language of the user's device.
 - If none of the themes are marked as `default`, first theme for the language is selected.
-- If a theme is not defined for the language, the default theme from the list of themes (or the first one) is applied. 
+- If a theme is not defined for the language, the default theme from the list of themes (or the first one) is applied.
 
-Here's how to define themes per language (also called locale) - 
+Here's how to define themes per language (also called locale) -
 
 ```yaml
 Themes:
@@ -74,7 +75,8 @@ LocaleThemes:
   ar:
     - RTLTheme
 ```
-The [language code](https://www.science.co.il/language/Locale-codes.php) is used to identify the language. 
+
+The [language code](https://www.science.co.il/language/Locale-codes.php) is used to identify the language.
 
 ## Checking and Switching Themes in Javascript
 
@@ -84,11 +86,12 @@ var currentTheme = app.theme; //currently applied theme
 app.theme = 'newTheme'; //change themes dynamically. The theme name must be in the list of Themes in the theme definition.
 ```
 
-In the following EDL, a `DropDown` widget is bound to the list of `themes` that have been configured in the app and allows user to swtich from one theme to another. 
+In the following EDL, a `DropDown` widget is bound to the list of `themes` that have been configured in the app and allows user to swtich from one theme to another.
 
 **Example:**
 
-Bind the `themes` to a dropdown and let user switch themes from all the available themes. 
+Bind the `themes` to a dropdown and let user switch themes from all the available themes.
+
 ```yaml
   - Dropdown:
       label: Pick a Theme
@@ -102,14 +105,15 @@ Bind the `themes` to a dropdown and let user switch themes from all the availabl
 
 ## Savings themes in storage so they can be applied across application sessions
 
-A common requirement from theming is to be able to persist a theme that user has selected across multiple application sessions i.e. even when the user kills the app and relaunches, the theme s/he selected should automatically apply. Ensemble provides that capability by storing themes in local storage. 
+A common requirement from theming is to be able to persist a theme that user has selected across multiple application sessions i.e. even when the user kills the app and relaunches, the theme s/he selected should automatically apply. Ensemble provides that capability by storing themes in local storage.
 
-At application startup time, Ensemble platform checks if there is a saved theme and if that theme exists in the list of theme definitions. If both conditions are true, it automatically applies the saved theme instead of the default theme configured in the app. 
+At application startup time, Ensemble platform checks if there is a saved theme and if that theme exists in the list of theme definitions. If both conditions are true, it automatically applies the saved theme instead of the default theme configured in the app.
 
-Application developers have the following functions available to them. 
+Application developers have the following functions available to them.
+
 ```javascript
 //save theme in storage, this will automatically be applied by the platform on startup
-//note that saveTheme does NOT apply a theme, it merely saves it. use app.theme = 'myNewTheme'; to change themes dynamically, 
+//note that saveTheme does NOT apply a theme, it merely saves it. use app.theme = 'myNewTheme'; to change themes dynamically,
 app.saveTheme('myNewTheme');
 //retrieve the saved theme
 var savedTheme = app.getSavedTheme(); //there can only be one saved theme
@@ -118,15 +122,19 @@ app.removeSavedTheme();
 ```
 
 ## Text Styles are automatically inherited unless overriden
-All text styles (for example - `fontSize`, `fontFamily`, `color` etc) can be defined at the `View`, `Column`, `Row` or any of the top widget level and will automatically be inherited by all `Text` widgets. Note that labels for `Button` etc do not inherit these styles. 
+
+All text styles (for example - `fontSize`, `fontFamily`, `color` etc) can be defined at the `View`, `Column`, `Row` or any of the top widget level and will automatically be inherited by all `Text` widgets. Note that labels for `Button` etc do not inherit these styles.
 
 **Example:**
+
 ```yaml
 View:
   className: topView
 #rest of your screen definition
 ```
+
 And over in your Theme
+
 ```yaml
   Styles:
     .topView:
@@ -135,6 +143,7 @@ And over in your Theme
         fontWeight: ${Typography.fontWeight['700']}
         fontSize: ${Typography.fontSize['xl']}
 ```
+
 All `Text` in the screen will inherit these text styles. You can specify the style at the `View` node and then all Text widgets across your whole app would inherit those text styles
 
 ## Parts of a Theme
@@ -146,7 +155,7 @@ All `Text` in the screen will inherit these text styles. You can specify the sty
   - Style Classes - specified as `className` attribute on a widget. One or more space delimited classes
   - Widget type - specified for the widget type such as Button in the Theme.Styles
   - Inherited from parent - these are limited to `textStyle` only (see above)
- 
+
 Here's an explanation of the different parts of a theme:
 
 **1. Tokens (Optional):**
@@ -172,7 +181,7 @@ Light:
         '300': '#7EDCE2'
         '200': '#AFECEF'
         '100': '#D5F5F6'
-        '50': '#EDFAFA'      
+        '50': '#EDFAFA'
   Styles:
     Button:
       borderRadius: 20
@@ -183,14 +192,37 @@ Light:
         fontFamily: ${Typography.fontFamily}
 ```
 
+**TV focus tokens**
+
+On TV (Android TV and Apple TV), a focused widget shows a focus border. You can set the focus border for the whole app with the `TV` group under `Tokens`. These values have no effect on phones, tablets or the web.
+
+| Property               | Type                          | Description                                                              |
+| :--------------------- | :---------------------------- | :----------------------------------------------------------------------- |
+| focusBorderColor       | [Color](/widgets/types#color) | Color of the focus border. Default: the app's primary color.             |
+| focusBorderWidth       | number                        | Width of the focus border, in logical pixels. Default: `3`.              |
+| focusBorderRadius      | number                        | Corner radius of the focus border, in logical pixels. Default: `8`.      |
+| focusAnimationDuration | integer                       | Duration of the focus border animation, in milliseconds. Default: `150`. |
+
+A widget's own `tvOptions` (`focusBorderColor`, `focusBorderWidth`, `focusBorderRadius`) take precedence over these tokens. When neither is set, the host app's focus provider (if any) and then the widget's `borderColor`, `borderWidth` and `borderRadius` styles are used before the defaults above. See [Focus styling](/tv/focus-styling) for the full order and for per-widget options.
+
+```yaml
+Common:
+  Tokens:
+    TV:
+      focusBorderColor: 0xFF00AAFF
+      focusBorderWidth: 4
+      focusBorderRadius: 12
+      focusAnimationDuration: 200
+```
+
 **2. Styles (Precedence Order):**
 
 Styles define how different UI elements will appear. Ensemble applies styles based on their **precedence**, with higher precedence styles overriding lower ones. Here's the order of precedence, from highest to lowest:
 
-* **Inline Styles:** Styles defined directly on the widget using the `style` attribute.
-* **Style Classes:** Styles defined in the theme and applied to a widget using the `className` attribute (space-separated list of classes). 
-* **ID-based Styles:** Styles defined in the theme using an ID selector (preceded by `#`).
-* **Widget Type Styles:** Styles defined for a specific widget type (e.g., `Button`).
+- **Inline Styles:** Styles defined directly on the widget using the `style` attribute.
+- **Style Classes:** Styles defined in the theme and applied to a widget using the `className` attribute (space-separated list of classes).
+- **ID-based Styles:** Styles defined in the theme using an ID selector (preceded by `#`).
+- **Widget Type Styles:** Styles defined for a specific widget type (e.g., `Button`).
 
 **Example of Styles defined in a Theme:**
 
@@ -211,13 +243,16 @@ Light:
   .error:
     color: red
 ```
+
 **Example of Inline styles and specifying classes**
+
 ```yaml
 Button:
   styles:
     backgroundColor: red
   className: commonButton submitButton #here two classes are applied in order i.e. the styles defines in the list of classes are merged in the order they are specified.
 ```
+
 **Specificity:**
 
 Similar to CSS, styles in Ensemble with higher specificity will override those with lower specificity. Specificity is determined by the number and type of selectors used in the style definition. Inline styles and styles specified by the ID-based styles have the highest specificity, followed by classes and then widget type styles.
@@ -230,9 +265,9 @@ Ensemble allows you to create reusable and organized themes using inheritance, s
 
 ### Benefits of Theme Inheritance
 
-* **Reduces code duplication:** Define common styles once in a base theme and avoid repeating them in other themes.
-* **Improved maintainability:** Makes changes to common styles easier to manage as they are centralized in the base theme.
-* **Theming hierarchy:** Build a clear hierarchy of themes, making it easier to understand how styles are applied.
+- **Reduces code duplication:** Define common styles once in a base theme and avoid repeating them in other themes.
+- **Improved maintainability:** Makes changes to common styles easier to manage as they are centralized in the base theme.
+- **Theming hierarchy:** Build a clear hierarchy of themes, making it easier to understand how styles are applied.
 
 ### How Inheritance Works
 
@@ -283,14 +318,12 @@ Light:
 
 **Explanation:**
 
-* `Light` theme inherits styles and tokens from the `Common` theme.
-* `Light` theme overrides the `backgroundColor` of the `Button` style with its own `teal` color.
-* `Light` theme's `Button` inherits the `borderRadius` from `Common` theme
-* Other styles from `Common` (like `.topView`) are still applied to the `Light` theme.
+- `Light` theme inherits styles and tokens from the `Common` theme.
+- `Light` theme overrides the `backgroundColor` of the `Button` style with its own `teal` color.
+- `Light` theme's `Button` inherits the `borderRadius` from `Common` theme
+- Other styles from `Common` (like `.topView`) are still applied to the `Light` theme.
 
 This example demonstrates how you can define a common base theme and then create specific themes like `Light` and `Dark` that inherit and modify styles as needed.
-
-
 
 ### Properties
 
@@ -306,24 +339,24 @@ Now let us see what properties does it have on larger level
 
 ### Text
 
-| Property       | Type   | Description                                                                                                                                                                                                                                        |
-| :------------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Property       | Type             | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| :------------- | :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | fontFamily     | string or object | Set the font family applicable for all widgets inside this container, see the list of all available font families [here](https://github.com/material-foundation/flutter-packages/blob/main/packages/google_fonts/generator/families_supported). You can specify the fontFamily name directly or specify a different fontFamily for each language, see [Here](../translations.mdx#optionally-configure-different-fontfamily-for-each-language-your-app-supports) |
-| displayLarge   | object | Largest of display styles . As the largest text on the screen, display styles are reserved for short, important text or numerals. They work best on large screens. [see properties](#textstyle)                                                    |
-| displayMedium  | object | Middle size of the display styles. As the largest text on the screen, display styles are reserved for short, important text or numerals. They work best on large screens. [see properties](#textstyle)                                             |
-| displaySmall   | object | Smallest of the display styles. As the largest text on the screen, display styles are reserved for short, important text or numerals. They work best on large screens. [see properties](#textstyle)                                                |
-| headlineLarge  | object | Largest of the headline styles. Headline styles are smaller than display styles. They're best-suited for short, high-emphasis text on smaller screens. [see properties](#textstyle)                                                                |
-| headlineMedium | object | Middle size of the headline styles. Headline styles are smaller than display styles. They're best-suited for short, high-emphasis text on smaller screens.[see properties](#textstyle)                                                             |
-| headlineSmall  | object | Smallest of the headline styles. Headline styles are smaller than display styles. They're best-suited for short, high-emphasis text on smaller screens. [see properties](#textstyle)                                                               |
-| titleLarge     | object | Largest of the title styles. Titles are smaller than headline styles and should be used for shorter, medium-emphasis text.[see properties](#textstyle)                                                                                             |
-| titleMedium    | object | Middle size of the title styles. Titles are smaller than headline styles and should be used for shorter, medium-emphasis text. [see properties](#textstyle)                                                                                        |
-| titleSmall     | object | Smallest of the title styles. Titles are smaller than headline styles and should be used for shorter, medium-emphasis text. [see properties](#textstyle)                                                                                           |
-| bodyLarge      | object | Largest of the body styles. Body styles are used for longer passages of text. [see properties](#textstyle)                                                                                                                                         |
-| bodyMedium     | object | Middle size of the body styles. Body styles are used for longer passages of text. [see properties](#textstyle)                                                                                                                                     |
-| bodySmall      | object | Smallest of the body styles. Body styles are used for longer passages of text. [see properties](#textstyle)                                                                                                                                        |
-| labelLarge     | object | Largest of the label styles. Label styles are smaller, utilitarian styles, used for areas of the UI such as text inside of components or very small supporting text in the content body, like captions. [see properties](#textstyle)               |
-| labelMedium    | object | Middle size of the label styles. Label styles are smaller, utilitarian styles, used for areas of the UI such as text inside of components or very small supporting text in the content body, like captions. [see properties](#textstyle)           |
-| labelSmall     | object | Smallest of the label styles. Label styles are smaller, utilitarian styles, used for areas of the UI such as text inside of components or very small supporting text in the content body, like captions. [see properties](#textstyle)              |
+| displayLarge   | object           | Largest of display styles . As the largest text on the screen, display styles are reserved for short, important text or numerals. They work best on large screens. [see properties](#textstyle)                                                                                                                                                                                                                                                                 |
+| displayMedium  | object           | Middle size of the display styles. As the largest text on the screen, display styles are reserved for short, important text or numerals. They work best on large screens. [see properties](#textstyle)                                                                                                                                                                                                                                                          |
+| displaySmall   | object           | Smallest of the display styles. As the largest text on the screen, display styles are reserved for short, important text or numerals. They work best on large screens. [see properties](#textstyle)                                                                                                                                                                                                                                                             |
+| headlineLarge  | object           | Largest of the headline styles. Headline styles are smaller than display styles. They're best-suited for short, high-emphasis text on smaller screens. [see properties](#textstyle)                                                                                                                                                                                                                                                                             |
+| headlineMedium | object           | Middle size of the headline styles. Headline styles are smaller than display styles. They're best-suited for short, high-emphasis text on smaller screens.[see properties](#textstyle)                                                                                                                                                                                                                                                                          |
+| headlineSmall  | object           | Smallest of the headline styles. Headline styles are smaller than display styles. They're best-suited for short, high-emphasis text on smaller screens. [see properties](#textstyle)                                                                                                                                                                                                                                                                            |
+| titleLarge     | object           | Largest of the title styles. Titles are smaller than headline styles and should be used for shorter, medium-emphasis text.[see properties](#textstyle)                                                                                                                                                                                                                                                                                                          |
+| titleMedium    | object           | Middle size of the title styles. Titles are smaller than headline styles and should be used for shorter, medium-emphasis text. [see properties](#textstyle)                                                                                                                                                                                                                                                                                                     |
+| titleSmall     | object           | Smallest of the title styles. Titles are smaller than headline styles and should be used for shorter, medium-emphasis text. [see properties](#textstyle)                                                                                                                                                                                                                                                                                                        |
+| bodyLarge      | object           | Largest of the body styles. Body styles are used for longer passages of text. [see properties](#textstyle)                                                                                                                                                                                                                                                                                                                                                      |
+| bodyMedium     | object           | Middle size of the body styles. Body styles are used for longer passages of text. [see properties](#textstyle)                                                                                                                                                                                                                                                                                                                                                  |
+| bodySmall      | object           | Smallest of the body styles. Body styles are used for longer passages of text. [see properties](#textstyle)                                                                                                                                                                                                                                                                                                                                                     |
+| labelLarge     | object           | Largest of the label styles. Label styles are smaller, utilitarian styles, used for areas of the UI such as text inside of components or very small supporting text in the content body, like captions. [see properties](#textstyle)                                                                                                                                                                                                                            |
+| labelMedium    | object           | Middle size of the label styles. Label styles are smaller, utilitarian styles, used for areas of the UI such as text inside of components or very small supporting text in the content body, like captions. [see properties](#textstyle)                                                                                                                                                                                                                        |
+| labelSmall     | object           | Smallest of the label styles. Label styles are smaller, utilitarian styles, used for areas of the UI such as text inside of components or very small supporting text in the content body, like captions. [see properties](#textstyle)                                                                                                                                                                                                                           |
 
 #### TextStyle
 
@@ -336,7 +369,7 @@ Now let us see what properties does it have on larger level
 
 | Property                     | Type              | Description                                                                                                                                                                                                                                                                                                                                                                                           |
 | :--------------------------- | :---------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| seed                         | string or integer | Generate color schema based on seed color. The color specification for the text, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`. [more here]()         |
+| seed                         | string or integer | Generate color schema based on seed color. The color specification for the text, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`. [more here](/widgets/types#color)       |
 | primary                      | string or integer | Primary color of your App (e.g button color, focus color, ...). The color specification for the text, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`   |
 | onPrimary                    | string or integer | The color overlay on top of your primary color (e.g button text). The color specification for the text, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange` |
 | secondary                    | string or integer | The Secondary color of your App. The color specification for the text, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange`                                  |
@@ -347,12 +380,12 @@ Now let us see what properties does it have on larger level
 
 ### Widgets
 
-*All the style properties for a widget are available to you to be set as part of the theme. Following is just a sample.*
+_All the style properties for a widget are available to you to be set as part of the theme. Following is just a sample._
 
-| Property | Type   | Description               |
-| :------- | :----- | :------------------------ |
-| Input    | object | [see properties](#input)  Applies to all form input such as DateRange, TextInput etc|
-| Button   | object | [see properties](#button) |
+| Property | Type   | Description                                                                         |
+| :------- | :----- | :---------------------------------------------------------------------------------- |
+| Input    | object | [see properties](#input) Applies to all form input such as DateRange, TextInput etc |
+| Button   | object | [see properties](#button)                                                           |
 
 #### Input
 
@@ -396,8 +429,8 @@ Now let us see what properties does it have on larger level
 
 #### Properties for Transitions.page
 
-| Property  | Type    | Description                                                                                                                                                                                                                                                                                                     |
-| :-------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type      | string  | Kind of transition types. Can read more about it [here](/theme-and-styling/animations). Possible values are `fade`,`rightToLeft`,`leftToRight`,`topToBottom`,`bottomToTop`,`scale`,`rotate`,`size`,`rightToLeftWithFade`,`leftToRightWithFade`,`leftToRightPop`,`rightToLeftPop`,`topToBottomPop`,`bottomToTopPop` |
-| alignment | string  | The alignment of the widget relative to its parent. `topLeft`, `topCenter`, `topRight`, `centerLeft`, `center`, `centerRight`, `bottomLeft`, `bottomCenter`, `bottomRight`                                                                                                                                      |
-| duration  | integer | The duration in `ms ( millisecond )` for which the transition animation happens.                                                                                                                                                                                                                                |
+| Property  | Type    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| :-------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type      | string  | Kind of transition types. Can read more about it [here](/theme-and-styling/animations). Possible values are `theme`, `predictiveBack`, `fade`,`rightToLeft`,`leftToRight`,`topToBottom`,`bottomToTop`,`scale`,`rotate`,`size`,`rightToLeftWithFade`,`leftToRightWithFade`,`leftToRightPop`,`rightToLeftPop`,`topToBottomPop`,`bottomToTopPop`. `theme` uses the platform's standard page transition (zoom on Android, slide on iOS). `predictiveBack` uses the newer Android predictive-back page transition on Flutter 3.38 and later (zoom on older Flutter versions) and behaves like `theme` on other platforms. Default: `theme`. An unknown value falls back to `fade` for `page` and `bottomToTop` for `modal`. |
+| alignment | string  | The alignment of the widget relative to its parent. `topLeft`, `topCenter`, `topRight`, `centerLeft`, `center`, `centerRight`, `bottomLeft`, `bottomCenter`, `bottomRight`. Default: `center`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| duration  | integer | The duration in `ms ( millisecond )` for which the transition animation happens. Default: `250`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |

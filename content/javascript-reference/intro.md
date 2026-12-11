@@ -6,11 +6,44 @@ Welcome to the Ensemble Javascript manual. It provides how-to guides, API refere
 
 Ensemble's javascript is a limited subset of the javascript you may be used to. It is used primarily for manipulating the JSON response from the server, performing UI logic when handling events or writing re-usable functions.
 
-Following are the key limitations of the javascript in Ensemble.
+ES5 is the baseline. A practical subset of ES6 and later is also supported. It is always on; you do not need to turn anything on.
 
-- Only supports ES5. Which means that it does _not_ support any of the ES6 features listed [here](https://www.w3schools.com/js/js_es6.asp). There is _no_ support for arrow function synatx (=>), let keyword and many other features you may be used to.
-- No support for importing libraries. Limited to what's provided outside the box.
-- No support for `.prototype` or defining new objects. This may come in the future.
+**Supported ES6+ features**
+
+- `let` and `const` with block scoping. Reassigning a `const`, or reading a `let`/`const` variable before it is declared, throws an error.
+- Arrow functions, including the single-parameter form without parentheses (`x => x * 2`) and async arrows.
+- Template literals (`` `Hello ${name}` ``) and tagged templates.
+- Destructuring of objects and arrays in declarations, function parameters, assignments and `for...of` loops, with default values and rest elements (`const { id, ...rest } = item;`).
+- Default parameters and rest parameters (`function f(a, b = 1, ...others)`).
+- Spread in array literals, function calls and object literals (`[...a, ...b]`, `{ ...defaults, ...options }`).
+- `for...of` loops over arrays, strings, `Map` and `Set`.
+- Object property shorthand, method shorthand and computed property names.
+- Optional chaining (`a?.b`, `a?.[key]`, `fn?.()`) and nullish coalescing (`??`).
+- `Map`, `Set` and `Symbol` (as object keys).
+- `Promise`, `Promise.all`, `Promise.allSettled`, `Promise.race`, `Promise.any` and `finally`, plus `async` functions with `await`.
+- `Array.from`, `Array.of`, `findLast`, `findLastIndex`, `includes`, `flat`, `flatMap`, `Object.fromEntries`, `Object.hasOwn`, `startsWith` and `endsWith`.
+
+ES5 features such as constructor functions with `new`, prototypes, `Object.create`, `Object.defineProperty`, getters and setters, and `call`/`apply`/`bind` are supported.
+
+**Not supported**
+
+- `class` declarations and expressions. Use constructor functions and prototypes instead.
+- Modules: `import`, `export` and `require`. You cannot import libraries; use what Ensemble provides.
+- Generators (`function*` and `yield`).
+- Strict mode, direct `eval`, and full ES6 conformance in edge cases. `async`/`await` works in common patterns (awaited variable initializers, awaited return values and simple expressions), but not in every position.
+- Browser APIs other than the globals Ensemble provides.
+
+For the widest compatibility, use the features listed above and test new patterns in your app.
+
+```yaml
+executeCode:
+  body: |
+    //@code
+    const items = getProducts.body.items ?? [];
+    const inStock = items.filter(item => item.quantity > 0);
+    const names = inStock.map(({ name, price }) => `${name} (${price})`);
+    summary.text = `${inStock.length} items in stock: ${names.join(', ')}`;
+```
 
 Let us know on our [Discord server](https://discord.gg/k4CJeuRc) if you need any of these capabilities or open a [ticket](https://github.com/EnsembleUI/ensemble/issues)
 

@@ -28,8 +28,8 @@ TextStyle allows customization of font, size, color, decoration, and more to enh
 |:---------|:-----------------------------------------------|:-----------------------------------------------------------------------------------------------------------|
 | colors   | [Color[]](#Color)                              | An array of colors used for the gradient.                                                                  |
 | stops    | number[]                                       | The list of numbers from 0.0 (where the gradient starts) to 1.0 (where the gradient ends), one for each colors specified                         |
-| start    | [Alignment](/widgets/types#Alignment) | The starting position of the gradient.                                                                     |
-| end      | [Alignment](/widgets/types#Alignment) | The ending position of the gradient.                                                                       |
+| start    | [Alignment](/widgets/types#alignment) | The starting position of the gradient.                                                                     |
+| end      | [Alignment](/widgets/types#alignment) | The ending position of the gradient.                                                                       |
 
 ## FontWeight
 This property defines the weight (thickness) of the font used in text styling. It includes standard weights and numerical weights for finer control.
@@ -103,8 +103,8 @@ This property configures a background image for a widget, including its source, 
 |:----------|:-----------------------------------------------|:--------------------------------------------------------------------------------------------------------------------|
 | source    | string                                         | The Image URL to fill the background.                                                                               |
 | fallback  | [Widget](/widgets)          | Return an inline widget or specify a custom widget to be rendered when the backgroundImage fails to load the image. |
-| fit       | [Fit](/widgets/types#Fit)             | How to fit the image within the dimensions.                                                                         |
-| alignment | [Alignment](/widgets/types#Alignment) | Align this image relative to its parent or dimensions.                                                              |
+| fit       | [Fit](/widgets/types#fit)             | How to fit the image within the dimensions.                                                                         |
+| alignment | [Alignment](/widgets/types#alignment) | Align this image relative to its parent or dimensions.                                                              |
 
 
 ## Fit
@@ -127,7 +127,7 @@ This property determines how to fit the image within the dimension or the parent
 | Property     | Type                                   | Description                                            |
 |:-------------|:---------------------------------------|:-------------------------------------------------------|
 | borderRadius | integer / string                       | Border Radius with CSS-like notation (1 to 4 integers) |
-| borderColor  | [Color](/widgets/types#Color) | Border color, starting with '0xFF' for full opacity.   |
+| borderColor  | [Color](/widgets/types#color) | Border color, starting with '0xFF' for full opacity.   |
 | borderWidth  | integer                                | The thickness of the border. Minimum value: 0.         |
 
 ## Shadow

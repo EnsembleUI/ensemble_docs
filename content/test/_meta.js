@@ -1,4 +1,4 @@
-{
+export default {
   "preview-app": {
     "title": "Preview App"
   },

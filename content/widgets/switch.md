@@ -6,29 +6,29 @@ The Switch Widget enables the rendering of switch toggle elements, providing use
 
 ## Properties
 
-| Property           | Type    | Description                                                                                                                                                                                              |
-| :----------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| id                 | string  | ID to be referenced later                                                                                                                                                                                |
-| maxWidth           | integer | The max width of this Input widget (default 700). while min value can be `0` and maximum can be `5000`                                                                                                   |
-| label              | string  | Label for your widget                                                                                                                                                                                    |
-| labelHint          | string  | Hint text on your label                                                                                                                                                                                  |
-| hintText           | string  | Hint text explaining your widget                                                                                                                                                                         |
-| required           | boolean | Whether the field is required                                                                                                                                                                            |
-| enabled            | boolean | Enables or disables the interactivity and input functionality of the widget                                                                                                                              |
-| icon               | object  | [See properties](#icon)                                                                                                                                                                                  |
-| onChange           | action  | Call Ensemble's built-in functions or execute code when the switch value changes                                                                                                                         |
-| onChangeHaptic     | enum    | The type of haptic to perform when switch state is changed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate                                                      |
-| value              | boolean | The current state of the switch. `true` for on, `false` for off                                                                                                                                          |
-| autoComplete       | boolean | Enable the Input search suggestion option                                                                                                                                                                |
-| items              | array   | List of values, or Objects with value/label pairs                                                                                                                                                        |
-| styles             | object  | [see properties](#styles)                                                                                                                                                                                |
-| leadingText        | string  | Sets the text displayed before the switch                                                                                                                                                                |
-| trailingText       | string  | Sets the text displayed after the switch                                                                                                                                                                 |
-| activeColor        | color   | The color of the switch track when it is in the active/on state, starting with '0xFF' for full opacity. |
-| inactiveColor      | color   | The color of the switch track when it is in the inactive/off state, starting with '0xFF' for full opacity.|
-| activeThumbColor   | color   | The color of the switch thumb when it is in the active/on state, starting with '0xFF' for full opacity. |
-| inactiveThumbColor | color   | The color of the switch thumb when it is in the inactive/off state, starting with '0xFF' for full opacity.|
-| useIOSStyle        | boolean | If true, renders the switch using iOS-style appearance (CupertinoSwitch). When false, uses Material style (default)                                                                                      |
+| Property           | Type    | Description                                                                                                                                         |
+| :----------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
+| id                 | string  | ID to be referenced later                                                                                                                           |
+| maxWidth           | integer | The max width of this Input widget (default 700). while min value can be `0` and maximum can be `5000`                                              |
+| label              | string  | Label for your widget                                                                                                                               |
+| labelHint          | string  | Hint text on your label                                                                                                                             |
+| hintText           | string  | Hint text explaining your widget                                                                                                                    |
+| required           | boolean | Whether the field is required                                                                                                                       |
+| enabled            | boolean | Enables or disables the interactivity and input functionality of the widget                                                                         |
+| icon               | object  | [See properties](#icon)                                                                                                                             |
+| onChange           | action  | Call Ensemble's built-in functions or execute code when the switch value changes                                                                    |
+| onChangeHaptic     | enum    | The type of haptic to perform when switch state is changed. It should be one of heavyImpact, mediumImpact, lightImpact, selectionClick, and vibrate |
+| value              | boolean | The current state of the switch. `true` for on, `false` for off                                                                                     |
+| autoComplete       | boolean | Enable the Input search suggestion option                                                                                                           |
+| items              | array   | List of values, or Objects with value/label pairs                                                                                                   |
+| styles             | object  | [see properties](#styles)                                                                                                                           |
+| leadingText        | string  | Sets the text displayed before the switch                                                                                                           |
+| trailingText       | string  | Sets the text displayed after the switch                                                                                                            |
+| activeColor        | color   | The color of the switch track when it is in the active/on state, starting with '0xFF' for full opacity.                                             |
+| inactiveColor      | color   | The color of the switch track when it is in the inactive/off state, starting with '0xFF' for full opacity.                                          |
+| activeThumbColor   | color   | The color of the switch thumb when it is in the active/on state, starting with '0xFF' for full opacity.                                             |
+| inactiveThumbColor | color   | The color of the switch thumb when it is in the inactive/off state, starting with '0xFF' for full opacity.                                          |
+| useIOSStyle        | boolean | If true, renders the switch using iOS-style appearance (CupertinoSwitch). When false, uses Material style (default)                                 |
 
 ### styles
 
@@ -66,3 +66,19 @@ The Switch Widget enables the rendering of switch toggle elements, providing use
 | library  | string            | Which icon library to use.                                                                                                                                                                                                                                                                                                          |
 | color    | integer or string | The color specification for the text, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange` |
 | size     | integer           | Defines the dimensions or magnitude of an element, allowing control over its overall size within the layout.                                                                                                                                                                                                                        |
+
+## TV
+
+On Android TV and Apple TV (only when `device.isTV` is true), a Switch takes D-pad focus when `styles.tvOptions.row` is set, and OK interacts with it the same way a tap does. It honors the navigation keys `row`, `order`, `isRowEntryPoint`, `focusGroup`, `rememberRowPosition`, `edges`, `lockHorizontalNavigation` and `delegateHorizontalNavigation`, but keeps its own focus appearance: the focus border, the `scale`, `elevation` and `opacity` effects and the scroll keys in `tvOptions` don't apply, and its `hasFocus` getter is not updated. Holding OK toggles it once per press unless `tvOptions.allowSelectRepeat` is `true`.
+
+```yaml
+Switch:
+  id: newsletter
+  trailingText: Send me the newsletter
+  styles:
+    tvOptions:
+      row: 2
+      order: 0
+```
+
+All widgets that take focus also accept the common `tvOptions` keys (`row`, `order`, `isRowEntryPoint`, focus border, `scale`, ...). See the [tvOptions reference](/tv/tv-options).

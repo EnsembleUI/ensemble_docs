@@ -12,31 +12,52 @@ The Avatar Widget provides a visual representation of a user or entity, typicall
   height="700px"
 />
 
-
 ## Properties
 
-| Property      | Type                                           | Description                                                                                             |
-|:--------------|:-----------------------------------------------|:--------------------------------------------------------------------------------------------------------|
-| source        | string                                         | URL to or asset name of the image. Recommended to set dimensions to prevent UI jerkiness while loading. |
-| variant       | enum                                           | Specify the Avatar's shape: `circle` (default), `square`, or `rounded`.                                 |
-| name          | string                                         | Displayed initials if the image source is not specified or fails to load.                               |
-| nameTextStyle | [TextStyle](/widgets/types#TextStyle) | Adjust the text styling for the name.                                                                   |
-| onTap         | [Action](/actions/directory)            | Call Ensemble's built-in functions or execute code on tap.                                              |
-| onTapHaptic   | [TapHaptic](/widgets/types#TapHaptic) | The type of haptic feedback on tap                                                                      |
+| Property      | Type                                  | Description                                                                                                                                               |
+| :------------ | :------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| source        | string                                | URL to or asset name of the image. Recommended to set dimensions to prevent UI jerkiness while loading.                                                   |
+| variant       | enum                                  | Specify the Avatar's shape: `circle` (default), `square`, or `rounded`.                                                                                   |
+| name          | string                                | Displayed initials if the image source is not specified or fails to load.                                                                                 |
+| nameTextStyle | [TextStyle](/widgets/types#textstyle) | Adjust the text styling for the name.                                                                                                                     |
+| onTap         | [Action](/actions/directory)          | Call Ensemble's built-in functions or execute code on tap.                                                                                                |
+| onTapHaptic   | [TapHaptic](/widgets/types#taphaptic) | The type of haptic feedback on tap                                                                                                                        |
+| loadingWidget | widget                                | A widget shown while a network image loads, in place of the `placeholderColor` box. When omitted, a box filled with `placeholderColor` is shown.          |
+| allowRedirect | boolean                               | Whether a network image may follow HTTP redirects (3xx). Set to `false` to fail the load, and show the initials, when the URL redirects. Default: `true`. |
 
 ### Styles
 
-| Property         | Type                                   | Description                                       |
-|:-----------------|:---------------------------------------|:--------------------------------------------------|
-| placeholderColor | [Color](/widgets/types#Color) | The placeholder color while the image is loading. |
-| fit              | [Fit](/widgets/types#Fit)     | How to fit the image within the dimensions        |
+| Property         | Type                          | Description                                                                                                                                                                                                                                                                                                                                                                     |
+| :--------------- | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| placeholderColor | [Color](/widgets/types#color) | The placeholder color while the image is loading.                                                                                                                                                                                                                                                                                                                               |
+| fit              | [Fit](/widgets/types#fit)     | How to fit the image within the dimensions                                                                                                                                                                                                                                                                                                                                      |
+| resizedWidth     | integer                       | The width, in physical pixels, to decode the image at before rendering. Set it to about the displayed size to save memory. Range: 1 to 2000; values above 2000 are ignored. When omitted, the image is decoded at full size. Applies to URL sources only; ignored when `source` is an asset name. To keep the aspect ratio, set either resizedWidth or resizedHeight, not both. |
+| resizedHeight    | integer                       | The height, in physical pixels, to decode the image at before rendering. Range: 1 to 2000; values above 2000 are ignored. When omitted, the image is decoded at full size. Applies to URL sources only.                                                                                                                                                                         |
+| filterQuality    | string                        | The sampling quality used when the image is scaled: `none`, `low`, `medium`, `high`. Default: `low` for network images and `medium` for bundled assets.                                                                                                                                                                                                                         |
+
+```yaml
+Avatar:
+  source: ${user.photoUrl}
+  name: ${user.name}
+  allowRedirect: false
+  loadingWidget:
+    Progress:
+      display: circular
+  styles:
+    width: 48
+    height: 48
+    resizedWidth: 144
+    filterQuality: medium
+```
 
 ### Box Styles (Inherited)
+
 This widget also inherits these styles
 
 <BoxStyles />
 
 ### Base Styles (Inherited)
+
 This widget also inherits these styles
 
 <BaseStyles />

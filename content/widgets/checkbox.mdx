@@ -1,5 +1,6 @@
 import BaseStyles from './_snippets/base-styles.md'
 import BoxStyles from './_snippets/box-styles.md'
+import TVOptions from './_snippets/tv-options.md'
 
 # Checkbox widget
 
@@ -9,64 +10,64 @@ The Checkbox widget allows the rendering of checkbox input elements, enabling us
 
 ## Properties
 
-| Property     | Type    | Description                                                                                                                                                                                              |
-| :----------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| id           | string  | ID to be referenced later                                                                                                                                                                                |
-| maxWidth     | integer | The max width of this Input widget (default 700). while min vlaue can be `0` and maximum can be `5000`                                                                                                   |
-| label        | string  | Label for your widget                                                                                                                                                                                    |
-| labelHint    | string  | Hint text on your label                                                                                                                                                                                  |
-| hintText     | string  | Hint text explaining your widget                                                                                                                                                                         |
-| required     | boolean | Whether the field is required                                                                                                                                                                            |
-| enabled      | boolean | Enables or disables the interactivity and input functionality of the widget                                                                                                                              |
-| icon         | object  | [See properties](#icon)                                                                                                                                                                                  |
-| onChange     | [action](/actions/directory.md)  | Call Ensemble's built-in functions or execute code when the input changes. Note for free-form text input, this event only dispatches if the text changes AND the focus is lost (e.g. clicking on button) |
-| value        | boolean  | true if checkbox is checked else otherwise                                                                                                                                                                |
-| autoComplete | boolean | Enable the Input search suggestion option                                                                                                                                                                |
-| items        | array   | List of values, or Objects with value/label pairs                                                                                                                                                        |
-| leadingText  | string  | Sets the text displayed before the checkbox                                                                                                                                                              |
-| trailingText | string  | Sets the text displayed after the checkbox                                                                                                                                                               |
+| Property     | Type                            | Description                                                                                                                                                                                              |
+| :----------- | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| id           | string                          | ID to be referenced later                                                                                                                                                                                |
+| maxWidth     | integer                         | The max width of this Input widget (default 700). while min vlaue can be `0` and maximum can be `5000`                                                                                                   |
+| label        | string                          | Label for your widget                                                                                                                                                                                    |
+| labelHint    | string                          | Hint text on your label                                                                                                                                                                                  |
+| hintText     | string                          | Hint text explaining your widget                                                                                                                                                                         |
+| required     | boolean                         | Whether the field is required                                                                                                                                                                            |
+| enabled      | boolean                         | Enables or disables the interactivity and input functionality of the widget                                                                                                                              |
+| icon         | object                          | [See properties](#icon)                                                                                                                                                                                  |
+| onChange     | [action](/actions/directory.md) | Call Ensemble's built-in functions or execute code when the input changes. Note for free-form text input, this event only dispatches if the text changes AND the focus is lost (e.g. clicking on button) |
+| value        | boolean                         | true if checkbox is checked else otherwise                                                                                                                                                               |
+| autoComplete | boolean                         | Enable the Input search suggestion option                                                                                                                                                                |
+| items        | array                           | List of values, or Objects with value/label pairs                                                                                                                                                        |
+| leadingText  | string                          | Sets the text displayed before the checkbox                                                                                                                                                              |
+| trailingText | string                          | Sets the text displayed after the checkbox                                                                                                                                                               |
 
 ### Styles
 
 #### Common Properties
 
-| Property                  | Type              | Description                                                                                                                                                                                                                                                                                                                                   |
-| :------------------------ | :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| variant                   | string            | Select a pre-defined look and feel for this Input widget. This property can be defined in the theme to apply to all Input widgets. [see properties](#options-for-stylesvariant)                                                                                                                                                               |
+| Property | Type   | Description                                                                                                                                                                     |
+| :------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| variant  | string | Select a pre-defined look and feel for this Input widget. This property can be defined in the theme to apply to all Input widgets. [see properties](#options-for-stylesvariant) |
 
 #### Stack Position Properties
 
-| Property                  | Type              | Description                                                                                                                                                                                                                                                                                                                                   |
-| :------------------------ | :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| stackPositionTop          | integer           | The distance of the child's top edge from the top of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                                 |
-| stackPositionBottom       | integer           | The distance that the child's bottom edge from the bottom of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                         |
-| stackPositionLeft         | integer           | The distance that the child's left edge from the left of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                             |
-| stackPositionRight        | integer           | The distance that the child's right edge from the right of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                           |
+| Property            | Type    | Description                                                                                                           |
+| :------------------ | :------ | :-------------------------------------------------------------------------------------------------------------------- |
+| stackPositionTop    | integer | The distance of the child's top edge from the top of the stack. This is applicable only for Stack's children.         |
+| stackPositionBottom | integer | The distance that the child's bottom edge from the bottom of the stack. This is applicable only for Stack's children. |
+| stackPositionLeft   | integer | The distance that the child's left edge from the left of the stack. This is applicable only for Stack's children.     |
+| stackPositionRight  | integer | The distance that the child's right edge from the right of the stack. This is applicable only for Stack's children.   |
 
 #### Border Properties
 
-| Property                  | Type              | Description                                                                                                                                                                                                                                                                                                                                   |
-| :------------------------ | :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| errorBorderColor          | integer or string | The border color when there are errors on this input field. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange                         |
-| focusedBorderColor        | integer or string | The border color when this input field is receiving focus. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange                          |
-| focusedErrorBorderColor   | integer or string | The border color of this input field when it is receiving focus in its error state. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange |
-| disabledBorderColor       | integer or string | The border color when this input field is disabled. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange                                 |
-| fillColor                 | integer or string | The fill color for this input fields. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange                                               |
+| Property                | Type              | Description                                                                                                                                                                                                                                                                                                                                  |
+| :---------------------- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| errorBorderColor        | integer or string | The border color when there are errors on this input field. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange                         |
+| focusedBorderColor      | integer or string | The border color when this input field is receiving focus. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange                          |
+| focusedErrorBorderColor | integer or string | The border color of this input field when it is receiving focus in its error state. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange |
+| disabledBorderColor     | integer or string | The border color when this input field is disabled. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange                                 |
+| fillColor               | integer or string | The fill color for this input fields. This property can be defined in the theme to apply to all Input widgets, starting with '0xFF' for full opacity. Possible values: transparent, black, blue, white, red, grey, teal, amber, pink, purple, yellow, green, brown, cyan, indigo, lime, orange                                               |
 
 #### Padding Properties
 
-| Property                  | Type              | Description                                                                                                                                                                                                                                                                                                                                   |
-| :------------------------ | :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| contentPadding            | integer or string | Padding around your input content with CSS-style notation, e.g., margin: 5 20 5.                                                                                                                                                                                                                                          |
-
-
+| Property       | Type              | Description                                                                      |
+| :------------- | :---------------- | :------------------------------------------------------------------------------- |
+| contentPadding | integer or string | Padding around your input content with CSS-style notation, e.g., margin: 5 20 5. |
 
 ### Box Styles (Inherited)
+
 This widget also inherits these styles
 
 <BoxStyles />
 
 ### Base Styles (Inherited)
+
 This widget also inherits these styles
 
 <BaseStyles />
@@ -79,3 +80,21 @@ This widget also inherits these styles
 | library  | string            | Which icon library to use.                                                                                                                                                                                                                                                                                                          |
 | color    | integer or string | The color specification for the text, which can be represented in different formats. It can be specified as a number, a predefined color name, or a hexadecimal value starting with '0x'. `transparent` `black` `blue` `white` `red` `grey` `teal` `amber` `pink` `purple` `yellow` `green` `brown` `cyan` `indigo` `lime` `orange` |
 | size     | integer           | Defines the dimensions or magnitude of an element, allowing control over its overall size within the layout.                                                                                                                                                                                                                        |
+
+## TV
+
+On Android TV and Apple TV (only when `device.isTV` is true), a Checkbox takes D-pad focus when `styles.tvOptions.row` is set, and OK interacts with it the same way a tap does. It honors the navigation keys `row`, `order`, `isRowEntryPoint`, `focusGroup`, `rememberRowPosition`, `edges`, `lockHorizontalNavigation` and `delegateHorizontalNavigation`, but keeps its own focus appearance: the focus border, the `scale`, `elevation` and `opacity` effects and the scroll keys in `tvOptions` don't apply, and its `hasFocus` getter is not updated. Holding OK toggles it once per press unless `tvOptions.allowSelectRepeat` is `true`.
+
+```yaml
+Checkbox:
+  id: terms
+  trailingText: I accept the terms
+  styles:
+    tvOptions:
+      row: 3
+      order: 0
+```
+
+### Common tvOptions
+
+<TVOptions />

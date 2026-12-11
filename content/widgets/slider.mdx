@@ -1,6 +1,7 @@
 import BaseStyles from "./_snippets/base-styles.md";
 import BoxStyles from "./_snippets/box-styles.md";
 import { EnsemblePreview } from '../../components/ensemble-preview'
+import TVOptions from './_snippets/tv-options.md'
 
 # Slider Widget
 
@@ -130,3 +131,23 @@ This widget also inherits these styles:
 - **rectangular**: Rectangular tooltip shape
 
 By utilizing these properties and configurations, you can create highly customized slider controls that match your application's design while providing intuitive value selection for users.
+
+## TV
+
+On Android TV and Apple TV (only when `device.isTV` is true), a Slider takes D-pad focus when `styles.tvOptions.row` is set. OK does nothing on a Slider. On a single-value Slider the arrow keys change the value (Flutter's built-in Slider keyboard handling) instead of moving focus; a range Slider has no key handling, so the arrows move focus. It honors the navigation keys `row`, `order`, `isRowEntryPoint`, `focusGroup`, `rememberRowPosition`, `edges`, `lockHorizontalNavigation` and `delegateHorizontalNavigation`, but keeps its own focus appearance: the focus border, the `scale`, `elevation` and `opacity` effects and the scroll keys in `tvOptions` don't apply, and its `hasFocus` getter is not updated.
+
+```yaml
+Slider:
+  id: volume
+  min: 0
+  max: 100
+  initialValue: 50
+  styles:
+    tvOptions:
+      row: 1
+      order: 0
+```
+
+### Common tvOptions
+
+<TVOptions />

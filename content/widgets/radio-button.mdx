@@ -1,6 +1,7 @@
 import BaseStyles from "./_snippets/base-styles.md";
 import FormField from "./_snippets/form-field.md";
 import { EnsemblePreview } from '../../components/ensemble-preview'
+import TVOptions from './_snippets/tv-options.md'
 
 # RadioButton
 
@@ -31,3 +32,21 @@ RadioButton widget renders a simple Radio button, which can be grouped with othe
 | inactiveColor | Color | Color when a radio button is not selected |
 
 <BaseStyles />
+
+## TV
+
+On Android TV and Apple TV (only when `device.isTV` is true), a RadioButton takes D-pad focus when `styles.tvOptions.row` is set, and OK interacts with it the same way a tap does. It honors the navigation keys `row`, `order`, `isRowEntryPoint`, `focusGroup`, `rememberRowPosition`, `edges`, `lockHorizontalNavigation` and `delegateHorizontalNavigation`, but keeps its own focus appearance: the focus border, the `scale`, `elevation` and `opacity` effects and the scroll keys in `tvOptions` don't apply, and its `hasFocus` getter is not updated.
+
+```yaml
+RadioButton:
+  value: hd
+  groupId: quality
+  styles:
+    tvOptions:
+      row: 1
+      order: 0
+```
+
+### Common tvOptions
+
+<TVOptions />

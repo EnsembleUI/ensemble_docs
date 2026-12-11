@@ -1,5 +1,6 @@
 import BaseStyles from './_snippets/base-styles.md'
 import BoxStyles from './_snippets/box-styles.md'
+import TVOptions from './_snippets/tv-options.md'
 import { EnsemblePreview } from '../../components/ensemble-preview'
 
 # Carousel widget
@@ -14,50 +15,53 @@ The Carousel Widget allows you to create and render carousels, enabling the pres
 
 ## Properties
 
-| Property      | Type   | Description                                                                                                                                                                                                                                            |
-| :------------ | :----- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| children      | array  | List of widgets                                                                                                                                                                                                                                        |
-| onItemChange  | [action](/actions/directory.md) | Dispatch when an carousel item is in focus. For SingleView, this happens when the item is scroll into view. For scrolling MultiView, the event dispatches only when you tap on the item. The index of the item can be retrieved using 'selectedIndex'. |                                                                                                                                                                                                                              |
-| item-template | object | [See properties](#item-template)                                                                                                                                                                                                                       |
+| Property      | Type                            | Description                                                                                                                                                                                                                                            |
+| :------------ | :------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children      | array                           | List of widgets                                                                                                                                                                                                                                        |
+| onItemChange  | [action](/actions/directory.md) | Dispatch when an carousel item is in focus. For SingleView, this happens when the item is scroll into view. For scrolling MultiView, the event dispatches only when you tap on the item. The index of the item can be retrieved using 'selectedIndex'. |
+| item-template | object                          | [See properties](#item-template)                                                                                                                                                                                                                       |
 
 ### Styles
 
-| Property               | Type              | Description                                                                                                                                                                                                                                                                                                                |
-| :--------------------- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| layout                 | string            | Show a SingleView (on screen one at a time), MultiView (scrolling items), or automatically switch between the views with autoLayoutBreakpoint                                                                                                                                                                              |
-| autoLayoutBreakpoint   | integer           | Show multiple views on the carousel if the breakpoint is equal or larger than this threshold, otherwise show single view. (default 768)                                                                                                                                                                                    |
-| autoplay               | boolean           | If true, Enables autoplay, sliding one page at a time. Default (false)                                                                                                                                                                                                                                                     |
-| autoplayInterval       | integer           | Sets the duration in seconds for the autoplay. Default (4 second)                                                                                                                                                                                                                                                          |
-| height                 | integer           | The height of each view                                                                                                                                                                                                                                                                                                    |
-| gap                    | integer           | The gap between each views, but also act as a left-right margin in a single view                                                                                                                                                                                                                                           |
-| leadingGap             | integer           | The space before the first item. Note that the left edge of the scroll area is still controlled by padding or margin.                                                                                                                                                                                                      |
-| trailingGap            | integer           | The space after the last item. Note that the right edge of the scroll area is still controlled by padding or margin.                                                                                                                                                                                                       |
-| singleItemWidthRatio   | number            | The screen width ratio for each carousel item (in single item mode). Value ranges from 0.0 to 1.0 for the full width. (default 1.0)                                                                                                                                                                                        |
-| multipleItemWidthRatio | number            | The screen width ratio for each carousel item (in multiple item mode). Value ranges from 0.0 to 1.0 for the full width (default 0.6)                                                                                                                                                                                       |
-| scrollType          | string            | Allows you to set the scroll physics for the carousel. Default For iOS it is `bouncing` else it is `clamping`. Possible values are `bouncing`, `clamping`, `neverScrollable`, `alwaysScrollable`.                                                                                                                                                                                      |
-| indicatorType          | string            | How the view indicator should be displayed                                                                                                                                                                                                                                                                                 |
-| indicatorPosition      | string            | Where to display the indicator if specified                                                                                                                                                                                                                                                                                |
-| indicatorWidth         | integer           | Sets the width of the carousel indicators within the Carousel                                                                                                                                                                                                                                                              |
-| indicatorHeight        | integer           | Adjusts the height of the carousel indicators within the Carousel                                                                                                                                                                                                                                                          |
-| indicatorMargin        | string or integer | The margin around each indicator                                                                                                                                                                                                                                                                                           |
-| indicatorPadding        | string or integer | The padding around the indicator                                                                                                                                                                                                                                                                                           |
-| aspectRatio        | number | Aspect ratio is used if no height have been declared.                                                                                                                                                                                                                                                                                     |
-| autoPlayAnimationDuration        | integer | The animation duration between two transitioning pages while in auto playback.                                                                                                                                                                                                                                                                                  |
-| autoPlayCurve        | string | Determines the animation curve physics.                                                                                                                                                                                                                                                                                     |
-| enlargeCenterPage        | boolean | Determines if current page should be larger than the side images, creating a feeling of depth in the carousel.                                                                                                                                                                                                                                                                                     |
-| enlargeFactor        | number | How much the pages next to the center page will be scaled down. If enlargeCenterPage is false, this property has no effect.                                                                                                                                                                                                                                                                                     |
-| direction        | string | The axis along which the carousel view scrolls.                                                                                                                                                                                                                                                                                     |
-| cacheKey        | string | Pass a cacheKey if you want to keep the carousel's item position when it was recreated                                                                                                                                                                                                                                                                                     |
-| buildOnDemand        | boolean | Build the carousel items only when its visible in the screen. Default - false                                                                                                                                                                                                                                                                                     |
-| buildOnDemandLength        | integer | Build the carousel items when its visible in the screen only when the item is greater or equal to this length. Default - 6                                                                                                                                                                                                                                                                                     |
-
+| Property                  | Type              | Description                                                                                                                                                                                                 |
+| :------------------------ | :---------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| layout                    | string            | Show a SingleView (on screen one at a time), MultiView (scrolling items), or automatically switch between the views with autoLayoutBreakpoint                                                               |
+| autoLayoutBreakpoint      | integer           | Show multiple views on the carousel if the breakpoint is equal or larger than this threshold, otherwise show single view. (default 768)                                                                     |
+| autoplay                  | boolean           | If true, Enables autoplay, sliding one page at a time. Default (false)                                                                                                                                      |
+| autoplayInterval          | integer           | Sets the duration in seconds for the autoplay. Default (4 second)                                                                                                                                           |
+| height                    | integer           | The height of each view                                                                                                                                                                                     |
+| gap                       | integer           | The gap between each views, but also act as a left-right margin in a single view                                                                                                                            |
+| leadingGap                | integer           | The space before the first item. Note that the left edge of the scroll area is still controlled by padding or margin.                                                                                       |
+| trailingGap               | integer           | The space after the last item. Note that the right edge of the scroll area is still controlled by padding or margin.                                                                                        |
+| singleItemWidthRatio      | number            | The screen width ratio for each carousel item (in single item mode). Value ranges from 0.0 to 1.0 for the full width. (default 1.0)                                                                         |
+| multipleItemWidthRatio    | number            | The screen width ratio for each carousel item (in multiple item mode). Value ranges from 0.0 to 1.0 for the full width (default 0.6)                                                                        |
+| scrollType                | string            | Allows you to set the scroll physics for the carousel. Default For iOS it is `bouncing` else it is `clamping`. Possible values are `bouncing`, `clamping`, `neverScrollable`, `alwaysScrollable`.           |
+| indicatorType             | string            | How the view indicator should be displayed                                                                                                                                                                  |
+| indicatorPosition         | string            | Where to display the indicator if specified                                                                                                                                                                 |
+| indicatorWidth            | integer           | Sets the width of the carousel indicators within the Carousel                                                                                                                                               |
+| indicatorHeight           | integer           | Adjusts the height of the carousel indicators within the Carousel                                                                                                                                           |
+| indicatorMargin           | string or integer | The margin around each indicator                                                                                                                                                                            |
+| indicatorPadding          | string or integer | The padding around the indicator                                                                                                                                                                            |
+| indicatorLeadingWidget    | widget            | A widget placed before the indicators: to the left for a horizontal carousel, above for a vertical one. Shown only when `indicatorType` is set and is not `none`.                                           |
+| indicatorTrailingWidget   | widget            | A widget placed after the indicators: to the right for a horizontal carousel, below for a vertical one. Shown only when `indicatorType` is set and is not `none`. Use it, for example, for a slide counter. |
+| aspectRatio               | number            | Aspect ratio is used if no height have been declared.                                                                                                                                                       |
+| autoPlayAnimationDuration | integer           | The animation duration between two transitioning pages while in auto playback.                                                                                                                              |
+| autoPlayCurve             | string            | Determines the animation curve physics.                                                                                                                                                                     |
+| enlargeCenterPage         | boolean           | Determines if current page should be larger than the side images, creating a feeling of depth in the carousel.                                                                                              |
+| enlargeFactor             | number            | How much the pages next to the center page will be scaled down. If enlargeCenterPage is false, this property has no effect.                                                                                 |
+| direction                 | string            | The axis along which the carousel view scrolls.                                                                                                                                                             |
+| cacheKey                  | string            | Pass a cacheKey if you want to keep the carousel's item position when it was recreated                                                                                                                      |
+| buildOnDemand             | boolean           | Build the carousel items only when its visible in the screen. Default - false                                                                                                                               |
+| buildOnDemandLength       | integer           | Build the carousel items when its visible in the screen only when the item is greater or equal to this length. Default - 6                                                                                  |
 
 ### Box Styles (Inherited)
+
 This widget also inherits these styles
 
 <BoxStyles />
 
 ### Base Styles (Inherited)
+
 This widget also inherits these styles
 
 <BaseStyles />
@@ -69,3 +73,79 @@ This widget also inherits these styles
 | data     | string | Bind to an array of data from an API response or a variable        |
 | name     | string | Set the name to reference as you iterate through the array of data |
 | template | widget | The widget to render for each item                                 |
+
+## TV
+
+On Android TV and Apple TV (when `device.isTV` is `true`), the carousel needs to know what left and right should do: move focus within a slide, or switch slides. Up and down leave the carousel to the rows above and below, as usual. The widgets inside the slides take focus through their own `tvOptions`, and OK runs the focused widget's action.
+
+Set these keys in the carousel's own `styles.tvOptions`:
+
+| Property                 | Type    | Description                                                                                                                                                                                                                                                                                                          |
+| :----------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| interceptHorizontalNav   | boolean | Switches slides with left and right. Focus first moves between the focusable widgets in the current slide. When the user presses left on the first one or right on the last one, the carousel shows the previous or next slide. Without `enableLoop`, nothing happens at the first and last slide. Default: `false`. |
+| pauseAutoplayOnFocus     | boolean | Pauses `autoplay` while any widget inside the carousel has focus, and resumes it when focus leaves the carousel. Has no effect when `autoplay` is off. Default: `false`.                                                                                                                                             |
+| restoreFocusOnPageChange | boolean | Moves focus to the first focusable widget of the new slide after the slide changes, both for D-pad slide changes and for autoplay. Only happens while the carousel has focus, so autoplay never takes focus from another part of the screen. Default: `false`.                                                       |
+
+On a focusable widget inside a slide, set `delegateHorizontalNavigation: true` when left and right should always switch slides, even if the slide has several focusable widgets. Without it, left and right move focus within the slide first.
+
+| Slide content                       | Recommended setup                                                                                    |
+| :---------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| One focusable widget per slide      | `interceptHorizontalNav` on the carousel, `delegateHorizontalNavigation` on the widget in the slide. |
+| Several focusable widgets per slide | `interceptHorizontalNav` on the carousel only. Left and right switch slides at the slide's edges.    |
+
+```yaml
+Carousel:
+  layout: single
+  autoplay: true
+  autoplayInterval: 5
+  enableLoop: true
+  styles:
+    height: 400
+    tvOptions:
+      interceptHorizontalNav: true
+      pauseAutoplayOnFocus: true
+      restoreFocusOnPageChange: true
+  item-template:
+    data: ${featured}
+    name: item
+    indexId: slideIndex
+    template:
+      Stack:
+        children:
+          - Image:
+              source: ${item.heroImage}
+              styles:
+                width: ${device.width}
+                height: 400
+                fit: cover
+          - Column:
+              styles:
+                padding: 48
+                gap: 12
+                mainAxis: end
+              children:
+                - Text:
+                    text: ${item.title}
+                    styles:
+                      textStyle:
+                        fontSize: 36
+                        fontWeight: bold
+                - Button:
+                    label: Watch now
+                    onTap:
+                      navigateScreen:
+                        name: Details
+                        inputs:
+                          item: ${item}
+                    styles:
+                      tvOptions:
+                        row: 0
+                        order: ${slideIndex}
+                        delegateHorizontalNavigation: true
+```
+
+See [Focus navigation](/tv/focus-navigation) for how rows and orders work.
+
+### Common tvOptions
+
+<TVOptions />

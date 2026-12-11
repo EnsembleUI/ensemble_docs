@@ -21,5 +21,5 @@ To use a different port, run `pnpm next dev -p <port_number>`.
 This site is hosted on Vercel, and updated automatically when the main branch is updated.
 
 > [!IMPORTANT]  
-> Make sure to add new file's reference in the `_meta.json` file of the respective directory to make it appear in the sidebar and for the search to work properly.
+> Make sure to add new file's reference in the `_meta.js` file of the respective directory to set its position and title in the sidebar. Nextra 4 reads only `_meta.js` (a `_meta.json` file is ignored).
 > This also help `merge-docs.py` script to merge the docs properly.

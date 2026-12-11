@@ -1,4 +1,4 @@
-{
+export default {
   "1-prepare-app": {
     "title": "Prepare App"
   },

@@ -122,7 +122,7 @@ View:
 | labelPosition | string                                         | Where the position the FormField's label `top` `start` `none`                                                                 |
 | labelOverflow | string                                         | Treatment of text longer than available space `wrap` `visible` `clip` `ellipsis`                                              |
 | labelMaxWidth | integer                                        | Cap the label's width, useful on larger screen. This property only works on labelPosition=start.                              |
-| labelStyle    | [TextStyle](/widgets/types#TextStyle) | Styling for the label                                                                                                         |
+| labelStyle    | [TextStyle](/widgets/types#textstyle) | Styling for the label                                                                                                         |
 | width         | integer                                        | The width property determines the horizontal size of an element, allowing control over its width dimension within the layout. |
 | height        | integer                                        | The height property determines the vertical size of an element, allowing control over its height dimension within the layout. |
 | gap           | integer                                        | Vertical gap to insert between the children (default is 10)                                                                   |

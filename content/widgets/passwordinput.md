@@ -6,29 +6,29 @@ The PasswordInput Widget enables the rendering of secure password input fields, 
 
 ## Properties
 
-| Property        | Type    | Description                                                                                                                                                                                              |
-| :-------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| id              | string  | ID to be referenced later                                                                                                                                                                                |
-| maxWidth        | integer | The max width of this Input widget (default 700)                                                                                                                                                         |
-| label           | string  | Label for your widget                                                                                                                                                                                    |
-| labelHint       | string  | Hint text on your label                                                                                                                                                                                  |
-| hintText        | string  | Hint text explaining your widget                                                                                                                                                                         |
-| required        | boolean | Whether the field is required                                                                                                                                                                            |
-| enabled         | boolean | Enables or disables the interactivity and input functionality of the widget                                                                                                                              |
-| icon            | object  | [See properties](#icon)                                                                                                                                                                                  |
-| onChange        |         | Call Ensemble's built-in functions or execute code when the input changes. Note for free-form text input, this event only dispatches if the text changes AND the focus is lost (e.g. clicking on button) |
-| onFocusReceived | action  | Execute an Ensemble action when the field receives focus                                                                                                                                                 |
-| onFocusLost     | action  | Execute an Ensemble action when the field loses focus                                                                                                                                                    |
-| styles          | object  | [See properties](#styles)                                                                                                                                                                                |
-| validator       | object  | [See properties](#validator)                                                                                                                                                                             |
-| onKeyPress      | action  | On every keystroke, call Ensemble's built-in functions or execute code                                                                                                                                   |
-| keyboardAction  | string  | Specify the action key on native device's soft keyboard                                                                                                                                                  |
-| obscureToggle   | boolean | enable the toggling between plain and obscure text.                                                                                                                                                      |
-| obscureTextWidget   | widget | Custom widget to replace the default visibility toggle icon for password fields. When provided, this widget will be used instead of the standard visibility icon to toggle between showing and hiding the text.                                                                                                                                                       |
-| readOnly                | boolean                                        | When it is true, the text cannot be modified by any shortcut or keyboard operation.                 |
-| selectable              | boolean                                        | Setting this to true will enable features such as long-pressing the TextField to select text and show the cut/copy/paste menu, and tapping to move the text caret text.                                                                                                                                                                                |
-| maxLength | integer | The maximum number of characters allowed in the text field. If set, the text field will restrict the input to this number of characters. |
-| maxLengthEnforcement | string | none, enforced, truncateAfterCompositionEnds. [see properties](#maxlengthenforcement) |
+| Property             | Type    | Description                                                                                                                                                                                                     |
+| :------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| id                   | string  | ID to be referenced later                                                                                                                                                                                       |
+| maxWidth             | integer | The max width of this Input widget (default 700)                                                                                                                                                                |
+| label                | string  | Label for your widget                                                                                                                                                                                           |
+| labelHint            | string  | Hint text on your label                                                                                                                                                                                         |
+| hintText             | string  | Hint text explaining your widget                                                                                                                                                                                |
+| required             | boolean | Whether the field is required                                                                                                                                                                                   |
+| enabled              | boolean | Enables or disables the interactivity and input functionality of the widget                                                                                                                                     |
+| icon                 | object  | [See properties](#icon)                                                                                                                                                                                         |
+| onChange             |         | Call Ensemble's built-in functions or execute code when the input changes. Note for free-form text input, this event only dispatches if the text changes AND the focus is lost (e.g. clicking on button)        |
+| onFocusReceived      | action  | Execute an Ensemble action when the field receives focus                                                                                                                                                        |
+| onFocusLost          | action  | Execute an Ensemble action when the field loses focus                                                                                                                                                           |
+| styles               | object  | [See properties](#styles)                                                                                                                                                                                       |
+| validator            | object  | [See properties](#validator)                                                                                                                                                                                    |
+| onKeyPress           | action  | On every keystroke, call Ensemble's built-in functions or execute code                                                                                                                                          |
+| keyboardAction       | string  | Specify the action key on native device's soft keyboard                                                                                                                                                         |
+| obscureToggle        | boolean | enable the toggling between plain and obscure text.                                                                                                                                                             |
+| obscureTextWidget    | widget  | Custom widget to replace the default visibility toggle icon for password fields. When provided, this widget will be used instead of the standard visibility icon to toggle between showing and hiding the text. |
+| readOnly             | boolean | When it is true, the text cannot be modified by any shortcut or keyboard operation.                                                                                                                             |
+| selectable           | boolean | Setting this to true will enable features such as long-pressing the TextField to select text and show the cut/copy/paste menu, and tapping to move the text caret text.                                         |
+| maxLength            | integer | The maximum number of characters allowed in the text field. If set, the text field will restrict the input to this number of characters.                                                                        |
+| maxLengthEnforcement | string  | none, enforced, truncateAfterCompositionEnds. [see properties](#maxlengthenforcement)                                                                                                                           |
 
 ### icon
 
@@ -56,7 +56,7 @@ The PasswordInput Widget enables the rendering of secure password input fields, 
 | variant                      | string            | Select a pre-defined look and feel for this Input widget. This property can be defined in the theme to apply to all Input widgets. [see properties](#options-for-stylesvariant)                                                                                                                                                               |
 | visible                      | boolean           | Toggle a widget visibility on/off. Note that an invisible widget will not occupy UI space, unless the visibilityTransitionDuration is specified.                                                                                                                                                                                              |
 | visibilityTransitionDuration | number            | Specify the duration in seconds when a widget animates between visible and not visible state. Note that setting this value will cause the widget to still occupy the UI space even when it is not visible.                                                                                                                                    |
-| opacity                      | double                                        | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                 |
+| opacity                      | double            | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                                                                                                                                     |
 | stackPositionTop             | integer           | The distance of the child's top edge from the top of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                                 |
 | stackPositionBottom          | integer           | The distance that the child's bottom edge from the bottom of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                         |
 | stackPositionLeft            | integer           | The distance that the child's left edge from the left of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                             |
@@ -86,8 +86,24 @@ The PasswordInput Widget enables the rendering of secure password input fields, 
 
 ### MaxLengthEnforcement
 
-| Property   | Type    | Description                                                                            |
-| :--------- | :------ | :------------------------------------------------------------------------------------- |
-| none       | string  | No enforcement applied to the editing value. It's possible to exceed the maxLength.    |
-| enforced   | string  | Keep the length of the text input from exceeding the max length even when the text has an unfinished composing region.    |
-| truncateAfterCompositionEnds  | string  | Users can still input text if the current value is composing even after reaching the max length limit. After composing ends, the value will be truncated. |
+| Property                     | Type   | Description                                                                                                                                               |
+| :--------------------------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| none                         | string | No enforcement applied to the editing value. It's possible to exceed the maxLength.                                                                       |
+| enforced                     | string | Keep the length of the text input from exceeding the max length even when the text has an unfinished composing region.                                    |
+| truncateAfterCompositionEnds | string | Users can still input text if the current value is composing even after reaching the max length limit. After composing ends, the value will be truncated. |
+
+## TV
+
+On Android TV and Apple TV (only when `device.isTV` is true), a PasswordInput takes D-pad focus when `styles.tvOptions.row` is set, and OK interacts with it the same way a tap does. It honors the navigation keys `row`, `order`, `isRowEntryPoint`, `focusGroup`, `rememberRowPosition`, `edges`, `lockHorizontalNavigation` and `delegateHorizontalNavigation`, but keeps its own focus appearance: the focus border, the `scale`, `elevation` and `opacity` effects and the scroll keys in `tvOptions` don't apply, and its `hasFocus` getter is not updated.
+
+```yaml
+PasswordInput:
+  id: password
+  label: Password
+  styles:
+    tvOptions:
+      row: 2
+      order: 0
+```
+
+All widgets that take focus also accept the common `tvOptions` keys (`row`, `order`, `isRowEntryPoint`, focus border, `scale`, ...). See the [tvOptions reference](/tv/tv-options).
