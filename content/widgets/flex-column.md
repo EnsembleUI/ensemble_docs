@@ -83,12 +83,12 @@ FlexColumn:
 
 #### Properties
 
-| Property    | Type                          | Description                                             |
-| ----------- | ----------------------------- | ------------------------------------------------------- |
-| children    | [Widget[]](widgets/directory) | An array of child widgets to be laid out in the column. |
-| onTap       | Action                        | An action that is triggered when the widget is tapped.  |
-| onTapHaptic | TapHaptic                     | The type of haptic feedback to be triggered on tap.     |
-| styles      | object                        | [See properties](#styles)                               |
+| Property    | Type                 | Description                                             |
+| ----------- | -------------------- | ------------------------------------------------------- |
+| children    | [Widget[]](/widgets) | An array of child widgets to be laid out in the column. |
+| onTap       | Action               | An action that is triggered when the widget is tapped.  |
+| onTapHaptic | TapHaptic            | The type of haptic feedback to be triggered on tap.     |
+| styles      | object               | [See properties](#styles)                               |
 
 #### Styles
 

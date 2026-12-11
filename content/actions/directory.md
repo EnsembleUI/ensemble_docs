@@ -10,19 +10,19 @@ When an event is triggered (e.g. button is tapped), you can perform actions such
 
 ### Navigation & UI transitions
 
-| Property                                        | Description                                                                                                                                                                   |
-| :---------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [navigateScreen](navigate-screen.md)            | navigateScreen action facilitates smooth navigation to a specific screen or page within the app's interface.                                                                  |
-| [navigateModalScreen](navigate-modal-screen.md) | navigateModalScreen action opens a specific screen or page as a modal overlay, focusing on the temporary view without losing the main app context.                            |
-| [navigateViewGroup](navigate-view-group.md)     | navigateViewGroup action allows users to navigate between menu items while maintaining the menu in place. This simulate the experience when user taps on different nav items. |
-| [navigateBack](navigate-back.md)                | navigateBack action allows users to go back to the previous screen or page within the app's navigation stack.                                                                 |
-| [onViewGroupResume](onViewGroupResume.md)       | onViewGroupResume action facilitates ensembleAction execution when navigating back to ViewGroup from different screen.                                                        |
-| [onViewGroupUpdate](onViewGroupUpdate.md)       | onViewGroupUpdate action facilitates ensembleAction execution when update in ViewGroup occurs such as swithcing screen.                                                       |
-| [showDialog](show-dialog.md)                    | showDialog action triggers the display of a modal dialog box within the app, presenting important information or notifications.                                               |
-| [closeAllDialogs](close-all-dialogs.md)         | closeAllDialogs action dismisses or closes all open modal dialogs within the app, ensuring a clutter-free interface.                                                          |
-| [dismissTooltip](dismiss-tooltip.md)            | dismissTooltip action closes the open TV tooltip and returns focus to the widget it is attached to. TV only.                                                                  |
-| [showToast](show-toast.md)                      | showToast action displays a temporary notification or message on the app interface, providing concise and contextual updates to users.                                        |
-| [uploadFiles](upload-files.md)                  | uploadFiles action allows users to select and upload files from their device to the app, facilitating data transfer and sharing.                                              |
+| Property                                           | Description                                                                                                                                                                   |
+| :------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [navigateScreen](navigate-screen.md)               | navigateScreen action facilitates smooth navigation to a specific screen or page within the app's interface.                                                                  |
+| [navigateModalScreen](navigate-modal-screen.md)    | navigateModalScreen action opens a specific screen or page as a modal overlay, focusing on the temporary view without losing the main app context.                            |
+| [navigateViewGroup](navigate-view-group.md)        | navigateViewGroup action allows users to navigate between menu items while maintaining the menu in place. This simulate the experience when user taps on different nav items. |
+| [navigateBack](navigate-back.md)                   | navigateBack action allows users to go back to the previous screen or page within the app's navigation stack.                                                                 |
+| [onViewGroupResume](/actions/on-view-group-resume) | onViewGroupResume action facilitates ensembleAction execution when navigating back to ViewGroup from different screen.                                                        |
+| [onViewGroupUpdate](/actions/on-view-group-update) | onViewGroupUpdate action facilitates ensembleAction execution when update in ViewGroup occurs such as swithcing screen.                                                       |
+| [showDialog](show-dialog.md)                       | showDialog action triggers the display of a modal dialog box within the app, presenting important information or notifications.                                               |
+| [closeAllDialogs](close-all-dialogs.md)            | closeAllDialogs action dismisses or closes all open modal dialogs within the app, ensuring a clutter-free interface.                                                          |
+| [dismissTooltip](dismiss-tooltip.md)               | dismissTooltip action closes the open TV tooltip and returns focus to the widget it is attached to. TV only.                                                                  |
+| [showToast](show-toast.md)                         | showToast action displays a temporary notification or message on the app interface, providing concise and contextual updates to users.                                        |
+| [uploadFiles](upload-files.md)                     | uploadFiles action allows users to select and upload files from their device to the app, facilitating data transfer and sharing.                                              |
 
 ### Device capabilities
 

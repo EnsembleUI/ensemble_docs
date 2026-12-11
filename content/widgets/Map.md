@@ -4,8 +4,8 @@ The Map widget enables the display of _location markers_ and _overlays_, providi
 
 [Test in Kitchen Sink](https://studio.ensembleui.com/app/e24402cb-75e2-404c-866c-29e6c3dd7992/screen/36e52d1a-39c5-4a6b-b064-2be6cfe3cf7b)
 
-
 ## Basic Usage
+
 Map requires a dimension to render. Most parent widget will provide a constraint so Map can stretch to fit. When the parent doesn't provide a size, e.g. Column on the vertical axis, you must provide the dimension on that axis. Below we use a FlexColumn which will consume all available vertical space, and in turn gives Map the complete screen height.
 
 ```yaml
@@ -44,23 +44,27 @@ API:
 ```
 
 ## Using custom markers
+
 Ensemble provides three different ways of customizing markers. You can use any Ensemble icons, use images via URLs or local asset, or define a custom widget to render as a marker.
+
 ### Using Ensemble icons (Native only)
+
 Ensemble provides Material, FontAwesome, and Remix icons out of the box, and you can use these icons as markers. This is supported on Native platform only (Web is not currently supported).
 The marker's size can be adjusted using the combination of icon's `size`, `iconPadding` (the circular shape around the icon), and `padding` (the space between the inner circular shape and the pin itself).
+
 ```yaml
 View:
   onLoad:
     invokeAPI:
       name: getVenue
- 
+
   body:
     Map:
       styles:
         autoZoom: true
         autoZoomPadding: 100
       markers:
-        data: ${getVenue.body.location} 
+        data: ${getVenue.body.location}
         name: location
         location: ${location.lat} ${location.lng}
         marker:
@@ -72,14 +76,14 @@ View:
             name: building_2_line
             library: remix
             backgroundColor: blue
-                  
- 
+
+
 API:
   getVenue:
     uri: https://dummyjson.com/users/1
     method: GET
     onResponse: |-
-      
+
       response.body = {
         "location": [{
           "lat": 37.82159,
@@ -91,10 +95,13 @@ API:
       };
 
 ```
+
 <img src="/images/screenshots/map-2.png" alt="Screenshot" width="450">
 
 ### Using Images
+
 You can use images as markers by providing a URL or local asset. To further fine-tune the marker dimension, use `resizedWidth` or `resizedHeight`, but avoid using both to maintain the aspect ratio.
+
 ```yaml
 Map:
   styles:
@@ -111,20 +118,22 @@ Map:
 ```
 
 ### Using custom widget (Native only)
+
 You can use a custom widget to render as a marker. This will only supported on Native platform.
+
 ```yaml
 View:
   onLoad:
     invokeAPI:
       name: getVenue
- 
+
   body:
     Map:
       styles:
         autoZoom: true
         autoZoomPadding: 100
       markers:
-        data: ${getVenue.body.items} 
+        data: ${getVenue.body.items}
         name: item
         location: ${item.lat} ${item.lng}
         marker:
@@ -138,8 +147,8 @@ View:
                 borderRadius: 100
                 textStyle:
                   color: black
-                  
- 
+
+
 API:
   getVenue:
     uri: https://dummyjson.com/users/1
@@ -159,18 +168,19 @@ API:
         }]
       };
 ```
+
 <img src="/images/screenshots/map-3.png" alt="Screenshot" width="450">
 
 ## Properties
 
-| Property     | Type   | Description                                                                                                                                        |
-| :----------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
-| fixedMarker   | boolean | Keeps the marker fixed at the center of the map while allowing users to move the map around it. This is useful for selecting a location on the map and get the precise coordinates when users move the map around. |
-| draggableMarker | boolean | Allows users to drag the marker around the map. |
-| styles       | object | [See properties](#styles)                                                                                                                          |
-| onCameraMove | action | Execute an Action when the map's bound has changed. The bound data is available using `event.data.bounds.<southwest/northeast>.<lat/lng>`.         |
-| onMapCreated | action | Execute an Action when the map's initial state has been rendered. Note that this may not mean the location and markers (if any) are available yet. |
-| markers      | object | [See properties](#markers)                                                                                                                         |
+| Property        | Type    | Description                                                                                                                                                                                                        |
+| :-------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| fixedMarker     | boolean | Keeps the marker fixed at the center of the map while allowing users to move the map around it. This is useful for selecting a location on the map and get the precise coordinates when users move the map around. |
+| draggableMarker | boolean | Allows users to drag the marker around the map.                                                                                                                                                                    |
+| styles          | object  | [See properties](#styles)                                                                                                                                                                                          |
+| onCameraMove    | action  | Execute an Action when the map's bound has changed. The bound data is available using `event.data.bounds.<southwest/northeast>.<lat/lng>`.                                                                         |
+| onMapCreated    | action  | Execute an Action when the map's initial state has been rendered. Note that this may not mean the location and markers (if any) are available yet.                                                                 |
+| markers         | object  | [See properties](#markers)                                                                                                                                                                                         |
 
 ### styles
 
@@ -189,7 +199,7 @@ API:
 | stackPositionRight               | integer           | The distance that the child's right edge from the right of the stack. This is applicable only for Stack's children.                                                                                                                                                                                                                           |
 | visibilityTransitionDuration     | integer           | Specify the duration in seconds when a widget animates between visible and not visible state. Note that setting this value will cause the widget to still occupy the UI space even when it is not visible.                                                                                                                                    |
 | visible                          | boolean           | Toggle a widget visibility on/off. Note that an invisible widget will not occupy UI space, unless the visibilityTransitionDuration is specified.                                                                                                                                                                                              |
-| opacity                      | double                                        | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                 |
+| opacity                          | double            | Adjusts the opacity of the widget. Values range from 0 (fully transparent) to 1 (opaque). Default is `1`.                                                                                                                                                                                                                                     |
 | captureWebPointer                | boolean           | Applicable for Web only. When overlaying widgets on top of certain HTML container (e.g. Maps), the mouse click is captured by the HTML container, causing issue interacting with the widget. Use this to capture and maintain the mouse pointer on your widget.                                                                               |
 | width                            | integer           | The width property determines the horizontal size of an element, allowing control over its width dimension within the layout.                                                                                                                                                                                                                 |
 | height                           | integer           | The height property determines the vertical size of an element, allowing control over its height dimension within the layout.                                                                                                                                                                                                                 |
@@ -230,7 +240,7 @@ API:
 | lng              | Number | Longitude coordinate of the marker                                                                                                                   |
 | marker           | object | [see properties](#markersmarker)                                                                                                                     |
 | source           | string | The marker's image asset (URL or local asset)                                                                                                        |
-| selectedMarker   | object | [see properties](#selectedMarker)                                                                                                                    |
+| selectedMarker   | object | [see properties](#markersselectedmarker)                                                                                                             |
 | source           | string | The marker's image asset when selected (URL or local asset)                                                                                          |
 | overlayWidget    | Widget | The widget to render as an overlay over the maps. Use this to convey more detail info for each marker.                                               |
 | onMarkerTap      | action | Action to execute when tapping on the marker                                                                                                         |

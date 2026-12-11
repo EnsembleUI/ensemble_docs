@@ -6,13 +6,12 @@ Ensemble supports localization of app content so that your app users can view th
 
 ## How it works
 
-When an app loads, Ensemble checks the defualt language of the device (e.g. languages setting in iOS, Android, or Chrome browser). 
+When an app loads, Ensemble checks the defualt language of the device (e.g. languages setting in iOS, Android, or Chrome browser).
 
 1. If device default langugae is supported by your app, Ensemble uses that language.
 2. Else, Ensemble uses the app's default language.
 
 You can override the above behavior using [the setLocale action](#set-the-locale).
-
 
 ## Set up languages
 
@@ -21,7 +20,6 @@ In Ensemble Studio, navigate to your app and select Translations from the left m
 <Callout type="info">
   The first language you add is set as the default. You can update the default language when you add more by clicking the `...` menu on the language.
 </Callout>
-
 
 ![add language](/images/translations/add-language.png)
 
@@ -46,26 +44,22 @@ login:
 
 ```
 
-
 ## Reference the translation
 
 In any screen or widget, reference the translations. E.g. for a button, assign the reference to the `label` property.
 
 When refrencing translations, prepend `r@` before the key assigned to the text:
 
-
 ```yaml
 - Button:
     label: r@login.login_button
 ```
-
 
 ## Test in Preview
 
 Use the 🌎 icon on top of the preview to select a language. The preview updates and shows the UI in the selected language.
 
 ![add language](/images/translations/test-language.png)
-
 
 ## Setting language in app code
 
@@ -81,6 +75,7 @@ console.log(app.languages);
 ```
 
 ### Get Current Language and Locale
+
 To log the currently set language and locale:
 
 ```javascript
@@ -92,6 +87,7 @@ console.log(app.locale);
 ```
 
 ### Set the Locale
+
 You can set the locale using the ensemble.setLocale method. This method updates the app's language.
 
 ```yaml
@@ -111,8 +107,8 @@ ensemble.setLocale({
 });
 ```
 
-
 ### Example usage
+
 Here's an example of how you might integrate the language selection dropdown into a screen:
 
 ```javascript
@@ -132,5 +128,7 @@ Screen:
   - Button:
       label: r@common.submit
 ```
+
 ### Defining different themes per language
-See [this](https://docs.ensembleui.com/theme-and-styling/theme#defining-themes-for-different-locales) for more details
+
+See [this](/theme-and-styling/theme#defining-themes-for-different-languages) for more details

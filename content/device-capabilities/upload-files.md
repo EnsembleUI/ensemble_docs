@@ -13,7 +13,7 @@ uploadFiles action allows users to select and upload files from their device to 
 | inputs     | array  | Define the list of input names that upload API accepts                                     |
 | fieldName  | string | Field name that your server is expecting (default files)                                   |
 | files      | string | Binded files from sources like camera or picker. e.g ${filePicker.files}, ${camerId.files} |
-| options    | object | [see properties](#propertiesoptions)                                                       |
+| options    | object | [see properties](#propertiesoption)                                                        |
 
 #### properties.option
 
@@ -26,8 +26,6 @@ uploadFiles action allows users to select and upload files from their device to 
 | networkType            | object  | An enumeration of network types. `connected` `metered` `not_required` `not_roaming` `unmetered` `temporarily_unmetered` |
 
 **Example**
-
-
 
 ```yaml
 View:
@@ -46,7 +44,7 @@ View:
       children:
         - Markdown:
             text: |
-              Use the `uploadFiles`  action  upload files to specify `uploadApi`. 
+              Use the `uploadFiles`  action  upload files to specify `uploadApi`.
 
               Then use the `onComplete`  properties to execute other actions when upload is successful.
 
@@ -208,7 +206,5 @@ API:
     uri: ${url}
     method: POST
 ```
-
-
 
 complete example [here](https://studio.ensembleui.com/app/e24402cb-75e2-404c-866c-29e6c3dd7992/screen/mvFbwP5K5yvAqTlncTga?propertyPanelEnabled=true&instantPreviewDisabled=false&editorV2Enabled=true)

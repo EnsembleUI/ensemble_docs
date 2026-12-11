@@ -30,7 +30,7 @@ Column is designed to arrange child widgets vertically, where the intrinsic size
 
 | Property      | Type                           | Description                                             |
 | :------------ | :----------------------------- | :------------------------------------------------------ |
-| children      | [Widget[]](widgets/directory)  | List of child widgets                                   |
+| children      | [Widget[]](/widgets)           | List of child widgets                                   |
 | item-template | [ItemTemplate](#item-template) | List of templated widgets, appearing after the children |
 | styles        | object                         | [See properties](#styles)                               |
 
